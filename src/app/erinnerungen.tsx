@@ -1,12 +1,12 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
-import { Linking, View } from 'react-native';
+import { Linking } from 'react-native';
 
-import { Abstand } from '@/design/masse';
 import type { Erinnerung } from '@/fragebogen/typen';
 import { useFragebogen } from '@/fragebogen/zustand';
 import { Abhaken } from '@/komponenten/Abhaken';
 import { Bildschirm } from '@/komponenten/Bildschirm';
+import { Block } from '@/komponenten/Block';
 import { Hinweisbox } from '@/komponenten/Hinweisbox';
 import { Karte } from '@/komponenten/Karte';
 import { Knopf } from '@/komponenten/Knopf';
@@ -48,7 +48,7 @@ export default function Erinnerungen() {
         Erinnerungen, die Sie hier selbst einschalten. Jede kommt genau einmal, an einem Termin,
         der für die Arbeitnehmerveranlagung {fragebogen.steuerjahr} wichtig ist.
       </Schrifttext>
-      <Hinweisbox titel="Was Sie nie bekommen">
+      <Hinweisbox titel="Was Sie nie bekommen" ton="info" symbol="shield-checkmark-outline">
         <Schrifttext>
           Keine Werbung, keine Tipps, keine Aufforderung, die App zu öffnen. Die Erinnerungen werden
           nur auf diesem Gerät geplant; es gibt keinen Server, der sie verschickt.
@@ -66,8 +66,7 @@ export default function Erinnerungen() {
           const an = Boolean(erinnerungen[erinnerung.id]);
           const fehler = meldung?.erinnerungId === erinnerung.id ? meldung.art : null;
           return (
-            <View key={erinnerung.id} style={{ gap: Abstand.s }}>
-              <Schrifttext art="ueberschrift">{erinnerung.titel}</Schrifttext>
+            <Block key={erinnerung.id} titel={erinnerung.titel} symbol="alarm-outline">
               <Schrifttext>{erinnerung.beschreibung}</Schrifttext>
               {vorbei && !an ? (
                 <Schrifttext gedaempft>Dieser Termin ist schon vorbei.</Schrifttext>
@@ -105,7 +104,7 @@ export default function Erinnerungen() {
                   }
                 />
               ))}
-            </View>
+            </Block>
           );
         })
       )}

@@ -1,20 +1,23 @@
-import { Linking, View } from 'react-native';
+import { Linking } from 'react-native';
 
-import { Abstand } from '@/design/masse';
 import type { Quelle } from '@/fragebogen/typen';
 
-import { Karte } from './Karte';
-import { Schrifttext } from './Schrifttext';
+import { Block } from './Block';
+import { Liste } from './Liste';
 
 /** Amtliche Quellen eines Textes; ein Tipp öffnet die Seite im Browser. */
 export function QuellenListe({ quellen }: { quellen: readonly Quelle[] }) {
   return (
-    <View style={{ gap: Abstand.m }}>
-      <Schrifttext art="ueberschrift">Amtliche Quellen</Schrifttext>
-      <Schrifttext gedaempft>Ein Tipp öffnet die Seite im Browser.</Schrifttext>
-      {quellen.map((quelle) => (
-        <Karte key={quelle.url} titel={quelle.titel} onPress={() => Linking.openURL(quelle.url)} />
-      ))}
-    </View>
+    <Block titel="Amtliche Quellen" symbol="library-outline" randlos>
+      <Liste
+        eingebettet
+        vorleseHinweis="Öffnet die amtliche Seite im Browser"
+        eintraege={quellen.map((quelle) => ({
+          schluessel: quelle.url,
+          titel: quelle.titel,
+          onPress: () => void Linking.openURL(quelle.url),
+        }))}
+      />
+    </Block>
   );
 }

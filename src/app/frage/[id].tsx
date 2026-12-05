@@ -30,6 +30,7 @@ export default function EinzelneFrage() {
       kopf={`${gruppe.titel} · Antwort ändern`}
       frage={frage}
       gewaehlt={antworten[frage.id]}
+      weiterTitel="Antwort speichern"
       onAntwort={(antwort) => {
         beantworte(frage.id, antwort);
         // Geht zurück zur Übersicht – oder ersetzt diesen Bildschirm durch sie, falls sie nicht darunter liegt.

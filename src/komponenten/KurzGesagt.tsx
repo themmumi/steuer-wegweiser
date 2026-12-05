@@ -1,27 +1,11 @@
-import { StyleSheet, View } from 'react-native';
-
-import { Abstand, Rundung } from '@/design/masse';
-import { useFarben } from '@/design/useFarben';
-
+import { Block } from './Block';
 import { Schrifttext } from './Schrifttext';
 
 /** Kasten „Auf gut Deutsch“: die Erklärung in ein, zwei einfachen Sätzen. */
 export function KurzGesagt({ text }: { text: string }) {
-  const farben = useFarben();
-
   return (
-    <View style={[styles.box, { backgroundColor: farben.flaeche, borderColor: farben.akzent }]}>
-      <Schrifttext art="ueberschrift">Auf gut Deutsch</Schrifttext>
+    <Block titel="Auf gut Deutsch" ton="info" symbol="chatbubble-ellipses-outline">
       <Schrifttext>{text}</Schrifttext>
-    </View>
+    </Block>
   );
 }
-
-const styles = StyleSheet.create({
-  box: {
-    gap: Abstand.s,
-    padding: Abstand.m,
-    borderRadius: Rundung,
-    borderLeftWidth: 6,
-  },
-});

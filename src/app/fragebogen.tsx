@@ -33,11 +33,12 @@ export default function FragebogenBildschirm() {
 
   return (
     <FrageAnsicht
-      kopf={`${thema?.titel} · Frage ${position + 1} von ${fragen.length}`}
+      kopf={thema?.titel ?? 'Fragen'}
+      stand={{ nummer: position + 1, gesamt: fragen.length }}
       frage={frage}
       gewaehlt={antworten[frage.id]}
       onAntwort={waehle}
-      onVorige={position > 0 ? () => setIndex(position - 1) : undefined}
+      onVorherige={position > 0 ? () => setIndex(position - 1) : undefined}
     />
   );
 }

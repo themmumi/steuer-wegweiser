@@ -23,7 +23,7 @@ export function Abhaken({ text, erledigt, onWechsel }: Props) {
       onPress={() => onWechsel(!erledigt)}
       style={({ pressed }) => [
         styles.zeile,
-        { borderColor: farben.rahmen, opacity: pressed ? 0.7 : 1 },
+        { borderColor: farben.rahmenLeise, opacity: pressed ? 0.7 : 1 },
       ]}>
       <View
         style={[

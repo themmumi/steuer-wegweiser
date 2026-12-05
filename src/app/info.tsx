@@ -1,9 +1,7 @@
-import { View } from 'react-native';
-
-import { Abstand } from '@/design/masse';
 import { useFragebogen } from '@/fragebogen/zustand';
 import { anbieter } from '@/inhalte/anbieter';
 import { Bildschirm } from '@/komponenten/Bildschirm';
+import { Block } from '@/komponenten/Block';
 import { datumText } from '@/komponenten/EntwurfHinweis';
 import { Schrifttext } from '@/komponenten/Schrifttext';
 
@@ -24,8 +22,7 @@ export default function Info() {
     <Bildschirm>
       <Schrifttext art="titel">Über diese App</Schrifttext>
 
-      <View style={{ gap: Abstand.m }}>
-        <Schrifttext art="ueberschrift">Was die App ist</Schrifttext>
+      <Block titel="Was die App ist" symbol="help-circle-outline">
         <Schrifttext>
           Die App gibt allgemeine Informationen zur Arbeitnehmerveranlagung. Sie ist keine
           Steuerberatung. Sie prüft Ihren persönlichen Fall nicht, füllt nichts für Sie aus und
@@ -42,19 +39,17 @@ export default function Info() {
         <Schrifttext>
           Diese App ist kein Angebot des Finanzamts und nicht mit FinanzOnline verbunden.
         </Schrifttext>
-      </View>
+      </Block>
 
-      <View style={{ gap: Abstand.m }}>
-        <Schrifttext art="ueberschrift">Keine Gewähr</Schrifttext>
+      <Block titel="Keine Gewähr" symbol="shield-outline">
         <Schrifttext>
           Die Texte wurden sorgfältig aus amtlichen Quellen zusammengestellt. Trotzdem können sie
           Fehler enthalten, unvollständig sein oder nicht mehr aktuell sein. Maßgeblich sind immer
           die Gesetze und die Auskünfte des Finanzamts.
         </Schrifttext>
-      </View>
+      </Block>
 
-      <View style={{ gap: Abstand.m }}>
-        <Schrifttext art="ueberschrift">Stand der Inhalte</Schrifttext>
+      <Block titel="Stand der Inhalte" symbol="calendar-outline">
         <Schrifttext>Die Inhalte gelten für das Steuerjahr {fragebogen.steuerjahr}.</Schrifttext>
         {fragebogen.quellenAbgleichAm ? (
           <Schrifttext>
@@ -66,10 +61,9 @@ export default function Info() {
           Von einer Fachperson geprüft: {geprueft} von {texte.length} Texten. Ungeprüfte Texte sind
           als „Entwurf“ gekennzeichnet.
         </Schrifttext>
-      </View>
+      </Block>
 
-      <View style={{ gap: Abstand.m }}>
-        <Schrifttext art="ueberschrift">Ihre Daten</Schrifttext>
+      <Block titel="Ihre Daten" symbol="lock-closed-outline">
         <Schrifttext>
           Ihre Antworten, die Haken in der Unterlagen-Checkliste, Fotos von Belegen, eingeschaltete
           Erinnerungen und Ihre Wahl, wie viel die App erklärt, werden nur auf diesem Gerät
@@ -77,7 +71,7 @@ export default function Info() {
           Die App überträgt nichts davon und verwendet keine Dienste, die Ihr Verhalten auswerten.
         </Schrifttext>
         <Schrifttext>
-          Mit „Alles löschen“ auf dem Startbildschirm entfernen Sie all das von diesem Gerät.
+          Mit „Alles löschen“ ganz unten im Hauptmenü entfernen Sie all das von diesem Gerät.
         </Schrifttext>
         <Schrifttext>
           Wenn Sie eine Quelle antippen, öffnet sich die Seite in Ihrem Browser. Ab dann gelten die
@@ -87,16 +81,15 @@ export default function Info() {
           Wenn Ihr Handy Sicherungen anlegt, zum Beispiel in einer Cloud, können die gespeicherten
           Antworten und Fotos darin enthalten sein.
         </Schrifttext>
-      </View>
+      </Block>
 
-      <View style={{ gap: Abstand.m }}>
-        <Schrifttext art="ueberschrift">Wer hinter der App steht</Schrifttext>
+      <Block titel="Wer hinter der App steht" symbol="person-outline">
         <Schrifttext>Name: {anbieter.name ?? FEHLT}</Schrifttext>
         <Schrifttext>Ort: {anbieter.ort ?? FEHLT}</Schrifttext>
         <Schrifttext>Kontakt: {anbieter.kontakt ?? FEHLT}</Schrifttext>
         <Schrifttext>Zweck: {anbieter.zweck}</Schrifttext>
         <Schrifttext>Grundlegende Richtung: {anbieter.richtung}</Schrifttext>
-      </View>
+      </Block>
     </Bildschirm>
   );
 }

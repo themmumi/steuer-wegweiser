@@ -1,13 +1,12 @@
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
-import { View } from 'react-native';
 
-import { Abstand } from '@/design/masse';
 import { useFragebogen } from '@/fragebogen/zustand';
 import { Bildschirm } from '@/komponenten/Bildschirm';
+import { Block } from '@/komponenten/Block';
 import { EntwurfHinweis } from '@/komponenten/EntwurfHinweis';
 import { FormularWegweiser } from '@/komponenten/FormularWegweiser';
-import { Karte } from '@/komponenten/Karte';
 import { KurzGesagt } from '@/komponenten/KurzGesagt';
+import { Liste } from '@/komponenten/Liste';
 import { QuellenListe } from '@/komponenten/QuellenListe';
 import { Schrifttext } from '@/komponenten/Schrifttext';
 import { VorleseKnopf } from '@/komponenten/VorleseKnopf';
@@ -62,28 +61,34 @@ export default function ThemaDetail() {
 
       {profi ? wegweiser : null}
 
-      <View style={{ gap: Abstand.m }}>
-        <Schrifttext art="ueberschrift">Worum geht es?</Schrifttext>
+      <Block titel="Worum geht es?" symbol="document-text-outline">
         {thema.erklaerung.map((absatz) => (
           <Schrifttext key={absatz}>{absatz}</Schrifttext>
         ))}
-      </View>
+      </Block>
 
-      <View style={{ gap: Abstand.m }}>
-        <Schrifttext art="ueberschrift">Das sollten Sie bereithalten</Schrifttext>
+      <Block titel="Das sollten Sie bereithalten" symbol="folder-open-outline">
         {thema.belege.map((beleg) => (
           <Schrifttext key={beleg}>• {beleg}</Schrifttext>
         ))}
-      </View>
+      </Block>
 
       {profi ? null : wegweiser}
 
-      <Karte
-        titel="Hilfe zu diesem Thema"
-        zusatz="Wo man genauer nachlesen oder jemanden fragen kann"
-        onPress={() =>
-          router.push({ pathname: '/hilfe/[anliegen]', params: { anliegen: 'thema', thema: thema.id } })
-        }
+      <Liste
+        eintraege={[
+          {
+            schluessel: 'hilfe',
+            symbol: 'call-outline',
+            titel: 'Hilfe zu diesem Thema',
+            zusatz: 'Wo man genauer nachlesen oder jemanden fragen kann',
+            onPress: () =>
+              router.push({
+                pathname: '/hilfe/[anliegen]',
+                params: { anliegen: 'thema', thema: thema.id },
+              }),
+          },
+        ]}
       />
 
       <QuellenListe quellen={alleQuellen} />

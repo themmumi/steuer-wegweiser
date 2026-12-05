@@ -1,13 +1,13 @@
 import { useRouter } from 'expo-router';
-import { View } from 'react-native';
 
-import { Abstand } from '@/design/masse';
 import { checkliste } from '@/fragebogen/logik';
 import type { ErgebnisGruppe } from '@/fragebogen/typen';
 import { useFragebogen } from '@/fragebogen/zustand';
 import { Abhaken } from '@/komponenten/Abhaken';
+import { Abschnitt } from '@/komponenten/Abschnitt';
 import { Bildschirm } from '@/komponenten/Bildschirm';
-import { Karte } from '@/komponenten/Karte';
+import { Block } from '@/komponenten/Block';
+import { Liste } from '@/komponenten/Liste';
 import { PdfKnopf } from '@/komponenten/PdfKnopf';
 import { Schrifttext } from '@/komponenten/Schrifttext';
 import { fotosMoeglich } from '@/speicher/belegfotos';
@@ -70,9 +70,17 @@ export default function Checkliste() {
       )}
 
       {gruppen.map(({ thema, gruppe, punkte }) => (
-        <View key={thema.id} style={{ gap: Abstand.s }}>
-          <Schrifttext art="ueberschrift">{thema.titel}</Schrifttext>
-          {ZUSATZ[gruppe] ? <Schrifttext gedaempft>{ZUSATZ[gruppe]}</Schrifttext> : null}
+        <Block
+          key={thema.id}
+          titel={thema.titel}
+          ton={gruppe === 'beachten' ? 'hinweis' : 'neutral'}
+          symbol="folder-open-outline"
+          zahl={`${punkte.filter((p) => abgehakt.has(p.id)).length} von ${punkte.length}`}>
+          {ZUSATZ[gruppe] ? (
+            <Schrifttext art="klein" gedaempft>
+              {ZUSATZ[gruppe]}
+            </Schrifttext>
+          ) : null}
           {punkte.map((punkt) => (
             <Abhaken
               key={punkt.id}
@@ -81,36 +89,46 @@ export default function Checkliste() {
               onWechsel={(neu) => hakeAb(punkt.id, neu)}
             />
           ))}
-          {fotosMoeglich ? (
-            <Karte
-              titel="Fotos von Belegen"
-              zusatz={anzahlText(belegFotos[thema.id]?.length ?? 0)}
-              onPress={() => zeigeFotos(thema.id)}
-            />
-          ) : null}
-          <Karte
-            titel="Erklärung zum Thema"
-            onPress={() => router.push({ pathname: '/thema/[id]', params: { id: thema.id } })}
+          <Liste
+            eintraege={[
+              ...(fotosMoeglich
+                ? [
+                    {
+                      schluessel: 'fotos',
+                      symbol: 'camera-outline' as const,
+                      titel: 'Fotos von Belegen',
+                      zusatz: anzahlText(belegFotos[thema.id]?.length ?? 0),
+                      onPress: () => zeigeFotos(thema.id),
+                    },
+                  ]
+                : []),
+              {
+                schluessel: 'erklaerung',
+                symbol: 'document-text-outline',
+                titel: 'Erklärung zum Thema',
+                onPress: () => router.push({ pathname: '/thema/[id]', params: { id: thema.id } }),
+              },
+            ]}
           />
-        </View>
+        </Block>
       ))}
 
       {weitereFotos.length > 0 ? (
-        <View style={{ gap: Abstand.s }}>
-          <Schrifttext art="ueberschrift">Fotos zu weiteren Themen</Schrifttext>
-          <Schrifttext gedaempft>
+        <Abschnitt titel="Fotos zu weiteren Themen">
+          <Schrifttext art="klein" gedaempft>
             Diese Themen stehen nach Ihren jetzigen Antworten nicht mehr in der Liste. Die Fotos
             sind noch da.
           </Schrifttext>
-          {weitereFotos.map((t) => (
-            <Karte
-              key={t.id}
-              titel={t.titel}
-              zusatz={anzahlText(belegFotos[t.id]?.length ?? 0)}
-              onPress={() => zeigeFotos(t.id)}
-            />
-          ))}
-        </View>
+          <Liste
+            eintraege={weitereFotos.map((t) => ({
+              schluessel: t.id,
+              symbol: 'camera-outline' as const,
+              titel: t.titel,
+              zusatz: anzahlText(belegFotos[t.id]?.length ?? 0),
+              onPress: () => zeigeFotos(t.id),
+            }))}
+          />
+        </Abschnitt>
       ) : null}
 
       {alle.length > 0 ? <PdfKnopf /> : null}

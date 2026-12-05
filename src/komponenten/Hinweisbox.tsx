@@ -1,34 +1,23 @@
 import type { ReactNode } from 'react';
-import { StyleSheet, View } from 'react-native';
 
-import { Abstand, Rundung } from '@/design/masse';
-import { useFarben } from '@/design/useFarben';
+import type { Ton } from '@/design/toene';
 
-import { Schrifttext } from './Schrifttext';
+import { Block } from './Block';
+import type { SymbolName } from './Karte';
 
 type Props = {
   titel: string;
+  /** Standard: gelber Hinweis mit Ausrufezeichen. */
+  ton?: Ton;
+  symbol?: SymbolName;
   children: ReactNode;
 };
 
-/** Hervorgehobener Kasten für wichtige Hinweise. */
-export function Hinweisbox({ titel, children }: Props) {
-  const farben = useFarben();
-
+/** Hervorgehobener Hinweis; ein `Block` mit gelber Kopfzeile, wenn nichts anderes gewählt ist. */
+export function Hinweisbox({ titel, ton = 'hinweis', symbol = 'alert-circle', children }: Props) {
   return (
-    <View
-      style={[styles.box, { backgroundColor: farben.hinweisFlaeche, borderColor: farben.hinweisRahmen }]}>
-      <Schrifttext art="ueberschrift">{titel}</Schrifttext>
+    <Block titel={titel} ton={ton} symbol={symbol}>
       {children}
-    </View>
+    </Block>
   );
 }
-
-const styles = StyleSheet.create({
-  box: {
-    gap: Abstand.s,
-    padding: Abstand.m,
-    borderRadius: Rundung,
-    borderWidth: 2,
-  },
-});

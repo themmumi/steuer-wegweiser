@@ -2,41 +2,56 @@ import { useRouter } from 'expo-router';
 import { View } from 'react-native';
 
 import { Abstand } from '@/design/masse';
+import type { Ton } from '@/design/toene';
 import { ERGEBNIS_ABSCHNITTE as ABSCHNITTE } from '@/fragebogen/abschnitte';
 import { ergebnis, ergebnisGruppe, kurzCheckHinweise } from '@/fragebogen/logik';
+import type { ErgebnisGruppe } from '@/fragebogen/typen';
 import { useFragebogen } from '@/fragebogen/zustand';
 import { AbdeckungsHinweise } from '@/komponenten/AbdeckungsHinweise';
 import { Bildschirm } from '@/komponenten/Bildschirm';
-import { Karte } from '@/komponenten/Karte';
+import { Block } from '@/komponenten/Block';
+import type { SymbolName } from '@/komponenten/Karte';
 import { Knopf } from '@/komponenten/Knopf';
+import { Liste } from '@/komponenten/Liste';
 import { PdfKnopf } from '@/komponenten/PdfKnopf';
 import { Schrifttext } from '@/komponenten/Schrifttext';
 
+/** Farbe und Symbol je Stufe, damit man die Gruppen auf einen Blick unterscheidet. */
+const AUSSEHEN: Record<ErgebnisGruppe, { ton: Ton; symbol: SymbolName }> = {
+  beachten: { ton: 'hinweis', symbol: 'alert-circle' },
+  koennteZutreffen: { ton: 'gut', symbol: 'checkmark-circle' },
+  unklar: { ton: 'info', symbol: 'help-circle' },
+  trifftNichtZu: { ton: 'ruhig', symbol: 'remove-circle' },
+};
+
+function anzahlText(anzahl: number): string {
+  return anzahl === 1 ? '1 Thema' : `${anzahl} Themen`;
+}
+
 export default function Ergebnis() {
   const router = useRouter();
-  const { fragebogen, antworten, zuruecksetzen } = useFragebogen();
+  const { fragebogen, antworten } = useFragebogen();
   const eintraege = ergebnis(fragebogen, antworten);
 
   return (
     <Bildschirm
       fuss={
-        <View style={{ gap: Abstand.s }}>
-          <Knopf titel="Antworten ändern" art="neben" onPress={() => router.push('/uebersicht')} />
+        <>
           <Knopf
-            titel="Neu anfangen"
-            art="link"
-            vorleseHinweis="Löscht alle Antworten"
-            onPress={() => {
-              zuruecksetzen();
-              router.dismissTo('/');
-            }}
+            titel="Meine Unterlagen"
+            vorleseHinweis="Checkliste zum Abhaken, was Sie bereitlegen können"
+            onPress={() => router.push('/checkliste')}
           />
-        </View>
+          <Knopf titel="Antworten ändern" art="neben" onPress={() => router.push('/uebersicht')} />
+          <PdfKnopf />
+        </>
       }>
-      <Schrifttext art="titel">Ihr Ergebnis für {fragebogen.steuerjahr}</Schrifttext>
-      <Schrifttext gedaempft>
-        Das ist eine allgemeine Orientierung und keine Prüfung Ihres persönlichen Falls.
-      </Schrifttext>
+      <View style={{ gap: Abstand.xs }}>
+        <Schrifttext art="titel">Ihr Ergebnis für {fragebogen.steuerjahr}</Schrifttext>
+        <Schrifttext gedaempft>
+          Das ist eine allgemeine Orientierung und keine Prüfung Ihres persönlichen Falls.
+        </Schrifttext>
+      </View>
       <AbdeckungsHinweise hinweise={kurzCheckHinweise(fragebogen, antworten)} />
 
       {ABSCHNITTE.map(({ status, titel, text }) => {
@@ -44,55 +59,38 @@ export default function Ergebnis() {
         if (themen.length === 0) {
           return null;
         }
+        const { ton, symbol } = AUSSEHEN[status];
         return (
-          <View key={status} style={{ gap: Abstand.m }}>
-            <Schrifttext art="ueberschrift">{titel}</Schrifttext>
-            <Schrifttext>{text}</Schrifttext>
-            {themen.map(({ thema }) => (
-              <Karte
-                key={thema.id}
-                titel={thema.titel}
-                onPress={() => router.push({ pathname: '/thema/[id]', params: { id: thema.id } })}
-              />
-            ))}
-          </View>
+          <Block
+            key={status}
+            titel={titel}
+            zahl={anzahlText(themen.length)}
+            ton={ton}
+            symbol={symbol}
+            randlos>
+            <View style={{ paddingHorizontal: Abstand.m, paddingTop: Abstand.s }}>
+              <Schrifttext art="klein" gedaempft>
+                {text}
+              </Schrifttext>
+            </View>
+            <Liste
+              eingebettet
+              zusatzZeilen={2}
+              vorleseHinweis="Öffnet die Erklärung"
+              eintraege={themen.map(({ thema }) => ({
+                schluessel: thema.id,
+                titel: thema.titel,
+                zusatz: thema.kurzGesagt,
+                onPress: () => router.push({ pathname: '/thema/[id]', params: { id: thema.id } }),
+              }))}
+            />
+          </Block>
         );
       })}
 
-      <View style={{ gap: Abstand.m }}>
-        <Schrifttext art="ueberschrift">Wie geht es weiter?</Schrifttext>
-        <Karte
-          titel="Meine Unterlagen"
-          zusatz="Checkliste zum Abhaken: was Sie für Ihre Themen bereitlegen können"
-          onPress={() => router.push('/checkliste')}
-        />
-        <PdfKnopf />
-        <Karte
-          titel="Wo bekomme ich Hilfe?"
-          zusatz="Wer bei Ihrer Frage weiterhilft, mit Telefonnummer"
-          onPress={() => router.push('/hilfe')}
-        />
-        <Karte
-          titel="Erinnerungen"
-          zusatz="Zum Beispiel, wenn der Lohnzettel beim Finanzamt sein sollte"
-          onPress={() => router.push('/erinnerungen')}
-        />
-        <Karte
-          titel="Gut zu wissen"
-          zusatz="Wie und bis wann die Arbeitnehmerveranlagung geht"
-          onPress={() => router.push('/grundwissen')}
-        />
-        <Karte
-          titel="Begriffe erklärt"
-          zusatz="Alle Erklärungen aus den Fragen, mit Suche"
-          onPress={() => router.push('/begriffe')}
-        />
-        <Karte
-          titel="Über diese App"
-          zusatz="Was dieses Ergebnis bedeutet und was nicht"
-          onPress={() => router.push('/info')}
-        />
-      </View>
+      <Schrifttext art="abschnitt" gedaempft>
+        Wie geht es weiter?
+      </Schrifttext>
     </Bildschirm>
   );
 }

@@ -8,16 +8,18 @@ type Props = {
   onPress: () => void;
   /**
    * 'haupt' = gefüllt, für die eine wichtigste Aktion eines Bildschirms.
-   * 'neben' = ruhige Fläche mit feinem Rand, z. B. Antworten zur Auswahl.
+   * 'neben' = ruhige Fläche mit feinem Rand.
    * 'link'  = nur Text, linksbündig, für Nebensachen wie „Was heißt das?“.
    * Die Tippfläche ist bei allen drei Arten mindestens `MindestTippHoehe` hoch.
    */
   art?: 'haupt' | 'neben' | 'link';
   /** Zusätzliche Erklärung für die Vorlesefunktion. */
   vorleseHinweis?: string;
+  /** Ausgegraut und nicht antippbar, z. B. „Weiter“, solange keine Antwort gewählt ist. */
+  deaktiviert?: boolean;
 };
 
-export function Knopf({ titel, onPress, art = 'haupt', vorleseHinweis }: Props) {
+export function Knopf({ titel, onPress, art = 'haupt', vorleseHinweis, deaktiviert }: Props) {
   const farben = useFarben();
 
   const aussehen = {
@@ -27,7 +29,7 @@ export function Knopf({ titel, onPress, art = 'haupt', vorleseHinweis }: Props) 
     },
     neben: {
       flaeche: { backgroundColor: farben.flaeche, borderColor: farben.rahmenLeise },
-      text: { color: farben.text, fontWeight: '600' as const },
+      text: { color: farben.akzent },
     },
     link: {
       flaeche: { backgroundColor: 'transparent', borderColor: 'transparent' },
@@ -44,12 +46,14 @@ export function Knopf({ titel, onPress, art = 'haupt', vorleseHinweis }: Props) 
       accessibilityRole="button"
       accessibilityLabel={titel}
       accessibilityHint={vorleseHinweis}
+      accessibilityState={{ disabled: !!deaktiviert }}
+      disabled={deaktiviert}
       onPress={onPress}
       style={({ pressed }) => [
         styles.knopf,
         art === 'link' ? styles.link : null,
         aussehen.flaeche,
-        { opacity: pressed ? 0.7 : 1 },
+        { opacity: deaktiviert ? 0.4 : pressed ? 0.7 : 1 },
       ]}>
       <Text style={[Schrift.knopf, art === 'link' ? styles.linkText : styles.titel, aussehen.text]}>
         {titel}
@@ -63,7 +67,7 @@ const styles = StyleSheet.create({
     minHeight: MindestTippHoehe,
     justifyContent: 'center',
     alignItems: 'center',
-    paddingVertical: Abstand.m,
+    paddingVertical: Abstand.s,
     paddingHorizontal: Abstand.l,
     borderRadius: Rundung,
     borderWidth: 1,

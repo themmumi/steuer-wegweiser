@@ -40,7 +40,11 @@ npx expo install <paket>                        # Pakete immer so; Entwicklungsw
   - Jeder Bildschirm steckt in `Bildschirm`.
   - Text läuft über `Schrifttext`, Aktionen über `Knopf`.
   - `Knopf` hat die Arten `haupt` (höchstens einer pro Bildschirm), `neben` und `link`.
-  - Bildschirme mit einer Frage nutzen `FrageAnsicht`.
+  - Bildschirme mit einer Frage nutzen `FrageAnsicht`: Frage lesen, unten mit `Auswahl` wählen,
+    mit „Weiter“ bestätigen. Antwortknöpfe sind nie fest am Bildschirmrand.
+  - Das Hauptmenü (`index.tsx`) ist der Ausgangspunkt; „Menü“ oben rechts führt von überall hin.
+  - Kästen sind immer ein `Block` (Art über `ton`), antippbare Listen immer eine `Liste`,
+    Zwischenüberschriften einer Seite ein `Abschnitt`. Keine eigenen Kästen bauen.
   - `VorleseKnopf` gehört auf jeden Lese-Bildschirm.
 - **`src/design/`:** alle Farben, Größen und Abstände. Keine solchen Werte direkt in Bildschirme schreiben.
 - **`src/fragebogen/`:**

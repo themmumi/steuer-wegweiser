@@ -1,8 +1,6 @@
-import { View } from 'react-native';
-
-import { Abstand } from '@/design/masse';
 import type { FormularFeld, FormularHinweis } from '@/fragebogen/typen';
 
+import { Block } from './Block';
 import { Schrifttext } from './Schrifttext';
 
 type Props = {
@@ -21,15 +19,9 @@ function feldText(feld: FormularFeld): string {
 /** Sagt, wo ein Thema im Formular steht – nie, was man eintragen soll. */
 export function FormularWegweiser({ imFormular, finanzOnline }: Props) {
   return (
-    <View style={{ gap: Abstand.m }}>
-      <Schrifttext art="ueberschrift">Wo steht das in der Erklärung?</Schrifttext>
-
+    <Block titel="Wo steht das in der Erklärung?" symbol="navigate-outline">
       {imFormular ? (
         <>
-          <Schrifttext gedaempft>
-            Nach dem {imFormular.stand}. Punkte und Kennzahlen können sich von Jahr zu Jahr ändern.
-            Die Kennzahl ist die Nummer, unter der ein Feld im Formular steht.
-          </Schrifttext>
           {imFormular.felder.map((feld) => (
             <Schrifttext key={feldText(feld)}>• {feldText(feld)}</Schrifttext>
           ))}
@@ -44,6 +36,10 @@ export function FormularWegweiser({ imFormular, finanzOnline }: Props) {
           {imFormular.hinweise.map((hinweis) => (
             <Schrifttext key={hinweis}>{hinweis}</Schrifttext>
           ))}
+          <Schrifttext art="klein" gedaempft>
+            Nach dem {imFormular.stand}. Punkte und Kennzahlen können sich von Jahr zu Jahr ändern.
+            Die Kennzahl ist die Nummer, unter der ein Feld im Formular steht.
+          </Schrifttext>
         </>
       ) : (
         <Schrifttext gedaempft>Wo das im Formular steht, wird noch ergänzt.</Schrifttext>
@@ -56,8 +52,10 @@ export function FormularWegweiser({ imFormular, finanzOnline }: Props) {
           </Schrifttext>
         ))
       ) : (
-        <Schrifttext gedaempft>Der Weg durch FinanzOnline wird noch ergänzt.</Schrifttext>
+        <Schrifttext art="klein" gedaempft>
+          Der Weg durch FinanzOnline wird noch ergänzt.
+        </Schrifttext>
       )}
-    </View>
+    </Block>
   );
 }

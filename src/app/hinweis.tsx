@@ -16,13 +16,13 @@ export default function Hinweis() {
     <Bildschirm
       fuss={<Knopf titel="Verstanden, weiter" onPress={() => router.push('/erfahrung')} />}>
       <Schrifttext art="titel">Bevor es losgeht</Schrifttext>
-      <Hinweisbox titel="Das macht die App">
+      <Hinweisbox titel="Das macht die App" ton="info" symbol="checkmark-circle-outline">
         <Schrifttext>
           Sie erklärt allgemein, was Arbeitnehmerinnen und Arbeitnehmer von der Steuer absetzen
           können, und zeigt, wo Sie es in FinanzOnline eintragen.
         </Schrifttext>
       </Hinweisbox>
-      <Hinweisbox titel="Das macht die App nicht">
+      <Hinweisbox titel="Das macht die App nicht" symbol="close-circle-outline">
         <Schrifttext>
           Sie ist keine Steuerberatung. Sie prüft Ihren persönlichen Fall nicht und schickt nichts
           ans Finanzamt.
@@ -38,7 +38,7 @@ export default function Hinweis() {
       </Schrifttext>
       <Schrifttext gedaempft>
         Diese App ist kein Angebot des Finanzamts und nicht mit FinanzOnline verbunden. Diese
-        Hinweise finden Sie jederzeit auf dem Startbildschirm unter „Über diese App“.
+        Hinweise finden Sie jederzeit im Hauptmenü unter „Über diese App“.
       </Schrifttext>
     </Bildschirm>
   );

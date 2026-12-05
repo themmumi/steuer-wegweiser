@@ -11,7 +11,7 @@ type Props = TextProps & {
 /** Einziger Baustein für Text. Hält Schriftgröße und Farbe in der ganzen App einheitlich. */
 export function Schrifttext({ art = 'text', gedaempft = false, style, ...rest }: Props) {
   const farben = useFarben();
-  const istUeberschrift = art === 'titel' || art === 'ueberschrift';
+  const istUeberschrift = art !== 'text' && art !== 'klein' && art !== 'knopf';
 
   return (
     <Text

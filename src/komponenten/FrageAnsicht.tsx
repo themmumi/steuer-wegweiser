@@ -5,7 +5,9 @@ import { Abstand } from '@/design/masse';
 import type { Antwort, Frage } from '@/fragebogen/typen';
 import { useFragebogen } from '@/fragebogen/zustand';
 
+import { Auswahl } from './Auswahl';
 import { Bildschirm } from './Bildschirm';
+import { Fortschritt } from './Fortschritt';
 import { Hinweisbox } from './Hinweisbox';
 import { Knopf } from './Knopf';
 import { Schrifttext } from './Schrifttext';
@@ -18,80 +20,107 @@ export const ANTWORT_TITEL: Record<Antwort, string> = {
   weissNicht: 'Weiß ich nicht',
 };
 
-const ANTWORTEN: { wert: Antwort; titel: string }[] = (['ja', 'nein', 'weissNicht'] as const).map(
-  (wert) => ({ wert, titel: ANTWORT_TITEL[wert] }),
-);
+const ANTWORTEN = (['ja', 'nein', 'weissNicht'] as const).map((wert) => ({
+  wert,
+  titel: ANTWORT_TITEL[wert],
+}));
 
 type Props = {
-  /** Kleine Zeile über der Frage, z. B. „Weg zur Arbeit · Frage 1 von 12“. */
+  /** Kleine Zeile über der Frage, z. B. der Name des Themas. */
   kopf: string;
+  /** Wo man im Fragebogen steht; ohne Angabe gibt es keinen Fortschrittsbalken. */
+  stand?: { nummer: number; gesamt: number };
   frage: Pick<Frage, 'id' | 'text' | 'erklaerung'>;
-  /** Die schon gegebene Antwort; sie wird hervorgehoben. */
+  /** Die schon gegebene Antwort; sie ist vorausgewählt. */
   gewaehlt: Antwort | undefined;
   onAntwort: (antwort: Antwort) => void;
-  /** Ohne Angabe gibt es keinen Knopf „Vorige Frage“. */
-  onVorige?: () => void;
+  /** Ohne Angabe gibt es keinen Knopf „Vorherige Frage“. */
+  onVorherige?: () => void;
+  /** Beschriftung des Knopfs, der die Antwort übernimmt. */
+  weiterTitel?: string;
 };
 
-/** Ein Bildschirm mit genau einer Frage und den drei Antworten „Ja“, „Nein“, „Weiß ich nicht“. */
-export function FrageAnsicht({ kopf, frage, gewaehlt, onAntwort, onVorige }: Props) {
+/**
+ * Ein Bildschirm mit genau einer Frage. Man liest die Frage, wählt darunter
+ * „Ja“, „Nein“ oder „Weiß ich nicht“ und geht mit „Weiter“ zur nächsten Frage.
+ */
+export function FrageAnsicht({
+  kopf,
+  stand,
+  frage,
+  gewaehlt,
+  onAntwort,
+  onVorherige,
+  weiterTitel = 'Weiter',
+}: Props) {
   // Wer noch nie eine Arbeitnehmerveranlagung gemacht hat, sieht die Erklärung gleich offen.
   const anfangsOffen = useFragebogen().erfahrung === 'neu';
   const [umgeschaltetFuer, setUmgeschaltetFuer] = useState<string | null>(null);
   const erklaerungOffen = umgeschaltetFuer === frage.id ? !anfangsOffen : anfangsOffen;
+  // Die Auswahl gilt nur für diese Frage; bei der nächsten Frage zählt wieder die gespeicherte Antwort.
+  const [auswahl, setAuswahl] = useState<{ frageId: string; antwort: Antwort } | null>(null);
+  const gewaehltJetzt = auswahl?.frageId === frage.id ? auswahl.antwort : gewaehlt;
 
   return (
-    <Bildschirm
-      fuss={
-        <View style={{ gap: Abstand.s }}>
-          {/* „Ja“ und „Nein“ nebeneinander, „Weiß ich nicht“ darunter über die volle Breite. */}
-          <View style={{ flexDirection: 'row', gap: Abstand.s }}>
-            {ANTWORTEN.slice(0, 2).map(({ wert, titel }) => (
-              <View key={wert} style={{ flex: 1 }}>
-                <Knopf
-                  titel={titel}
-                  art={gewaehlt === wert ? 'haupt' : 'neben'}
-                  onPress={() => onAntwort(wert)}
-                />
-              </View>
-            ))}
-          </View>
-          {ANTWORTEN.slice(2).map(({ wert, titel }) => (
-            <Knopf
-              key={wert}
-              titel={titel}
-              art={gewaehlt === wert ? 'haupt' : 'neben'}
-              onPress={() => onAntwort(wert)}
-            />
-          ))}
-        </View>
-      }>
-      <Schrifttext gedaempft>{kopf}</Schrifttext>
-      <Schrifttext art="titel">{frage.text}</Schrifttext>
-      <VorleseKnopf
-        texte={[
-          frage.text,
-          ...(frage.erklaerung && erklaerungOffen
-            ? [`${frage.erklaerung.begriff}: ${frage.erklaerung.text}`]
-            : []),
-          'Antworten: Ja, Nein oder Weiß ich nicht.',
-        ]}
-      />
+    <Bildschirm>
+      {stand ? (
+        <Fortschritt
+          text={`${kopf} · Frage ${stand.nummer} von ${stand.gesamt}`}
+          anteil={(stand.nummer - 1) / stand.gesamt}
+        />
+      ) : (
+        <Schrifttext art="klein" gedaempft>
+          {kopf}
+        </Schrifttext>
+      )}
+
+      <View style={{ gap: Abstand.s }}>
+        <Schrifttext art="titel">{frage.text}</Schrifttext>
+        <VorleseKnopf
+          texte={[
+            frage.text,
+            ...(frage.erklaerung && erklaerungOffen
+              ? [`${frage.erklaerung.begriff}: ${frage.erklaerung.text}`]
+              : []),
+            'Antworten: Ja, Nein oder Weiß ich nicht.',
+          ]}
+        />
+      </View>
 
       {frage.erklaerung ? (
-        <Knopf
-          titel={erklaerungOffen ? 'Erklärung schließen' : 'Was heißt das?'}
-          art="link"
-          onPress={() => setUmgeschaltetFuer(umgeschaltetFuer === frage.id ? null : frage.id)}
-        />
-      ) : null}
-      {frage.erklaerung && erklaerungOffen ? (
-        <Hinweisbox titel={frage.erklaerung.begriff}>
-          <Schrifttext>{frage.erklaerung.text}</Schrifttext>
-        </Hinweisbox>
+        <View style={{ gap: Abstand.s }}>
+          <Knopf
+            titel={erklaerungOffen ? 'Erklärung schließen' : 'Was heißt das?'}
+            art="link"
+            onPress={() => setUmgeschaltetFuer(umgeschaltetFuer === frage.id ? null : frage.id)}
+          />
+          {erklaerungOffen ? (
+            <Hinweisbox titel={frage.erklaerung.begriff} ton="info" symbol="book-outline">
+              <Schrifttext>{frage.erklaerung.text}</Schrifttext>
+            </Hinweisbox>
+          ) : null}
+        </View>
       ) : null}
 
-      {onVorige ? <Knopf titel="Vorige Frage" art="link" onPress={onVorige} /> : null}
+      <Auswahl
+        optionen={ANTWORTEN}
+        gewaehlt={gewaehltJetzt}
+        onWahl={(antwort) => setAuswahl({ frageId: frage.id, antwort })}
+      />
+
+      <View style={{ gap: Abstand.xs }}>
+        <Knopf
+          titel={weiterTitel}
+          deaktiviert={!gewaehltJetzt}
+          vorleseHinweis={gewaehltJetzt ? undefined : 'Bitte zuerst eine Antwort wählen'}
+          onPress={() => {
+            if (gewaehltJetzt) {
+              onAntwort(gewaehltJetzt);
+            }
+          }}
+        />
+        {onVorherige ? <Knopf titel="Vorherige Frage" art="link" onPress={onVorherige} /> : null}
+      </View>
     </Bildschirm>
   );
 }

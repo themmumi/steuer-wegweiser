@@ -1,29 +1,39 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { View } from 'react-native';
+import { useState } from 'react';
 
-import { Abstand } from '@/design/masse';
 import type { Erfahrung as ErfahrungWert } from '@/fragebogen/typen';
 import { useFragebogen } from '@/fragebogen/zustand';
+import { Auswahl } from '@/komponenten/Auswahl';
 import { Bildschirm } from '@/komponenten/Bildschirm';
 import { ERFAHRUNG_TITEL, ERFAHRUNG_WIRKUNG as BESCHREIBUNG } from '@/komponenten/erfahrungTexte';
 import { Knopf } from '@/komponenten/Knopf';
 import { Schrifttext } from '@/komponenten/Schrifttext';
 
+const OPTIONEN = (['neu', 'etwas', 'profi'] as const).map((wert) => ({
+  wert,
+  titel: ERFAHRUNG_TITEL[wert],
+  zusatz: BESCHREIBUNG[wert],
+}));
+
 /**
  * Fragt, wie viel Erfahrung jemand hat. Das ändert nur, wie viel die App von
  * sich aus erklärt – nie die Fragen oder das Ergebnis.
- * Mit `aendern=1` (vom Startbildschirm) geht es danach zurück zum Start.
+ * Mit `aendern=1` (aus dem Hauptmenü) geht es danach zurück ins Hauptmenü.
  */
 export default function Erfahrung() {
   const router = useRouter();
   const { aendern } = useLocalSearchParams<{ aendern?: string }>();
   const { erfahrung, setzeErfahrung } = useFragebogen();
+  const [auswahl, setAuswahl] = useState<ErfahrungWert | undefined>(erfahrung ?? undefined);
 
-  const waehle = (wert: ErfahrungWert) => {
-    setzeErfahrung(wert);
+  const weiter = () => {
+    if (!auswahl) {
+      return;
+    }
+    setzeErfahrung(auswahl);
     if (aendern) {
       router.dismissTo('/');
-    } else if (wert === 'neu') {
+    } else if (auswahl === 'neu') {
       router.push({ pathname: '/grundwissen/[id]', params: { id: 'was', einstieg: '1' } });
     } else {
       router.push('/kurzcheck');
@@ -31,20 +41,7 @@ export default function Erfahrung() {
   };
 
   return (
-    <Bildschirm
-      fuss={
-        <View style={{ gap: Abstand.s }}>
-          {(['neu', 'etwas', 'profi'] as const).map((wert) => (
-            <Knopf
-              key={wert}
-              titel={ERFAHRUNG_TITEL[wert]}
-              art={erfahrung === wert ? 'haupt' : 'neben'}
-              vorleseHinweis={BESCHREIBUNG[wert]}
-              onPress={() => waehle(wert)}
-            />
-          ))}
-        </View>
-      }>
+    <Bildschirm>
       <Schrifttext art="titel">
         Haben Sie schon einmal eine Arbeitnehmerveranlagung gemacht?
       </Schrifttext>
@@ -52,12 +49,16 @@ export default function Erfahrung() {
         Davon hängt nur ab, wie viel die App von sich aus erklärt. Die Fragen und das Ergebnis
         bleiben gleich.
       </Schrifttext>
-      {(['neu', 'etwas', 'profi'] as const).map((wert) => (
-        <Schrifttext key={wert} gedaempft>
-          {ERFAHRUNG_TITEL[wert]}: {BESCHREIBUNG[wert]}
-        </Schrifttext>
-      ))}
-      <Schrifttext gedaempft>Sie können das jederzeit auf dem Startbildschirm ändern.</Schrifttext>
+      <Auswahl optionen={OPTIONEN} gewaehlt={auswahl} onWahl={setAuswahl} />
+      <Knopf
+        titel={aendern ? 'Speichern' : 'Weiter'}
+        deaktiviert={!auswahl}
+        vorleseHinweis={auswahl ? undefined : 'Bitte zuerst eine Antwort wählen'}
+        onPress={weiter}
+      />
+      <Schrifttext art="klein" gedaempft>
+        Sie können das jederzeit im Hauptmenü unter „Einstellungen“ ändern.
+      </Schrifttext>
     </Bildschirm>
   );
 }

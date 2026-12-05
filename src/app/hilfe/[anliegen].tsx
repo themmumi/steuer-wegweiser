@@ -1,12 +1,12 @@
 import { Stack, useLocalSearchParams } from 'expo-router';
-import { Linking, View } from 'react-native';
+import { Linking } from 'react-native';
 
-import { Abstand } from '@/design/masse';
 import { findeAnliegen, nachlesenZu, stellenFuer } from '@/fragebogen/hilfe';
 import { useFragebogen } from '@/fragebogen/zustand';
+import { Abschnitt } from '@/komponenten/Abschnitt';
 import { AnlaufstelleKarte } from '@/komponenten/AnlaufstelleKarte';
 import { Bildschirm } from '@/komponenten/Bildschirm';
-import { Karte } from '@/komponenten/Karte';
+import { Liste } from '@/komponenten/Liste';
 import { Schrifttext } from '@/komponenten/Schrifttext';
 
 /** Ergebnis der Abfrage: erst selbst nachlesen (bei einem Thema), dann wer weiterhilft. */
@@ -33,33 +33,30 @@ export default function HilfeErgebnis() {
       <Schrifttext art="titel">{thema ? `Hilfe zu: ${thema.titel}` : eintrag.titel}</Schrifttext>
 
       {thema ? (
-        <View style={{ gap: Abstand.m }}>
-          <Schrifttext art="ueberschrift">Selbst nachlesen</Schrifttext>
-          <Schrifttext>
-            Diese amtlichen Seiten gehören genau zu diesem Thema. Ein Tipp öffnet die Seite.
-          </Schrifttext>
-          {nachlesenZu(thema).map((seite) => (
-            <Karte
-              key={seite.url}
-              titel={seite.titel}
-              zusatz={seite.zusatz}
-              onPress={() => void Linking.openURL(seite.url)}
-            />
-          ))}
-        </View>
+        <Abschnitt titel="Selbst nachlesen">
+          <Liste
+            vorleseHinweis="Öffnet die amtliche Seite im Browser"
+            eintraege={nachlesenZu(thema).map((seite) => ({
+              schluessel: seite.url,
+              symbol: 'open-outline' as const,
+              titel: seite.titel,
+              zusatz: seite.zusatz,
+              onPress: () => void Linking.openURL(seite.url),
+            }))}
+          />
+        </Abschnitt>
       ) : null}
 
-      <View style={{ gap: Abstand.m }}>
-        <Schrifttext art="ueberschrift">{thema ? 'Jemanden fragen' : 'Wer weiterhilft'}</Schrifttext>
+      <Abschnitt titel={thema ? 'Jemanden fragen' : 'Wer weiterhilft'}>
         {thema ? (
-          <Schrifttext>
+          <Schrifttext art="klein" gedaempft>
             Nennen Sie am Telefon oder beim Termin gleich das Thema „{thema.titel}“.
           </Schrifttext>
         ) : null}
         {stellenFuer(eintrag).map((stelle) => (
           <AnlaufstelleKarte key={stelle.id} stelle={stelle} />
         ))}
-      </View>
+      </Abschnitt>
     </Bildschirm>
   );
 }

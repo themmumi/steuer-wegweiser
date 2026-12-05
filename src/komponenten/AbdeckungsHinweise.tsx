@@ -3,17 +3,30 @@ import type { KurzCheckHinweis } from '@/fragebogen/typen';
 import { Hinweisbox } from './Hinweisbox';
 import { Schrifttext } from './Schrifttext';
 
-/** Zeigt pro Hinweis aus dem Kurz-Check einen Kasten: was die App noch nicht erklärt. */
+/**
+ * Alle Hinweise aus dem Kurz-Check in einem Block als Aufzählung: was die App
+ * noch nicht erklärt. Punkte, bei denen man unsicher war, stehen darunter extra.
+ */
 export function AbdeckungsHinweise({ hinweise }: { hinweise: readonly KurzCheckHinweis[] }) {
+  if (hinweise.length === 0) {
+    return null;
+  }
+  const sicher = hinweise.filter((h) => h.sicher);
+  const unsicher = hinweise.filter((h) => !h.sicher);
+
   return (
-    <>
-      {hinweise.map(({ frage, sicher }) => (
-        <Hinweisbox
-          key={frage.id}
-          titel={sicher ? 'Das erklärt die App noch nicht' : 'Hier waren Sie nicht sicher'}>
-          <Schrifttext>{frage.hinweis}</Schrifttext>
-        </Hinweisbox>
+    <Hinweisbox titel="Das erklärt die App noch nicht" symbol="information-circle">
+      {sicher.map(({ frage }) => (
+        <Schrifttext key={frage.id}>• {frage.hinweis}</Schrifttext>
       ))}
-    </>
+      {unsicher.length > 0 ? (
+        <>
+          <Schrifttext style={{ fontWeight: '700' }}>Hier waren Sie nicht sicher:</Schrifttext>
+          {unsicher.map(({ frage }) => (
+            <Schrifttext key={frage.id}>• {frage.hinweis}</Schrifttext>
+          ))}
+        </>
+      ) : null}
+    </Hinweisbox>
   );
 }

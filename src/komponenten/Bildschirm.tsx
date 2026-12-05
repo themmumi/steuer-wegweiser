@@ -8,12 +8,12 @@ import { useFarben } from '@/design/useFarben';
 type Props = {
   /** Inhalt des Bildschirms; scrollt, wenn er nicht auf die Seite passt. */
   children: ReactNode;
-  /** Knöpfe, die immer am unteren Rand sichtbar bleiben. */
+  /** Knöpfe am Ende des Inhalts. Sie scrollen mit und verdecken nie den Text. */
   fuss?: ReactNode;
 };
 
 /**
- * Rahmen für jeden Bildschirm: sicherer Rand, scrollbarer Inhalt, Knöpfe unten.
+ * Rahmen für jeden Bildschirm: sicherer Rand, scrollbarer Inhalt, Knöpfe am Ende.
  * Der Inhalt scrollt immer, damit auch bei sehr großer Schrift nichts abgeschnitten wird.
  */
 export function Bildschirm({ children, fuss }: Props) {
@@ -24,13 +24,11 @@ export function Bildschirm({ children, fuss }: Props) {
       edges={['bottom', 'left', 'right']}
       style={[styles.rahmen, { backgroundColor: farben.hintergrund }]}>
       <ScrollView contentContainerStyle={styles.scroll}>
-        <View style={styles.inhalt}>{children}</View>
-      </ScrollView>
-      {fuss ? (
-        <View style={[styles.fussRand, { borderTopColor: farben.flaeche }]}>
-          <View style={styles.fuss}>{fuss}</View>
+        <View style={styles.inhalt}>
+          {children}
+          {fuss ? <View style={styles.fuss}>{fuss}</View> : null}
         </View>
-      ) : null}
+      </ScrollView>
     </SafeAreaView>
   );
 }
@@ -42,23 +40,17 @@ const styles = StyleSheet.create({
   scroll: {
     flexGrow: 1,
     alignItems: 'center',
-    padding: Abstand.l,
+    paddingHorizontal: Abstand.m,
+    paddingTop: Abstand.m,
+    paddingBottom: Abstand.xxl,
   },
   inhalt: {
     width: '100%',
     maxWidth: MaxInhaltsBreite,
-    gap: Abstand.xl,
-  },
-  fussRand: {
-    alignItems: 'center',
-    paddingHorizontal: Abstand.l,
-    paddingTop: Abstand.m,
-    paddingBottom: Abstand.l,
-    borderTopWidth: 1,
+    gap: Abstand.l,
   },
   fuss: {
-    width: '100%',
-    maxWidth: MaxInhaltsBreite,
     gap: Abstand.s,
+    marginTop: Abstand.s,
   },
 });

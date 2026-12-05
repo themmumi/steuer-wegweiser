@@ -1,9 +1,8 @@
-import { Linking, StyleSheet, View } from 'react-native';
+import { Linking } from 'react-native';
 
-import { Abstand, Rundung } from '@/design/masse';
-import { useFarben } from '@/design/useFarben';
 import type { Anlaufstelle } from '@/inhalte/anlaufstellen';
 
+import { Block } from './Block';
 import { Knopf } from './Knopf';
 import { Schrifttext } from './Schrifttext';
 
@@ -14,11 +13,8 @@ function datumText(iso: string): string {
 
 /** Eine Anlaufstelle: was sie tut, für wen, und Knöpfe zum Anrufen oder Öffnen der Seite. */
 export function AnlaufstelleKarte({ stelle }: { stelle: Anlaufstelle }) {
-  const farben = useFarben();
-
   return (
-    <View style={[styles.karte, { backgroundColor: farben.flaeche, borderColor: farben.rahmenLeise }]}>
-      <Schrifttext art="ueberschrift">{stelle.name}</Schrifttext>
+    <Block titel={stelle.name} symbol="business-outline">
       <Schrifttext>{stelle.wasSieTut}</Schrifttext>
       {stelle.fuerWen ? (
         <Schrifttext>
@@ -55,15 +51,6 @@ export function AnlaufstelleKarte({ stelle }: { stelle: Anlaufstelle }) {
         Angaben von der Seite „{stelle.quelle.titel}“, Stand {datumText(stelle.abgleichAm)}. Zeiten
         zur Erreichbarkeit stehen dort.
       </Schrifttext>
-    </View>
+    </Block>
   );
 }
-
-const styles = StyleSheet.create({
-  karte: {
-    gap: Abstand.s,
-    padding: Abstand.m,
-    borderRadius: Rundung,
-    borderWidth: 1,
-  },
-});

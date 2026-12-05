@@ -3,6 +3,13 @@
 Wird am Ende jeder Sitzung aktualisiert. Stand: 05.12.2026
 
 ## Was läuft
+- Seit 05.12.2026 neuer Aufbau nach Rückmeldung des Nutzers:
+  - Hauptmenü als Startseite mit Fragebogen-Kasten (Stand, Weitermachen) und den Bereichen „Mein Stand“, „Nachlesen“, „Unterstützung“ und „Einstellungen“.
+  - „Menü“ oben rechts auf jedem Bildschirm.
+  - Fragen: Antworten als Auswahl unter der Frage, dann „Weiter“. Nichts ist mehr fest am unteren Rand.
+  - Neue Seite „Alle Themen“. „Begriffe erklärt“ ist eine aufklappbare Liste.
+  - Einheitliches Konzept für alle Kästen: `Block` (weiße Karte, farbige Kopfzeile mit Symbol, Titel und Anzahl), `Liste` (zusammenhängend mit Trennlinien) und `Abschnitt` (ruhige Beschriftung über einer Gruppe). Die Farbe der Kopfzeile steht in `src/design/toene.ts`.
+  - Knöpfe und Schrift etwas kleiner: Tipphöhe 56 statt 64.
 - Seit 05.12.2026: Web-Fassung zum Vorzeigen unter https://themmumi.github.io/steuer-wegweiser/ (öffentliches Repo `themmumi/steuer-wegweiser`). Jeder Push auf `main` baut sie neu. Auf GitHub liegt nur der aktuelle Stand, nicht der lokale Verlauf.
 - Fragebogen von Anfang bis Ende: Willkommen → Hinweis → Erfahrung → Kurz-Check → Fragen → Ergebnis → Themenseite. Dazu „Meine Antworten“ und die Unterlagen-Checkliste.
 - 11 Themen, 5 Grundwissen-Texte und 6 Grundbegriffe, alle als Entwurf. Zu jedem Thema gibt es den Satz „Auf gut Deutsch“ und, wo belegt, den Wegweiser zum Formular L 1 (Stand Formular 2025).

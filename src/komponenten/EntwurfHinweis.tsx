@@ -20,7 +20,7 @@ export function EntwurfHinweis({ geprueftAm, quellenAbgleichAm }: Props) {
     return null;
   }
   return (
-    <Hinweisbox titel="Entwurf">
+    <Hinweisbox titel="Entwurf" symbol="construct-outline">
       <Schrifttext>Eine Fachperson hat diesen Text noch nicht geprüft.</Schrifttext>
       {quellenAbgleichAm ? (
         <Schrifttext>

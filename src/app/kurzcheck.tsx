@@ -33,11 +33,12 @@ export default function KurzCheck() {
 
   return (
     <FrageAnsicht
-      kopf={`Kurz-Check · Frage ${index + 1} von ${fragen.length}`}
+      kopf="Kurz-Check"
+      stand={{ nummer: index + 1, gesamt: fragen.length }}
       frage={frage}
       gewaehlt={antworten[frage.id]}
       onAntwort={waehle}
-      onVorige={index > 0 ? () => setIndex(index - 1) : undefined}
+      onVorherige={index > 0 ? () => setIndex(index - 1) : undefined}
     />
   );
 }

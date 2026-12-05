@@ -6,11 +6,15 @@
  * setzen und Texten keine feste Höhe geben.
  */
 export const Schrift = {
-  titel: { fontSize: 30, lineHeight: 38, fontWeight: '700' },
-  ueberschrift: { fontSize: 24, lineHeight: 32, fontWeight: '700' },
-  text: { fontSize: 20, lineHeight: 30, fontWeight: '400' },
-  klein: { fontSize: 17, lineHeight: 26, fontWeight: '400' },
-  knopf: { fontSize: 21, lineHeight: 28, fontWeight: '700' },
+  titel: { fontSize: 28, lineHeight: 36, fontWeight: '700' },
+  ueberschrift: { fontSize: 22, lineHeight: 30, fontWeight: '700' },
+  /** Überschrift in der Kopfzeile eines Blocks. */
+  blockTitel: { fontSize: 17, lineHeight: 23, fontWeight: '700' },
+  /** Ruhige Beschriftung über einer Gruppe, z. B. „Nachlesen“ im Hauptmenü. */
+  abschnitt: { fontSize: 16, lineHeight: 22, fontWeight: '700' },
+  text: { fontSize: 19, lineHeight: 28, fontWeight: '400' },
+  klein: { fontSize: 16, lineHeight: 24, fontWeight: '400' },
+  knopf: { fontSize: 18, lineHeight: 24, fontWeight: '700' },
 } as const;
 
 export type Schriftart = keyof typeof Schrift;
@@ -25,9 +29,12 @@ export const Abstand = {
 } as const;
 
 /** Kleinste erlaubte Höhe für alles, was man antippen kann. */
-export const MindestTippHoehe = 64;
+export const MindestTippHoehe = 56;
 
 /** Auf Tablets wird der Inhalt nicht breiter als das, damit Zeilen lesbar bleiben. */
 export const MaxInhaltsBreite = 640;
 
 export const Rundung = 14;
+
+/** Größe der Symbole in Menü und Listen. */
+export const SymbolGroesse = 26;
