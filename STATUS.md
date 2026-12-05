@@ -1,8 +1,9 @@
 # Status
 
-Wird am Ende jeder Sitzung aktualisiert. Stand: 24.11.2026
+Wird am Ende jeder Sitzung aktualisiert. Stand: 05.12.2026
 
 ## Was läuft
+- Seit 05.12.2026: Web-Fassung zum Vorzeigen unter https://themmumi.github.io/steuer-wegweiser/ (öffentliches Repo `themmumi/steuer-wegweiser`). Jeder Push auf `main` baut sie neu. Auf GitHub liegt nur der aktuelle Stand, nicht der lokale Verlauf.
 - Fragebogen von Anfang bis Ende: Willkommen → Hinweis → Erfahrung → Kurz-Check → Fragen → Ergebnis → Themenseite. Dazu „Meine Antworten“ und die Unterlagen-Checkliste.
 - 11 Themen, 5 Grundwissen-Texte und 6 Grundbegriffe, alle als Entwurf. Zu jedem Thema gibt es den Satz „Auf gut Deutsch“ und, wo belegt, den Wegweiser zum Formular L 1 (Stand Formular 2025).
 - Seit 24.11.2026 neu: PDF „Meine Übersicht“, Fotos von Belegen, Lexikon „Begriffe erklärt“, Vorlesen, Erinnerungen und die Hilfe-Abfrage mit Anlaufstellen.
