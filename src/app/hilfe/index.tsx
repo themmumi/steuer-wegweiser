@@ -1,0 +1,33 @@
+import { useRouter } from 'expo-router';
+
+import { anliegen } from '@/inhalte/anlaufstellen';
+import { Bildschirm } from '@/komponenten/Bildschirm';
+import { Karte } from '@/komponenten/Karte';
+import { Schrifttext } from '@/komponenten/Schrifttext';
+
+/** Schritt 1: Wobei braucht man Hilfe? Danach zeigt die App nur die passenden Stellen. */
+export default function HilfeAuswahl() {
+  const router = useRouter();
+
+  return (
+    <Bildschirm>
+      <Schrifttext art="titel">Wo bekomme ich Hilfe?</Schrifttext>
+      <Schrifttext>
+        Wählen Sie, wobei Sie Hilfe brauchen. Die App zeigt dann nur die Stellen, die dabei
+        weiterhelfen, mit Telefonnummer und dem direkten Weg dorthin.
+      </Schrifttext>
+      {anliegen.map((eintrag) => (
+        <Karte
+          key={eintrag.id}
+          titel={eintrag.titel}
+          zusatz={eintrag.zusatz}
+          onPress={() =>
+            eintrag.id === 'thema'
+              ? router.push('/hilfe/themen')
+              : router.push({ pathname: '/hilfe/[anliegen]', params: { anliegen: eintrag.id } })
+          }
+        />
+      ))}
+    </Bildschirm>
+  );
+}

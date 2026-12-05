@@ -1,0 +1,49 @@
+# Baut die Web-Fassung der App und stellt sie auf GitHub Pages bereit.
+# Nur zum Vorzeigen und Testen, keine Veröffentlichung im App Store.
+name: Web-Fassung
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  bauen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # GitHub Pages liefert die Seite unter /<Repo-Name>/ aus. Den Pfad nur hier setzen,
+      # damit die lokale Vorschau unverändert bleibt.
+      - name: Unterpfad setzen
+        run: |
+          node -e "const f='app.json';const j=JSON.parse(require('fs').readFileSync(f,'utf8'));j.expo.experiments.baseUrl='/${{ github.event.repository.name }}';require('fs').writeFileSync(f,JSON.stringify(j,null,2))"
+      - run: npx expo export -p web
+      # Eine Seite für alle Adressen: Direktaufrufe wie /themen landen sonst auf einem 404.
+      - run: cp dist/index.html dist/404.html && touch dist/.nojekyll
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  bereitstellen:
+    needs: bauen
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

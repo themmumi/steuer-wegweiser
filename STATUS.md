@@ -1,0 +1,27 @@
+# Status
+
+Wird am Ende jeder Sitzung aktualisiert. Stand: 24.11.2026
+
+## Was läuft
+- Fragebogen von Anfang bis Ende: Willkommen → Hinweis → Erfahrung → Kurz-Check → Fragen → Ergebnis → Themenseite. Dazu „Meine Antworten“ und die Unterlagen-Checkliste.
+- 11 Themen, 5 Grundwissen-Texte und 6 Grundbegriffe, alle als Entwurf. Zu jedem Thema gibt es den Satz „Auf gut Deutsch“ und, wo belegt, den Wegweiser zum Formular L 1 (Stand Formular 2025).
+- Seit 24.11.2026 neu: PDF „Meine Übersicht“, Fotos von Belegen, Lexikon „Begriffe erklärt“, Vorlesen, Erinnerungen und die Hilfe-Abfrage mit Anlaufstellen.
+- Sicherheit: Die Fotoablage ist gegen Pfade außerhalb der Ablage gesperrt. Der Skill `vibesec` ist eingerichtet.
+- Prüfungen: 101 Tests, Typprüfung und Lint laufen fehlerfrei.
+
+## Geprüft
+- 17.11.2026, iPhone mit Expo Go: Speicherung, Löschen, große Schrift, Dunkelmodus, Quellen-Links.
+- 17.11.2026: Claude hat die Texte mit den amtlichen Quellen abgeglichen. Die Ergebnisse stehen in `docs/pruefung-fachlich.md` und `docs/pruefung-rechtlich.md`.
+- Die neuen Funktionen vom 24.11. sind nur im Browser geprüft.
+
+## Offen
+1. **iPhone-Test** mit `docs/geraetetest.md`. Der Server `expo-handy` läuft auf Port 8082, das Ergebnis vom Nutzer steht noch aus.
+2. **Android- und Tablet-Test.** Ist wichtig und bisher ungeprüft.
+3. **Menüweg in FinanzOnline:** noch nicht belegt.
+4. **Formular L 1 für 2026:** Punkte und Kennzahlen neu abgleichen, sobald es veröffentlicht ist.
+5. **Fachliche Prüfung** aller Texte durch eine Fachperson und rechtliche Prüfung durch eine Anwältin oder einen Anwalt.
+6. **Angaben zum Anbieter** in `src/inhalte/anbieter.ts`: Name, Ort und Kontakt kommen nur vom Nutzer.
+7. **Später:**
+   - Test mit echten Menschen vor der Veröffentlichung;
+   - eigene Fassung für Grenzgänger;
+   - Name der App (Favorit „Steuer-Kompass“). Die Recherche zur Verfügbarkeit erst, wenn der Name feststeht.

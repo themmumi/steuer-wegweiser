@@ -1,0 +1,92 @@
+import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
+import { View } from 'react-native';
+
+import { Abstand } from '@/design/masse';
+import { useFragebogen } from '@/fragebogen/zustand';
+import { Bildschirm } from '@/komponenten/Bildschirm';
+import { EntwurfHinweis } from '@/komponenten/EntwurfHinweis';
+import { FormularWegweiser } from '@/komponenten/FormularWegweiser';
+import { Karte } from '@/komponenten/Karte';
+import { KurzGesagt } from '@/komponenten/KurzGesagt';
+import { QuellenListe } from '@/komponenten/QuellenListe';
+import { Schrifttext } from '@/komponenten/Schrifttext';
+import { VorleseKnopf } from '@/komponenten/VorleseKnopf';
+
+/** Erklärung zu einem Thema: kurz gesagt, worum es geht, welche Unterlagen, wo im Formular, Quellen. */
+export default function ThemaDetail() {
+  const router = useRouter();
+  const { id } = useLocalSearchParams<{ id: string }>();
+  const { fragebogen, erfahrung } = useFragebogen();
+  const thema = fragebogen.themen.find((t) => t.id === id);
+
+  if (!thema) {
+    return (
+      <Bildschirm>
+        <Schrifttext art="titel">Dieses Thema gibt es nicht.</Schrifttext>
+      </Bildschirm>
+    );
+  }
+
+  // Quellen der Formular-Angaben mit anzeigen, ohne doppelte Einträge.
+  const alleQuellen = [...thema.quellen, ...(thema.imFormular?.quellen ?? [])].filter(
+    (quelle, i, liste) => liste.findIndex((q) => q.url === quelle.url) === i,
+  );
+
+  // Wer sich gut auskennt, sucht meist zuerst, wo es im Formular steht.
+  const profi = erfahrung === 'profi';
+  const wegweiser = (
+    <FormularWegweiser imFormular={thema.imFormular} finanzOnline={thema.finanzOnline} />
+  );
+
+  return (
+    <Bildschirm>
+      <Stack.Screen options={{ title: thema.titel }} />
+      <Schrifttext art="titel">{thema.titel}</Schrifttext>
+      <VorleseKnopf
+        texte={[
+          thema.titel,
+          `Auf gut Deutsch: ${thema.kurzGesagt}`,
+          'Worum geht es?',
+          ...thema.erklaerung,
+          'Das sollten Sie bereithalten:',
+          ...thema.belege,
+        ]}
+      />
+
+      <EntwurfHinweis
+        geprueftAm={thema.geprueftAm}
+        quellenAbgleichAm={thema.quellenAbgleichAm ?? fragebogen.quellenAbgleichAm}
+      />
+
+      <KurzGesagt text={thema.kurzGesagt} />
+
+      {profi ? wegweiser : null}
+
+      <View style={{ gap: Abstand.m }}>
+        <Schrifttext art="ueberschrift">Worum geht es?</Schrifttext>
+        {thema.erklaerung.map((absatz) => (
+          <Schrifttext key={absatz}>{absatz}</Schrifttext>
+        ))}
+      </View>
+
+      <View style={{ gap: Abstand.m }}>
+        <Schrifttext art="ueberschrift">Das sollten Sie bereithalten</Schrifttext>
+        {thema.belege.map((beleg) => (
+          <Schrifttext key={beleg}>• {beleg}</Schrifttext>
+        ))}
+      </View>
+
+      {profi ? null : wegweiser}
+
+      <Karte
+        titel="Hilfe zu diesem Thema"
+        zusatz="Wo man genauer nachlesen oder jemanden fragen kann"
+        onPress={() =>
+          router.push({ pathname: '/hilfe/[anliegen]', params: { anliegen: 'thema', thema: thema.id } })
+        }
+      />
+
+      <QuellenListe quellen={alleQuellen} />
+    </Bildschirm>
+  );
+}

@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(../Kundendaten)",
+      "Read(../Kundendaten/**)",
+      "Edit(../Kundendaten)",
+      "Edit(../Kundendaten/**)",
+      "Read(~/dev/Kundendaten)",
+      "Read(~/dev/Kundendaten/**)",
+      "Edit(~/dev/Kundendaten)",
+      "Edit(~/dev/Kundendaten/**)",
+      "Write(../Kundendaten/**)",
+      "Write(~/dev/Kundendaten/**)",
+      "Bash(*Kundendaten*)",
+      "PowerShell(*Kundendaten*)"
+    ]
+  }
+}

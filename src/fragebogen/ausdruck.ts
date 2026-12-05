@@ -1,0 +1,108 @@
+import { abschnittTitel, ERGEBNIS_ABSCHNITTE } from './abschnitte';
+import { checkliste, ergebnis, ergebnisGruppe, kurzCheckHinweise } from './logik';
+import type { Antworten, Fragebogen } from './typen';
+
+/** Macht Text sicher für HTML. */
+function sicher(text: string): string {
+  return text
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+/** TT.MM.JJJJ */
+function datumText(datum: Date): string {
+  const zwei = (n: number) => String(n).padStart(2, '0');
+  return `${zwei(datum.getDate())}.${zwei(datum.getMonth() + 1)}.${datum.getFullYear()}`;
+}
+
+/**
+ * Baut das HTML für das PDF „Meine Übersicht“: Ergebnis, Hinweise aus dem
+ * Kurz-Check und die Unterlagen-Checkliste mit den Haken. Reine Funktion –
+ * sie enthält nur, was die App auch auf dem Bildschirm zeigt.
+ */
+export function ausdruckHtml(
+  fragebogen: Fragebogen,
+  antworten: Antworten,
+  abgehakt: ReadonlySet<string>,
+  erstelltAm: Date,
+): string {
+  const eintraege = ergebnis(fragebogen, antworten);
+  const hinweise = kurzCheckHinweise(fragebogen, antworten);
+  const liste = checkliste(fragebogen, antworten);
+  const teile: string[] = [];
+
+  teile.push(`<h1>Meine Übersicht zur Arbeitnehmerveranlagung ${fragebogen.steuerjahr}</h1>`);
+  const entwurf = fragebogen.themen.some((t) => t.geprueftAm === null)
+    ? ' Die Texte der App sind teilweise ein Entwurf und noch nicht von einer Fachperson geprüft.'
+    : '';
+  teile.push(
+    `<p class="leise">Erstellt am ${datumText(erstelltAm)}. Das ist eine allgemeine Orientierung ` +
+      `und keine Prüfung des persönlichen Falls.${entwurf}</p>`,
+  );
+
+  for (const { frage, sicher: istSicher } of hinweise) {
+    teile.push(
+      `<div class="hinweis"><strong>${
+        istSicher ? 'Das erklärt die App noch nicht' : 'Hier waren Sie nicht sicher'
+      }</strong><br>${sicher(frage.hinweis)}</div>`,
+    );
+  }
+
+  for (const { status, titel } of ERGEBNIS_ABSCHNITTE) {
+    const themen = eintraege.filter((e) => ergebnisGruppe(e) === status);
+    if (themen.length === 0) {
+      continue;
+    }
+    teile.push(`<h2>${sicher(titel)}</h2>`);
+    teile.push('<ul class="themen">');
+    for (const { thema } of themen) {
+      const kurz = status === 'trifftNichtZu' ? '' : `<br><span>${sicher(thema.kurzGesagt)}</span>`;
+      teile.push(`<li><strong>${sicher(thema.titel)}</strong>${kurz}</li>`);
+    }
+    teile.push('</ul>');
+  }
+
+  teile.push('<h2>Meine Unterlagen</h2>');
+  if (liste.length === 0) {
+    teile.push('<p>Nach den Antworten gibt es hier nichts bereitzulegen.</p>');
+  }
+  for (const { thema, gruppe, punkte } of liste) {
+    const zusatz = gruppe === 'koennteZutreffen' ? '' : ` <span class="leise">(${sicher(abschnittTitel(gruppe))})</span>`;
+    teile.push(`<h3>${sicher(thema.titel)}${zusatz}</h3>`);
+    teile.push('<ul class="haken">');
+    for (const punkt of punkte) {
+      const erledigt = abgehakt.has(punkt.id);
+      teile.push(
+        `<li><span class="kasten">${erledigt ? '&#9745;' : '&#9744;'}</span> ${sicher(punkt.text)}</li>`,
+      );
+    }
+    teile.push('</ul>');
+  }
+
+  return `<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Meine Übersicht ${fragebogen.steuerjahr}</title>
+<style>
+  @page { margin: 18mm; }
+  body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 13pt; line-height: 1.45; color: #000; }
+  h1 { font-size: 20pt; margin: 0 0 8pt; }
+  h2 { font-size: 16pt; margin: 20pt 0 6pt; border-bottom: 1px solid #888; padding-bottom: 3pt; }
+  h3 { font-size: 13pt; margin: 12pt 0 4pt; }
+  ul { margin: 0; padding-left: 0; list-style: none; }
+  li { margin: 0 0 6pt; break-inside: avoid; }
+  .themen li { padding-left: 10pt; border-left: 3px solid #0b4f8a; }
+  .kasten { font-size: 15pt; }
+  .leise { color: #444; font-weight: normal; }
+  .hinweis { border: 1px solid #8a6d00; background: #fff6d6; padding: 8pt; margin: 8pt 0; break-inside: avoid; }
+</style>
+</head>
+<body>
+${teile.join('\n')}
+</body>
+</html>`;
+}

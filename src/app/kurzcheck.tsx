@@ -1,0 +1,43 @@
+import { useRouter } from 'expo-router';
+import { useState } from 'react';
+
+import { kurzCheckHinweise } from '@/fragebogen/logik';
+import type { Antwort } from '@/fragebogen/typen';
+import { useFragebogen } from '@/fragebogen/zustand';
+import { FrageAnsicht } from '@/komponenten/FrageAnsicht';
+
+/**
+ * Kurz-Check vor dem Fragebogen: erkennt Fälle, die die App noch nicht abdeckt.
+ * Danach geht es entweder zu den Hinweisen oder direkt zu den Fragen.
+ */
+export default function KurzCheck() {
+  const router = useRouter();
+  const { fragebogen, antworten, beantworte } = useFragebogen();
+  const fragen = fragebogen.kurzCheck;
+  const [index, setIndex] = useState(() => {
+    const offen = fragen.findIndex((f) => antworten[f.id] === undefined);
+    return offen === -1 ? fragen.length - 1 : offen;
+  });
+  const frage = fragen[index];
+
+  const waehle = (antwort: Antwort) => {
+    const neu = beantworte(frage.id, antwort);
+    if (index + 1 < fragen.length) {
+      setIndex(index + 1);
+    } else if (kurzCheckHinweise(fragebogen, neu).length > 0) {
+      router.push('/abdeckung');
+    } else {
+      router.push('/fragebogen');
+    }
+  };
+
+  return (
+    <FrageAnsicht
+      kopf={`Kurz-Check · Frage ${index + 1} von ${fragen.length}`}
+      frage={frage}
+      gewaehlt={antworten[frage.id]}
+      onAntwort={waehle}
+      onVorige={index > 0 ? () => setIndex(index - 1) : undefined}
+    />
+  );
+}

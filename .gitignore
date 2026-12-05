@@ -1,0 +1,64 @@
+# Betriebssystem
+Thumbs.db
+Desktop.ini
+.DS_Store
+$RECYCLE.BIN/
+
+# Editoren / IDEs
+.vscode/
+.idea/
+*.swp
+*~
+
+# Office-Sperrdateien
+~$*
+
+# Geheimnisse und lokale Konfiguration – niemals committen
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+
+# Persönliche Unterlagen (Lohnzettel, Polizzen, Bescheide …) – nie ins Repo.
+# Die App liest keine Dokumente; Testdaten sind erfunden und liegen in testdaten/.
+*.pdf
+*.PDF
+
+# Claude Code (lokale, persönliche Einstellungen)
+.claude/settings.local.json
+.claude/launch.json
+
+# Abhängigkeiten
+node_modules/
+
+# Expo / Metro
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+.metro-health-check*
+
+# Erzeugte native Projekte und Signier-Dateien
+/ios
+/android
+.kotlin/
+*.jks
+*.p8
+*.mobileprovision
+
+# TypeScript / Tests
+*.tsbuildinfo
+coverage/
+
+# Logs und temporäre Dateien
+npm-debug.*
+*.log
+*.tmp
+tmp/
+
+# Kundendaten gehören nie ins Repository
+Kundendaten/
+**/Kundendaten/
