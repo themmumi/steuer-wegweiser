@@ -1,6 +1,6 @@
 # Status
 
-Wird am Ende jeder Sitzung aktualisiert. Stand: 05.12.2026
+Wird am Ende jeder Sitzung aktualisiert. Stand: 11.12.2026
 
 ## Was läuft
 - Seit 05.12.2026 neuer Aufbau nach Rückmeldung des Nutzers:
@@ -15,20 +15,32 @@ Wird am Ende jeder Sitzung aktualisiert. Stand: 05.12.2026
 - 11 Themen, 5 Grundwissen-Texte und 6 Grundbegriffe, alle als Entwurf. Zu jedem Thema gibt es den Satz „Auf gut Deutsch“ und, wo belegt, den Wegweiser zum Formular L 1 (Stand Formular 2025).
 - Seit 24.11.2026 neu: PDF „Meine Übersicht“, Fotos von Belegen, Lexikon „Begriffe erklärt“, Vorlesen, Erinnerungen und die Hilfe-Abfrage mit Anlaufstellen.
 - Sicherheit: Die Fotoablage ist gegen Pfade außerhalb der Ablage gesperrt. Der Skill `vibesec` ist eingerichtet.
-- Prüfungen: 101 Tests, Typprüfung und Lint laufen fehlerfrei.
+- Web-Fassung abgesichert (11.12.2026): `noindex,nofollow` in `public/index.html` und der Streifen `VorschauHinweis` über jeder Seite, nur im Web. Der Web-Build bricht ab, wenn `noindex` fehlt.
+- Prüfungen: 106 Tests, Typprüfung und Lint laufen fehlerfrei (Stand 11.12.2026).
+- Der neue Aufbau ist seit 05.12.2026 auf GitHub und in der Web-Fassung online.
 
 ## Geprüft
 - 17.11.2026, iPhone mit Expo Go: Speicherung, Löschen, große Schrift, Dunkelmodus, Quellen-Links.
 - 17.11.2026: Claude hat die Texte mit den amtlichen Quellen abgeglichen. Die Ergebnisse stehen in `docs/pruefung-fachlich.md` und `docs/pruefung-rechtlich.md`.
+- 11.12.2026, Browser in Handygröße: Vorschau-Hinweis auf Hauptmenü, „Alle Themen“ und „Über diese App“ (dort im Dunkelmodus).
 - Die neuen Funktionen vom 24.11. sind nur im Browser geprüft.
 
 ## Offen
+- **Audit vom 10.12.2026 ist abgearbeitet** (11.12.2026). Entschieden: Web-Fassung und Repo bleiben öffentlich, Aufträge und private Pfade bleiben nur lokal.
+- **Abhängigkeiten** (`npm audit`, nur Bericht, 11.12.2026): 25 Meldungen, davon 1 kritisch (`cross-spawn`), 23 mittel, 1 niedrig. Mit dem nächsten Expo-Update erneut prüfen, nie `npm audit fix --force` (würde Expo auf 52 zurücksetzen).
+
+0. **Rückmeldung zum neuen Aufbau:** Der Nutzer wollte die übrigen Seiten noch ansehen und
+   weiteres Feedback geben. Bisher umgesetzt: Hauptmenü, „Vorherige Frage“, Antworten als
+   Auswahl, Hinweise im Ergebnis als ein Block, „Alle Themen“ als Liste wie „Begriffe erklärt“,
+   einheitliches Block-Konzept. Neue Wünsche mit `Block`, `Liste` und `Abschnitt` umsetzen.
+   Nebenbei: Der Web-Build meldet, dass die GitHub-Actions-Versionen noch Node 20 nutzen
+   (nur Warnung, Build läuft).
 1. **iPhone-Test** mit `docs/geraetetest.md`. Der Server `expo-handy` läuft auf Port 8082, das Ergebnis vom Nutzer steht noch aus.
 2. **Android- und Tablet-Test.** Ist wichtig und bisher ungeprüft.
 3. **Menüweg in FinanzOnline:** noch nicht belegt.
 4. **Formular L 1 für 2026:** Punkte und Kennzahlen neu abgleichen, sobald es veröffentlicht ist.
 5. **Fachliche Prüfung** aller Texte durch eine Fachperson und rechtliche Prüfung durch eine Anwältin oder einen Anwalt.
-6. **Angaben zum Anbieter** in `src/inhalte/anbieter.ts`: Name, Ort und Kontakt kommen nur vom Nutzer.
+6. **Angaben zum Anbieter** in `src/inhalte/anbieter.ts` (betrifft auch die Web-Fassung, weil sie online bleibt): Name, Ort und Kontakt kommen nur vom Nutzer.
 7. **Später:**
    - Test mit echten Menschen vor der Veröffentlichung;
    - eigene Fassung für Grenzgänger;

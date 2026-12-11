@@ -17,6 +17,7 @@ Der aktuelle Stand und die offenen Punkte stehen in `STATUS.md`. Der Plan steht 
 - Die Sperre steht zusätzlich in `.claude/settings.json` und `.gitignore`. Diese Regeln nie lockern oder umgehen.
 - Code erreicht den Ordner nur über `KUNDENDATEN_PFAD` aus der `.env`; die `.env` wird nicht committet.
 - Zum Testen nur erfundene Daten aus `testdaten/` verwenden.
+- Den Kundendaten-Ordner gibt es bewusst nicht; die Sperre bleibt als Schutz.
 
 ## Befehle
 
@@ -118,11 +119,16 @@ npx expo install <paket>                        # Pakete immer so; Entwicklungsw
 
 ## Arbeitsweise
 
-- **Antworten auf Deutsch.** Nach jedem Schritt nur kurz berichten: Ergebnis und Empfehlung für den nächsten Schritt.
-- **Commits nur nach Rückfrage,** Nachrichten auf Deutsch.
+- **Antworten auf Deutsch und kurz:** Ergebnis zuerst, wenige Punkte, dann ein Vorschlag für den nächsten Schritt. Keine Dateilisten oder Prüfprotokolle, außer auf Wunsch. Nach Werkzeug-Arbeit kurz zusammenfassen.
+- **Selbstständig arbeiten:** Kleine und technische Entscheidungen selbst treffen. Nur Wichtiges fragen. Muss der Nutzer selbst etwas tun, deutlich sagen und Schritt für Schritt hinführen.
+- **Ein Ansatz statt mehrerer.** Subagenten nur für Paralleles.
+- **Commit, wenn ein vereinbarter Block fertig und getestet ist,** ohne Rückfrage und nicht nach jedem Einzelschritt. Nachrichten auf Deutsch.
   - Remote ist das öffentliche Repo `themmumi/steuer-wegweiser`. Pushen nur nach Rückfrage.
   - Auf GitHub liegt nur der aktuelle Stand ohne lokalen Verlauf, weil ältere Commits den
-    Windows-Benutzernamen enthalten. Deshalb nie `git push` mit dem lokalen `main`.
+    Windows-Benutzernamen enthalten. Deshalb nie `git push` mit dem lokalen `main`,
+    sondern den Stand als einen Commit auf `origin/main` setzen:
+    `git commit-tree "HEAD^{tree}" -p origin/main -m "…"`, dann `git push origin <hash>:main`.
+  - Private Pfade gehören nach `CLAUDE.local.md` und `.claude/settings.local.json`, nie ins Repo.
   - Jeder Push auf `main` baut die Web-Fassung neu (`.github/workflows/web.yml`):
     https://themmumi.github.io/steuer-wegweiser/
   - Den Commit-Autor nicht ändern, keine globale Git-Identität setzen.

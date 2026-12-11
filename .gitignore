@@ -29,6 +29,7 @@ $RECYCLE.BIN/
 
 # Claude Code (lokale, persönliche Einstellungen)
 .claude/settings.local.json
+CLAUDE.local.md
 .claude/launch.json
 
 # Abhängigkeiten
@@ -62,3 +63,6 @@ tmp/
 # Kundendaten gehören nie ins Repository
 Kundendaten/
 **/Kundendaten/
+
+# Aufträge aus Jarvis-Chats bleiben nur auf diesem PC
+auftraege/

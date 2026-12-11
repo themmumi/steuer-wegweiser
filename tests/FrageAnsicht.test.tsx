@@ -22,6 +22,10 @@ async function zeige(props: Partial<Parameters<typeof FrageAnsicht>[0]> = {}) {
   return onAntwort;
 }
 
+// Der erste Test trägt den Kaltstart (Übersetzen, erster Aufbau) und kommt im Gesamtlauf
+// nahe an die üblichen 5 s heran.
+const KALTSTART_ZEIT = 15000;
+
 describe('FrageAnsicht', () => {
   it('geht erst nach einer Wahl mit „Weiter“ weiter', async () => {
     const onAntwort = await zeige();
@@ -34,7 +38,7 @@ describe('FrageAnsicht', () => {
 
     await fireEvent.press(screen.getByRole('button', { name: 'Weiter' }));
     expect(onAntwort).toHaveBeenCalledWith('nein');
-  });
+  }, KALTSTART_ZEIT);
 
   it('übernimmt eine schon gegebene Antwort', async () => {
     const onAntwort = await zeige({ gewaehlt: 'weissNicht' });
