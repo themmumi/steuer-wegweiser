@@ -22,8 +22,8 @@ export type Anbieter = {
 };
 
 export const anbieter: Anbieter = {
-  name: null,
-  ort: null,
+  name: 'M. K.',
+  ort: 'Feldkirch',
   kontakt: null,
   zweck: 'Allgemeine Information zur Arbeitnehmerveranlagung in Österreich.',
   richtung:

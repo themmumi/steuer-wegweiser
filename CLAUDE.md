@@ -28,6 +28,7 @@ npx jest -t "ruft onPress"                      # ein Test nach Name
 npx expo install <paket>                        # Pakete immer so; Entwicklungswerkzeuge danach nach devDependencies verschieben
 ```
 
+- **Hauptweg ist die Web-Fassung:** Dort wird entwickelt, gezeigt und getestet. Expo Go und Gerätetests kommen erst ganz am Ende; vorher nicht vorschlagen.
 - **Vorschau:** Die Server stehen in `.claude/launch.json`: `expo-web` auf Port 8081 und `expo-handy` für Expo Go auf Port 8082 (`exp://<IP des PCs>:8082`). Expo Go braucht auf Handy und PC dasselbe Expo-Konto; die Zugangsdaten gibt der Nutzer selbst ein.
 - **Nichts zu Expo hochladen** (EAS Build, EAS Update), außer auf ausdrückliche Bitte.
 - **Nie `npx prettier --write` laufen lassen.** Es gibt keine Prettier-Konfiguration, deshalb würden viele Dateien umformatiert. Maßstab ist der Stil der Datei: einfache Anführungszeichen, Zeilen bis etwa 100 Zeichen.

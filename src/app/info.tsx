@@ -1,3 +1,5 @@
+import { Platform } from 'react-native';
+
 import { useFragebogen } from '@/fragebogen/zustand';
 import { anbieter } from '@/inhalte/anbieter';
 import { Bildschirm } from '@/komponenten/Bildschirm';
@@ -70,6 +72,13 @@ export default function Info() {
           gespeichert. Auch Erinnerungen plant nur dieses Gerät; es gibt keine Push-Nachrichten. Es gibt kein Konto und keinen Server.
           Die App überträgt nichts davon und verwendet keine Dienste, die Ihr Verhalten auswerten.
         </Schrifttext>
+        {Platform.OS === 'web' ? (
+          <Schrifttext>
+            Diese Web-Fassung liegt bei GitHub. Beim Öffnen der Seite speichert GitHub die
+            IP-Adresse, zur Sicherheit. Ihre Antworten bekommt GitHub nicht. Fotos und Erinnerungen
+            gibt es nur in der App auf dem Handy.
+          </Schrifttext>
+        ) : null}
         <Schrifttext>
           Mit „Alles löschen“ ganz unten im Hauptmenü entfernen Sie all das von diesem Gerät.
         </Schrifttext>

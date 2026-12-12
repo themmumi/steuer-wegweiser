@@ -16,13 +16,13 @@ Wird am Ende jeder Sitzung aktualisiert. Stand: 11.12.2026
 - Seit 24.11.2026 neu: PDF „Meine Übersicht“, Fotos von Belegen, Lexikon „Begriffe erklärt“, Vorlesen, Erinnerungen und die Hilfe-Abfrage mit Anlaufstellen.
 - Sicherheit: Die Fotoablage ist gegen Pfade außerhalb der Ablage gesperrt. Der Skill `vibesec` ist eingerichtet.
 - Web-Fassung abgesichert (11.12.2026): `noindex,nofollow` in `public/index.html` und der Streifen `VorschauHinweis` über jeder Seite, nur im Web. Der Web-Build bricht ab, wenn `noindex` fehlt.
-- Prüfungen: 106 Tests, Typprüfung und Lint laufen fehlerfrei (Stand 11.12.2026).
+- Prüfungen: 108 Tests, Typprüfung und Lint laufen fehlerfrei (Stand 11.12.2026).
 - Der neue Aufbau ist seit 05.12.2026 auf GitHub und in der Web-Fassung online.
 
 ## Geprüft
 - 17.11.2026, iPhone mit Expo Go: Speicherung, Löschen, große Schrift, Dunkelmodus, Quellen-Links.
 - 17.11.2026: Claude hat die Texte mit den amtlichen Quellen abgeglichen. Die Ergebnisse stehen in `docs/pruefung-fachlich.md` und `docs/pruefung-rechtlich.md`.
-- 11.12.2026, Browser in Handygröße: Vorschau-Hinweis auf Hauptmenü, „Alle Themen“ und „Über diese App“ (dort im Dunkelmodus).
+- 11.12.2026, Browser in Handygröße: Fragebogen einmal ganz mit „Ja“ durchgespielt, Ergebnis, Unterlagen, Hilfe, Erinnerungen, „Über diese App“ und „Alles löschen“. Nicht geprüft: PDF und Vorlesen.
 - Die neuen Funktionen vom 24.11. sind nur im Browser geprüft.
 
 ## Offen
@@ -35,12 +35,12 @@ Wird am Ende jeder Sitzung aktualisiert. Stand: 11.12.2026
    einheitliches Block-Konzept. Neue Wünsche mit `Block`, `Liste` und `Abschnitt` umsetzen.
    Nebenbei: Der Web-Build meldet, dass die GitHub-Actions-Versionen noch Node 20 nutzen
    (nur Warnung, Build läuft).
-1. **iPhone-Test** mit `docs/geraetetest.md`. Der Server `expo-handy` läuft auf Port 8082, das Ergebnis vom Nutzer steht noch aus.
-2. **Android- und Tablet-Test.** Ist wichtig und bisher ungeprüft.
+1. **Entwickelt, gezeigt und getestet wird in der Web-Fassung** (Entscheidung des Nutzers, 11.12.2026). Expo Go kommt erst ganz am Ende.
+2. **Ganz am Ende: Gerätetest** auf iPhone, Android und Tablet mit `docs/geraetetest.md`. Fotos von Belegen und Erinnerungen gibt es nur dort, nicht im Web.
 3. **Menüweg in FinanzOnline:** noch nicht belegt.
 4. **Formular L 1 für 2026:** Punkte und Kennzahlen neu abgleichen, sobald es veröffentlicht ist.
 5. **Fachliche Prüfung** aller Texte durch eine Fachperson und rechtliche Prüfung durch eine Anwältin oder einen Anwalt.
-6. **Angaben zum Anbieter** in `src/inhalte/anbieter.ts` (betrifft auch die Web-Fassung, weil sie online bleibt): Name, Ort und Kontakt kommen nur vom Nutzer.
+6. **Angaben zum Anbieter:** vorerst „M. K., Feldkirch“ (Entscheidung des Nutzers, 11.12.2026). Vor der echten Veröffentlichung voller Name und Kontakt.
 7. **Später:**
    - Test mit echten Menschen vor der Veröffentlichung;
    - eigene Fassung für Grenzgänger;
