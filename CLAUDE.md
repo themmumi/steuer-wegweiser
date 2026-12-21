@@ -8,7 +8,13 @@ Smartphone-App (Expo SDK 58, React Native, TypeScript) für Arbeitnehmer in Öst
 
 Die Zielgruppe reicht von jungen Arbeitnehmern bis kurz vor der Pension. Deshalb gilt überall: einfache Bedienung, große Schrift, verständliche Sprache.
 
-Der aktuelle Stand und die offenen Punkte stehen in `STATUS.md`. Der Plan steht in `docs/plan.md`; vor größeren Entscheidungen dort die rechtliche Grenze (Abschnitt 3) und den Datenschutz (Abschnitt 4) nachlesen.
+Der aktuelle Stand und die offenen Punkte stehen in `STATUS.md` (wird beim Start mitgeladen, siehe unten). Der Plan steht in `docs/plan.md`; vor größeren Entscheidungen dort die rechtliche Grenze (Abschnitt 3) und den Datenschutz (Abschnitt 4) nachlesen.
+
+## Übergabe
+
+Der neueste Abschnitt gilt vor allen älteren:
+
+@STATUS.md
 
 ## Kundendaten – absolute Sperre
 
@@ -161,3 +167,5 @@ npx expo install <paket>                        # Pakete immer so; Entwicklungsw
     https://themmumi.github.io/steuer-wegweiser/
   - Den Commit-Autor nicht ändern, keine globale Git-Identität setzen.
 - **`STATUS.md` am Ende jeder Sitzung aktualisieren:** Stand, Geprüftes und offene Punkte.
+  Dort bleiben nur die neueste Übergabe und das Projektbild; die vorige kommt oben in `STATUS-archiv.md`.
+  Noch offene Punkte dabei in die neue Übergabe mitnehmen.

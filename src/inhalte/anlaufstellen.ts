@@ -66,11 +66,11 @@ export const anlaufstellen: readonly Anlaufstelle[] = [
     wasSieTut:
       'Das Finanzamt beantwortet am Telefon Fragen von Privatpersonen, auch zur Arbeitnehmerveranlagung.',
     kontakte: [
-      { art: 'telefon', titel: 'Anrufen: 050 233 233', nummer: '050233233' },
+      { art: 'telefon', titel: 'Anrufen: 050 233 233 (aus dem Ausland: +43 50 233 233)', nummer: '+4350233233' },
       { art: 'link', titel: 'Erreichbarkeit und Chat auf der Seite des Finanzamts', url: FA_SEITE.url },
     ],
     quelle: FA_SEITE,
-    abgleichAm: '2026-11-24',
+    abgleichAm: '2026-12-21',
   },
   {
     id: 'finanzamt-termin',
@@ -83,7 +83,7 @@ export const anlaufstellen: readonly Anlaufstelle[] = [
       { art: 'telefon', titel: 'Termin telefonisch: 050 233 700', nummer: '050233700' },
     ],
     quelle: TERMIN_SEITE,
-    abgleichAm: '2026-11-24',
+    abgleichAm: '2026-12-21',
   },
   {
     id: 'finanzonline-hotline',
@@ -92,7 +92,7 @@ export const anlaufstellen: readonly Anlaufstelle[] = [
     wasSieTut:
       'Die Hotline beantwortet technische Fragen zu FinanzOnline, zum Beispiel zur Anmeldung. Fragen zur Steuer selbst beantwortet sie nicht, und bei Problemen mit dem eigenen Computer oder Internet hilft sie nicht.',
     kontakte: [
-      { art: 'telefon', titel: 'Anrufen: 050 233 790', nummer: '050233790' },
+      { art: 'telefon', titel: 'Anrufen: 050 233 790 (aus dem Ausland: +43 50 233 790)', nummer: '+4350233790' },
       {
         art: 'link',
         titel: 'Seite der Hotline',
@@ -103,7 +103,7 @@ export const anlaufstellen: readonly Anlaufstelle[] = [
       titel: 'Finanzministerium: FinanzOnline-Hotline',
       url: 'https://www.bmf.gv.at/services/finanzonline/fon-hotline.html',
     },
-    abgleichAm: '2026-11-24',
+    abgleichAm: '2026-12-21',
   },
   {
     id: 'ak-vorarlberg',
@@ -120,7 +120,7 @@ export const anlaufstellen: readonly Anlaufstelle[] = [
       { art: 'telefon', titel: 'Sekretariat: 050 258 3100', nummer: '0502583100' },
     ],
     quelle: AK_SEITE,
-    abgleichAm: '2026-11-24',
+    abgleichAm: '2026-12-21',
   },
   {
     id: 'steuerberatung',
@@ -139,7 +139,7 @@ export const anlaufstellen: readonly Anlaufstelle[] = [
       titel: 'Kammer der Steuerberater:innen und Wirtschaftsprüfer:innen: Mitgliederverzeichnis',
       url: 'https://www.ksw.or.at/mitgliederverzeichnis/',
     },
-    abgleichAm: '2026-11-24',
+    abgleichAm: '2026-12-21',
   },
   {
     id: 'llv-gesundheit',
@@ -159,7 +159,7 @@ export const anlaufstellen: readonly Anlaufstelle[] = [
       titel: 'Landesverwaltung Liechtenstein: Krankenversicherung für Grenzgänger aus Österreich',
       url: 'https://www.llv.li/en/individuals/job-and-workplace/insurance/border-crossers-from-oesterreich',
     },
-    abgleichAm: '2026-12-13',
+    abgleichAm: '2026-12-21',
   },
   {
     id: 'llv-steuer',
@@ -179,7 +179,7 @@ export const anlaufstellen: readonly Anlaufstelle[] = [
       titel: 'Steuerverwaltung Liechtenstein: Kontakt',
       url: 'https://www.llv.li/en/national-administration/fiscal-authority/contact',
     },
-    abgleichAm: '2026-12-13',
+    abgleichAm: '2026-12-21',
   },
   {
     id: 'ahv-li',
@@ -200,7 +200,7 @@ export const anlaufstellen: readonly Anlaufstelle[] = [
       titel: 'AHV-IV-FAK Liechtenstein: Kontakt',
       url: 'https://www.ahv.li/ueber-uns/kontakt',
     },
-    abgleichAm: '2026-12-13',
+    abgleichAm: '2026-12-21',
   },
   {
     id: 'bag',
@@ -219,7 +219,7 @@ export const anlaufstellen: readonly Anlaufstelle[] = [
       titel: 'Bundesamt für Gesundheit: Krankenversicherung für Grenzgänger',
       url: 'https://www.bag.admin.ch/de/krankenversicherung-grenzgaengerinnen-und-grenzgaenger-in-der-schweiz',
     },
-    abgleichAm: '2026-12-13',
+    abgleichAm: '2026-12-21',
   },
   {
     id: 'sg-steueramt',
@@ -259,7 +259,7 @@ export const anlaufstellen: readonly Anlaufstelle[] = [
       titel: 'Österreichische Gesundheitskasse: Grenzgänger*innen',
       url: 'https://www.gesundheitskasse.at/cdscontent/?contentid=10007.870661',
     },
-    abgleichAm: '2026-12-13',
+    abgleichAm: '2026-12-21',
   },
   {
     id: 'familienservice',
@@ -279,7 +279,7 @@ export const anlaufstellen: readonly Anlaufstelle[] = [
       titel: 'oesterreich.gv.at: Grenzüberschreitende Familienleistungen in der EU',
       url: 'https://www.oesterreich.gv.at/de/themen/familie_und_partnerschaft/finanzielle-unterstuetzungen/Grenz%C3%BCberschreitende-Familienleistungen-in-der-EU',
     },
-    abgleichAm: '2026-12-13',
+    abgleichAm: '2026-12-21',
   },
   {
     id: 'ams',
@@ -298,7 +298,7 @@ export const anlaufstellen: readonly Anlaufstelle[] = [
       titel: 'AMS: Arbeitslosengeld und Versicherungszeiten in EWR-Ländern und der Schweiz',
       url: 'https://www.ams.at/arbeitsuchende/arbeitslos-was-tun/geld-vom-ams/arbeitslosengeld-notstandshilfe-und-arbeitslosenversicherung-in-einem-ewr-land-',
     },
-    abgleichAm: '2026-12-13',
+    abgleichAm: '2026-12-21',
   },
   {
     id: 'finanzamt-grossbetriebe',
@@ -317,7 +317,7 @@ export const anlaufstellen: readonly Anlaufstelle[] = [
       titel: 'Finanzministerium: Rückerstattung österreichischer Abzugsteuer',
       url: 'https://www.bmf.gv.at/themen/steuern/internationales-steuerrecht/rueckerstattung/rueckerstattung-oesterreichischer-abzugsteuer.html',
     },
-    abgleichAm: '2026-12-13',
+    abgleichAm: '2026-12-21',
   },
 ];
 

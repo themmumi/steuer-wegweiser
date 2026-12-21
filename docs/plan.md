@@ -232,7 +232,7 @@ Steuerinhalte veralten jedes Jahr. Deshalb gibt es einen festen Termin **im Jän
 3. **Fristen:** Termine für Erklärung, Vorauszahlungen, Antrag in der Schweiz und Krankenversicherung (`grenzgaenger/fristen.ts` und die Texte, auf die sie sich stützen).
 4. **Quellen:** Sind alle Adressen noch erreichbar? Gibt es eine neue Fassung der Lohnsteuerrichtlinien und des Steuerbuchs?
 5. **Anlaufstellen:** Telefonnummern und Seiten in `anlaufstellen.ts`; zusätzlich vor jeder Veröffentlichung.
-6. **Offene Fachfragen:** Liste in `STATUS.md` durchgehen. Gibt es inzwischen eine amtliche Aussage?
+6. **Offene Fachfragen:** Liste in `docs/pruefung-fachlich.md` (Nachtrag 21.12.2026) durchgehen. Gibt es inzwischen eine amtliche Aussage?
 
 **Sofort, wenn es so weit ist:**
 

@@ -11,6 +11,7 @@ describe('VorschauHinweis', () => {
     await render(<VorschauHinweis />);
 
     expect(screen.getByText(VORSCHAU_TEXT)).toBeTruthy();
+    expect(VORSCHAU_TEXT).toContain('noch nicht fachlich geprüft');
   });
 
   it('zeigt auf dem Handy keinen Vorschau-Hinweis', async () => {

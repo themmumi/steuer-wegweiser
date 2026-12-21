@@ -6,7 +6,7 @@ import { useFarben } from '@/design/useFarben';
 import { Schrifttext } from './Schrifttext';
 
 export const VORSCHAU_TEXT =
-  'Vorschau eines privaten Projekts – kein Angebot, keine Steuerberatung.';
+  'Vorschau eines privaten Projekts – noch nicht fachlich geprüft, kein Angebot, keine Steuerberatung.';
 
 /**
  * Schmaler Streifen über jeder Seite der Web-Fassung. Er scrollt nicht mit und lässt sich

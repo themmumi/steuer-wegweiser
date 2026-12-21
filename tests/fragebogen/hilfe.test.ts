@@ -15,7 +15,7 @@ describe('Anlaufstellen', () => {
         if (k.art === 'link') {
           expect(erlaubt(k.url)).toBe(true);
         } else {
-          expect(k.nummer).toMatch(/^(0|\+423|\+41)\d{6,}$/);
+          expect(k.nummer).toMatch(/^(0|\+423|\+41|\+43)\d{6,}$/);
           // Die angezeigte Nummer ist dieselbe, nur mit Leerzeichen.
           expect(k.titel.replace(/\D/g, '')).toContain(k.nummer.replace('+', ''));
         }
