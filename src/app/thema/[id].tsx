@@ -38,7 +38,11 @@ export default function ThemaDetail() {
   // Wer sich gut auskennt, sucht meist zuerst, wo es im Formular steht.
   const profi = erfahrung === 'profi';
   const wegweiser = (
-    <FormularWegweiser formulare={formulare} finanzOnline={thema.finanzOnline} />
+    <FormularWegweiser
+      formulare={formulare}
+      finanzOnline={thema.finanzOnline}
+      steuerjahr={fragebogen.steuerjahr}
+    />
   );
 
   return (

@@ -1,6 +1,6 @@
 import type { Thema } from '@/fragebogen/typen';
 
-import { FORMULAR_STAND, KENNZAHLEN_LISTE } from './formular';
+import { FORMULAR_L1, FORMULAR_STAND } from './formular';
 
 export const bildung: Thema = {
   id: 'bildung',
@@ -33,13 +33,14 @@ export const bildung: Thema = {
     stand: FORMULAR_STAND,
     felder: [
       {
+        punkt: '10.2.6',
         kennzahl: '722',
         bezeichnung: 'Fortbildungs-, Ausbildungs- und Umschulungskosten',
       },
     ],
     beilagen: [],
     hinweise: [],
-    quellen: [KENNZAHLEN_LISTE],
+    quellen: [FORMULAR_L1],
   },
   finanzOnline: null,
   quellen: [

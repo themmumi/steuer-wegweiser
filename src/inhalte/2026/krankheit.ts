@@ -1,6 +1,6 @@
 import type { Thema } from '@/fragebogen/typen';
 
-import { FORMULAR_STAND, AUSFUELLHILFE_L2, KENNZAHLEN_LISTE } from './formular';
+import { FORMULAR_L1, FORMULAR_STAND, KENNZAHLEN_LISTE_2025 } from './formular';
 
 export const krankheit: Thema = {
   id: 'krankheit',
@@ -46,17 +46,20 @@ export const krankheit: Thema = {
   imFormular: {
     stand: FORMULAR_STAND,
     felder: [
-      { kennzahl: '730', bezeichnung: 'Krankheitskosten (inkl. Zahnersatz)' },
-      { bezeichnung: 'Grad der Behinderung' },
+      { kennzahl: '730', bezeichnung: 'Krankheitskosten (inkl. Zahnersatz)', ungeprueft: true },
+      { bezeichnung: 'Grad der Behinderung', ungeprueft: true },
       {
         kennzahl: '439',
         bezeichnung:
           'Anstelle der pauschalen Freibeträge werden tatsächliche Kosten geltend gemacht',
+        ungeprueft: true,
       },
     ],
     beilagen: ['L 1ab – für außergewöhnliche Belastungen'],
-    hinweise: [],
-    quellen: [AUSFUELLHILFE_L2, KENNZAHLEN_LISTE],
+    hinweise: [
+      'Diese Felder stehen in der Beilage L 1ab. Belegt sind sie nur für 2025, weil die Beilage für 2026 noch nicht zu finden war.',
+    ],
+    quellen: [FORMULAR_L1, KENNZAHLEN_LISTE_2025],
   },
   finanzOnline: null,
   quellen: [

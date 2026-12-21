@@ -1,6 +1,6 @@
 import type { Thema } from '@/fragebogen/typen';
 
-import { FORMULAR_STAND, KENNZAHLEN_LISTE } from './formular';
+import { FORMULAR_L1, FORMULAR_STAND } from './formular';
 
 export const telearbeit: Thema = {
   id: 'telearbeit',
@@ -34,13 +34,15 @@ export const telearbeit: Thema = {
     stand: FORMULAR_STAND,
     felder: [
       {
+        punkt: '10.1.2',
         kennzahl: '158',
-        bezeichnung: 'Gesamte Ausgaben für ergonomisch geeignetes Mobiliar für Telearbeit',
+        bezeichnung:
+          'Gesamte Ausgaben im Veranlagungsjahr für ergonomisch geeignetes Mobiliar für Telearbeit',
       },
     ],
     beilagen: [],
     hinweise: [],
-    quellen: [KENNZAHLEN_LISTE],
+    quellen: [FORMULAR_L1],
   },
   finanzOnline: null,
   quellen: [

@@ -19,7 +19,7 @@ export default function Hinweis() {
       <Hinweisbox titel="Das macht die App" ton="info" symbol="checkmark-circle-outline">
         <Schrifttext>
           Sie erklärt allgemein, was Arbeitnehmerinnen und Arbeitnehmer von der Steuer absetzen
-          können, und zeigt, wo Sie es in FinanzOnline eintragen.
+          können, und zeigt, wo das in der Erklärung steht.
         </Schrifttext>
       </Hinweisbox>
       <Hinweisbox titel="Das macht die App nicht" symbol="close-circle-outline">

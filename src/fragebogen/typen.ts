@@ -59,6 +59,12 @@ export type FormularFeld = {
   /** Kennzahl des Feldes, z. B. „718“, falls es eine gibt. */
   kennzahl?: string;
   bezeichnung: string;
+  /**
+   * `true`, wenn das Feld nur in einem Formular eines früheren Jahres belegt ist und für das
+   * Steuerjahr noch nicht geprüft wurde. Die App zeigt das sichtbar an. Steht `stand` des
+   * Formulars auf einem früheren Jahr, gilt jedes Feld als ungeprüft.
+   */
+  ungeprueft?: true;
 };
 
 /**
@@ -66,7 +72,10 @@ export type FormularFeld = {
  * Punkte und Kennzahlen können sich von Jahr zu Jahr ändern, deshalb steht der Stand dabei.
  */
 export type FormularHinweis = {
-  /** Nach welchem Formular die Angaben belegt sind, z. B. „Formular L 1 für 2025“ oder „Formular L 1i für 2025“. */
+  /**
+   * Nach welchem Formular die Angaben belegt sind, z. B. „Formular L 1 für 2026“. Endet mit dem
+   * Jahr. Ist es nicht das Steuerjahr, zeigt die App die Angaben als ungeprüft.
+   */
   stand: string;
   felder: readonly FormularFeld[];
   /** Beilagen zu diesem Formular, die für das Thema gebraucht werden, mit kurzem Zweck. */

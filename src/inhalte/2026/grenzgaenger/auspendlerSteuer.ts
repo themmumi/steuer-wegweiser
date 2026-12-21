@@ -28,7 +28,7 @@ const STEUER_IM_L17: FormularHinweis = {
   felder: [{ punkt: '6', kennzahl: '358', bezeichnung: 'Einbehaltene Steuer' }],
   beilagen: [],
   hinweise: [
-    'Ohne Formular L 17, also bei nur zwölf Monatslöhnen, steht die anzurechnende ausländische Steuer laut Steuerbuch im L 1i unter der Kennzahl 377.',
+    'Ohne Formular L 17, also bei nur zwölf Monatslöhnen, steht die anzurechnende ausländische Steuer laut Steuerbuch im L 1i unter der Kennzahl 377. Diese Kennzahl ist nur für 2025 belegt und für 2026 noch nicht geprüft.',
   ],
   quellen: [L17, STEUERBUCH],
 };

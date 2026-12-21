@@ -32,7 +32,7 @@ function druckeImBrowser(html: string) {
 }
 
 /**
- * Erstellt auf dem Gerät ein PDF mit Ergebnis und Unterlagen-Checkliste und
+ * Erstellt auf dem Gerät ein PDF mit Ergebnis, Formular-Zettel und Unterlagen-Checkliste und
  * öffnet das Teilen-Menü (speichern, drucken, per Mail schicken). Nichts
  * verlässt das Gerät, außer man teilt es selbst.
  */
@@ -75,7 +75,7 @@ export function PdfKnopf() {
       <Knopf
         titel="Als PDF speichern oder teilen"
         art="neben"
-        vorleseHinweis="Erstellt ein PDF mit Ihrem Ergebnis und Ihrer Unterlagen-Liste"
+        vorleseHinweis="Erstellt ein PDF mit Ihrem Ergebnis, dem Formular-Zettel und Ihrer Unterlagen-Liste"
         onPress={erstelle}
       />
       <Schrifttext gedaempft>

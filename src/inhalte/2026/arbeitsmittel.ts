@@ -1,6 +1,6 @@
 import type { Thema } from '@/fragebogen/typen';
 
-import { FORMULAR_STAND, AUSFUELLHILFE_L2, KENNZAHLEN_LISTE } from './formular';
+import { FORMULAR_L1, FORMULAR_STAND } from './formular';
 
 export const arbeitsmittel: Thema = {
   id: 'arbeitsmittel',
@@ -33,10 +33,18 @@ export const arbeitsmittel: Thema = {
   imFormular: {
     stand: FORMULAR_STAND,
     felder: [
-      { kennzahl: '719', bezeichnung: 'Arbeitsmittel' },
-      { kennzahl: '169', bezeichnung: 'Digitale Arbeitsmittel' },
       {
-        punkt: '10.7',
+        punkt: '10.2.2',
+        kennzahl: '169',
+        bezeichnung: 'Digitale Arbeitsmittel (z. B. Computer, Internet)',
+      },
+      {
+        punkt: '10.2.3',
+        kennzahl: '719',
+        bezeichnung: 'Andere Arbeitsmittel, die nicht in Kennzahl 169 zu erfassen sind',
+      },
+      {
+        punkt: '10.2.4',
         kennzahl: '720',
         bezeichnung:
           'Fachliteratur (keine allgemein bildenden Werke wie Lexika, Nachschlagewerke, Zeitungen etc.)',
@@ -44,7 +52,7 @@ export const arbeitsmittel: Thema = {
     ],
     beilagen: [],
     hinweise: [],
-    quellen: [AUSFUELLHILFE_L2, KENNZAHLEN_LISTE],
+    quellen: [FORMULAR_L1],
   },
   finanzOnline: null,
   quellen: [

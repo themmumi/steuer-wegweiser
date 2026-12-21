@@ -1,6 +1,6 @@
 import type { Thema } from '@/fragebogen/typen';
 
-import { FORMULAR_STAND, KENNZAHLEN_LISTE } from './formular';
+import { FORMULAR_L1, FORMULAR_STAND } from './formular';
 
 export const arbeitgeber: Thema = {
   id: 'arbeitgeber',
@@ -31,12 +31,13 @@ export const arbeitgeber: Thema = {
     stand: FORMULAR_STAND,
     felder: [
       {
-        bezeichnung: 'Anzahl der inländischen gehalts- oder pensionsauszahlenden Stellen',
+        punkt: '4',
+        bezeichnung: 'Anzahl der (inländischen) gehalts- oder pensionsauszahlenden Stellen im Jahr 2026',
       },
     ],
     beilagen: [],
     hinweise: [],
-    quellen: [KENNZAHLEN_LISTE],
+    quellen: [FORMULAR_L1],
   },
   finanzOnline: null,
   quellen: [

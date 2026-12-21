@@ -84,7 +84,7 @@ export const grenzGrundwissen: readonly Artikel[] = [
       'Formular L 17: Das ist der Lohnausweis für das österreichische Finanzamt, in Euro. Er ist bei 13 oder 14 Monatslöhnen jedenfalls nötig. Nur mit vollständigem L 17 zählen der begünstigte Steuersatz für Sonderzahlungen und die im Ausland abgezogene Steuer.',
       'Das L 17 soll grundsätzlich der Arbeitgeber elektronisch übermitteln. Ob er das macht, kann man im Lohnbüro erfragen.',
       'Wer nur zwölf Monatslöhne ohne Sonderzahlungen bekommt, kann die Einkünfte vereinfacht direkt im L 1i angeben.',
-      'Das L 1 und die Beilage L 1i gibt es auch in FinanzOnline. Belegt sind hier die Formulare für 2025; die für 2026 können anders nummeriert sein.',
+      'Das L 1 und die Beilage L 1i gibt es auch in FinanzOnline. Das L 1 und das L 17 sind hier für 2026 belegt. Das L 1i ist nur für 2025 belegt; das für 2026 kann anders nummeriert sein.',
     ],
     quellen: [STEUERBUCH, BMF_AUSLAND, L17A],
     geprueftAm: null,

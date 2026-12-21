@@ -3,6 +3,184 @@
 Ältere Übergaben, unverändert aus `STATUS.md` verschoben, neueste zuerst. Wird nicht beim Start geladen.
 Bei Widerspruch gilt `STATUS.md`.
 
+## Übergabe 21.12.2026, 23:15 Uhr
+
+### Stand
+- **Block 2 von 3 zum Formular-Zettel fertig,** nur lokal, nicht hochgeladen. Block 1 (Formulare 2026) steht in der Übergabe davor im Archiv.
+- **Neuer Bildschirm „Mein Formular-Zettel“** (`/zettel`), erreichbar aus dem Ergebnis und dem Hauptmenü (nach dem Fragebogen). Er zeigt die Themen aus dem Ergebnis nach Formular geordnet (L 1, L 1i, L 17, E 9), mit Kennzahl, Punkt und Beilagen. „Bitte selbst prüfen“ steht getrennt, Pflicht-Themen tragen „Das sollten Sie beachten“, Themen ohne Formularangabe stehen am Ende mit Link zur Erklärung.
+- Der Zettel sagt ausdrücklich, dass die App nicht sagt, was man einträgt. Was für 2026 nicht belegt ist (L 1i, L 1ab), steht dort genauso markiert wie auf den Themenseiten.
+- Auf den Themenseiten steht statt „wird noch ergänzt“ jetzt „Zu diesem Thema nennt die App keine Stelle im Formular.“
+- Geprüft: 247 Tests, Typprüfung und Lint fehlerfrei. Im Browser in Handygröße mit leerem Stand und einem erfundenen Grenzgänger-Fall (Liechtenstein) durchgesehen; Knopf im Ergebnis führt hin, keine Fehler in der Konsole. Testdaten danach wieder aus dem Browser entfernt.
+
+### Commits
+- `03d9449` Formularangaben auf L 1 und L 17 für 2026, Ungeprüftes markiert (Block 1)
+- `57e3c0b` „Mein Formular-Zettel“ (Block 2)
+
+### Entscheidungen
+- Unterlagen stehen nicht noch einmal auf dem Zettel; der Hauptknopf führt zu „Meine Unterlagen“. So gibt es keine doppelte Liste.
+- Hinweise eines Formulars stehen auf dem Zettel nur, wenn ein Thema keine Felder hat (z. B. Spenden: „wird automatisch berücksichtigt“).
+
+### Offen und ungeprüft
+- **L 1i, L 1ab, L 1k, L 1d für 2026** erneut suchen; dann die Markierungen entfernen.
+- **Steueramt St. Gallen:** Der Nutzer prüft https://www.sg.ch/steuern-finanzen/steuern/steuerarten/quellensteuer.html am Handy (Nummer +41 58 229 48 22).
+- Zettel bei Arbeit in zwei Ländern im selben Jahr und für Einpendler aus der Schweiz (E 9) nicht im Browser angesehen, nur über Tests.
+- Weiter offen: Vorwahlen der Anlaufstellen, Gerätetests (Vorlesen, PDF, Erinnerungen, Dunkelmodus), zehn Fachfragen (`docs/pruefung-fachlich.md`), `npm audit`, Web-Build ohne Tests, kleine Schwächen beim Speichern und Löschen, `/weiter` mit `HANDOFF.md`.
+
+### Wartet auf den Nutzer
+1. Block 3 freigeben: Zettel ins PDF, Prüfunterlagen nachführen.
+2. St. Gallen am Handy prüfen.
+3. Hochladen freigeben (nur lokal: `AUDIT.md`, Blöcke 1 und 2, Übergaben).
+4. Weiter offen: Geld und Kontakt, Fachperson und Anwalt, Web-Fassung am Handy, `docs/intern/` sichern, Verschlüsselung.
+
+### Nächste Schritte (Empfehlung)
+1. **Block 3:** Zettel ins PDF „Meine Übersicht“ (gleiche Funktion `formularZettel`), PDFs für Österreich, Liechtenstein und Schweiz ansehen; Prüfunterlagen für Fachperson und Anwalt um Zettel und Stand 2026 ergänzen. Den Zettel anwaltlich mitprüfen lassen.
+2. Danach Prüfunterlagen weitergeben.
+
+### Kniff
+- Zum Durchspielen im Browser: `localStorage` mit `antworten-2026` (Frage-ID → `ja`/`nein`/`weissNicht`) und `lage-2026` setzen, neu laden, danach wieder entfernen. Unbeantwortete Fragen zählen als „bitte selbst prüfen“.
+- Formulare 2026: `.../pdfs/2026/<Name>.pdf?open=download` (L 1, L 17) oder `.../pdfd/2026/<Name>.pdf` (L 2, L 17a).
+
+### Im Archiv nachlesen
+Block 1 im Detail, frühere Entscheidungen und Gründe, Fundstellen, Liste des Geprüften.
+
+## Übergabe 21.12.2026, 22:30 Uhr
+
+### Stand
+- **Block 1 von 3 zum Formular-Zettel fertig** (Nr. 1 der Top 5 in `AUDIT.md`), nur lokal, nicht hochgeladen.
+- Formularangaben auf 2026 umgestellt: abgeglichen mit dem Formular L 1 (Version vom 15.04.2026), der Ausfüllhilfe L 2 (06.05.2026), dem L 17 (06.07.2026) und der Ausfüllhilfe L 17a (30.09.2026). Die Kennzahlen sind gleich geblieben, die Punkte bei den Werbungskosten haben neue Nummern (z. B. Fachliteratur 10.2.4 statt 10.7).
+- **Neu belegt:** Die Betriebsratsumlage steht laut L 1 für 2026 unter Kennzahl 724 (Punkt 10.2.10). Die Kennzahl 187 nur im L 1i bestätigt jetzt auch das L 17 für 2026.
+- **Sichtbar „für 2026 noch nicht geprüft“:** alle Angaben zum L 1i (Kennzahlen 154, 377, 544 und die Punkte) und die Felder der Beilage L 1ab bei Krankheit (730, 439, Grad der Behinderung). Beide Beilagen waren für 2026 noch nicht zu finden. Tests erzwingen jetzt bei jeder Kennzahl entweder eine Quelle 2026 oder diese Markierung.
+- Toter Spenden-Link ersetzt (Inhalt der neuen Seite verglichen). Das FinanzOnline-Versprechen ist aus der App genommen: Der Hinweis-Bildschirm sagt jetzt „zeigt, wo das in der Erklärung steht“, und „Der Weg durch FinanzOnline wird noch ergänzt“ fällt weg.
+- Geprüft: 240 Tests, Typprüfung und Lint fehlerfrei; zwei Themenseiten im Browser in Handygröße angesehen.
+
+### Commits
+- `03d9449` Formularangaben auf L 1 und L 17 für 2026, Ungeprüftes markiert
+
+### Entscheidungen
+- FinanzOnline: Versprechen herausnehmen statt Wege ergänzen; ohne echten Zugang ist der Weg nicht belegbar. Das Feld `finanzOnline` bleibt im Datenmodell, falls er später belegt wird.
+- Was für 2026 nicht belegt ist, bleibt mit Stand 2025 in der App, aber sichtbar markiert.
+
+### Offen und ungeprüft
+- **L 1i, L 1ab, L 1k, L 1d für 2026** erneut suchen (bisher nur eine Webseite statt des PDFs); dann Markierungen entfernen.
+- **Steueramt St. Gallen:** weiterhin nicht erreichbar, Stand 13.12.2026. Der Nutzer prüft https://www.sg.ch/steuern-finanzen/steuern/steuerarten/quellensteuer.html am Handy (Nummer +41 58 229 48 22).
+- Bei elf Themen steht noch „Wo das im Formular steht, wird noch ergänzt“, auch wo es keine Formularstelle gibt; das gehört in Block 2.
+- Weiter offen aus der vorigen Übergabe: Vorwahlen der Anlaufstellen, Gerätetests (Vorlesen, PDF, Erinnerungen, Dunkelmodus), zehn Fachfragen (`docs/pruefung-fachlich.md`), `npm audit`, Web-Build ohne Tests, kleine Schwächen beim Speichern und Löschen, `/weiter` mit `HANDOFF.md`.
+
+### Wartet auf den Nutzer
+1. Block 2 freigeben: den Formular-Zettel als Bildschirm ab dem Ergebnis.
+2. St. Gallen am Handy prüfen und Ergebnis melden.
+3. Hochladen freigeben (nur lokal: `AUDIT.md`, `STATUS.md` mit Archiv und dieser Block).
+4. Weiter offen: Geld und Kontakt, Fachperson und Anwalt, Web-Fassung am Handy, `docs/intern/` sichern, Verschlüsselung.
+
+### Nächste Schritte (Empfehlung)
+1. **Block 2:** „Mein Formular-Zettel“ als Bildschirm: passende Themen nach Formular geordnet, mit Kennzahl, Beilage und Unterlagen; „bitte selbst prüfen“ getrennt; Ungeprüftes markiert. Sagt nur, wo etwas steht.
+2. **Block 3:** Zettel ins PDF, Prüfunterlagen nachführen.
+3. Danach Prüfunterlagen an Fachperson und Anwalt.
+
+### Kniff
+- Formulare 2026 liegen als PDF unter `.../pdfs/2026/<Name>.pdf?open=download` (L 1, L 17) oder `.../pdfd/2026/<Name>.pdf` (L 2, L 17a). Ohne `?open=download` kommt nur eine Webseite. `pdftotext -layout` und `-raw` aus Git Bash lesen sie.
+
+### Im Archiv nachlesen
+Frühere Entscheidungen und Gründe, Ideen, Fundstellen in den Lohnsteuerrichtlinien, Kniffe zum Durchspielen im Browser, Liste des Geprüften.
+
+## Übergabe 21.12.2026, 20:21 Uhr
+
+### Stand
+- **Bestandsaufnahme fertig:** `AUDIT.md` bewertet sechs Bereiche, nennt die Top 5 und was noch zu belegen ist. Fünfmal gelb; rot ist das Ergebnis für den Nutzer, weil Kennzahlen nur auf den Themenseiten stehen und der Weg in FinanzOnline bei allen 34 Themen fehlt.
+- **Nur Analyse, an der App wurde nichts geändert.** Online ist weiter der Stand `3c4d49f` (auf `origin/main` als `754993f`).
+- Geprüft: 235 Tests, Typprüfung und Lint fehlerfrei; alle 67 Quellen-Adressen der Inhalte aufgerufen; zwei Seiten im Browser in Handygröße geöffnet. Dass eine Quelle erreichbar ist, sagt nichts darüber, ob ihr Inhalt gleich blieb.
+- **Neu gefunden:**
+  - Ausfüllhilfen L 2 und L 17a für 2026 sind erschienen, die App nennt noch 2025. Verglichen und gleich: Kennzahlen 718, 916, 720, 721, 350, 351, 347, 357, 358 und die Punkte 5.1.1 bis 5.1.3. Die übrigen und das L 1i sind offen.
+  - Der Quellen-Link beim Thema „Spenden und Kirchenbeitrag“ ist tot; die neue Adresse steht in `AUDIT.md`.
+  - `hinweis.tsx` verspricht den Weg in FinanzOnline, den es noch nicht gibt.
+  - Der Prüfbericht sagt, die App nenne die strittige Einkommensgrenze nicht; im Grenzgänger-Thema steht sie aber.
+
+### Commits
+- `212bea5` `AUDIT.md`: Bestandsaufnahme mit Top 5 und Empfehlung
+
+### Entscheidungen
+- Keine neuen. **Die Auswahl aus den Top 5 steht aus;** vorher nichts davon umsetzen.
+- Früher entschieden und weiter gültig: Der Beta-Hinweis steht nur in der Web-Fassung im Streifen; vor einem Gerätetest mit anderen Menschen neu entscheiden.
+
+### Offen und ungeprüft
+- **Steueramt St. Gallen:** Die Seite war wieder nicht erreichbar, Stand bleibt 13.12.2026. Betroffen sind die Nummer +41 58 229 48 22 und drei Quellen zur Schweiz. Vorschlag: einmal über Mobilfunk öffnen, danach `abgleichAm` in `anlaufstellen.ts` setzen.
+- **Formulare für 2026:** L 1, L 1i und L 17 selbst suchen; die geratenen Adressen liefern nur eine Webseite statt des PDFs.
+- **Anlaufstellen:** Vorwahl aus dem Ausland für 050 233 700 und 0800 240 262 nicht belegt; Nummer der Gesundheitskasse für Grenzgänger steht dort nur unter Burgenland. Beides deshalb nicht in der App.
+- Hörbarer Ton beim Vorlesen, PDF und Erinnerungen auf dem Handy; PDFs für die Schweiz ansehen; ganzer Fragebogen bei Arbeit in zwei Ländern; Grenzgänger-Seiten im Dunkelmodus.
+- **Zehn Fachfragen:** `docs/pruefung-fachlich.md`, Nachtrag 21.12.2026.
+- **Abhängigkeiten:** `npm audit` meldet 23 Warnungen, eine kritisch (`cross-spawn`, Entwicklungswerkzeuge). Mit dem nächsten Expo-Update erneut prüfen, nie `npm audit fix --force`.
+- **Web-Build:** läuft ohne Tests, Typprüfung und Lint; die GitHub-Actions-Versionen sind noch für Node 20 gebaut.
+- **Kleine Schwächen, nicht behoben:** Fehler beim Speichern und Löschen werden nicht gemeldet; „Alles löschen“ erscheint erst nach der ersten Antwort.
+- `/weiter` und `/abschliessen` sind in einem Projekt mit `HANDOFF.md` noch nicht getestet.
+
+### Wartet auf den Nutzer
+1. **Aus den Top 5 in `AUDIT.md` auswählen,** womit es weitergeht.
+2. Soll die App Geld einbringen? Danach voller Name und Kontakt (bisher „M. K., Feldkirch“).
+3. Fachperson sowie Anwältin oder Anwalt finden.
+4. Web-Fassung am Handy ansehen und einmal „Vorlesen“ antippen.
+5. `docs/intern/` an einem privaten Ort sichern (nicht über Git gesichert).
+6. Sollen Antworten verschlüsselt gespeichert und aus der Gerätesicherung ausgenommen werden? Empfehlung: erst vor den App-Stores.
+7. Hochladen freigeben: nur lokal sind `AUDIT.md` und `STATUS.md` mit Archiv. `AUDIT.md` würde damit öffentlich.
+
+### Nächste Schritte (Empfehlung, noch nicht freigegeben)
+1. Formularangaben auf 2026 umstellen, toten Link ersetzen, Text auf dem Hinweis-Bildschirm anpassen.
+2. „Mein Formular-Zettel“ für Ergebnis und PDF bauen (Nr. 1 der Top 5). Er sagt nur, wo etwas steht, nie was man einträgt.
+3. Danach Prüfunterlagen an Fachperson und Anwalt geben.
+4. Ganz am Ende: Gerätetest mit `docs/geraetetest.md`, Test mit echten Menschen, App-Name.
+
+### Kniff
+- Auf diesem PC fehlt `pypdf`. `pdftotext -layout` aus Git Bash liest die amtlichen PDFs auch.
+
+### Im Archiv nachlesen
+Frühere Entscheidungen und Gründe, Ideen, Fundstellen in den Lohnsteuerrichtlinien, Kniffe zum Durchspielen im Browser, Liste des Geprüften.
+
+## Übergabe 21.12.2026, 20:03 Uhr
+
+### Stand
+- Alle fünf Grenzgänger-Phasen sind fertig und online. Die Texte bleiben Entwurf, bis eine Fachperson sie geprüft hat.
+- **Anlaufstellen neu abgeglichen:** 13 von 14 Stellen am 21.12.2026 auf ihren eigenen Seiten bestätigt, keine Nummer war falsch. Ergänzt: Finanzamt und FinanzOnline-Hotline mit Vorwahl für Anrufe aus dem Ausland (+43), wichtig für Einpendler.
+- **Beta-Hinweis:** Der Streifen über jeder Seite der Web-Fassung sagt jetzt auch „noch nicht fachlich geprüft“. Vorher fehlte das auf der Übersicht der Grenzgänger, den vier Art-Seiten und den Fristen.
+- **Ältere Übergaben** liegen in `STATUS-archiv.md`, damit jeder Chat schlanker startet.
+- Geprüft: 235 Tests, Typprüfung und Lint fehlerfrei. Hinweis im Browser in Handygröße auf der Übersicht, allen vier Arten, deren Fristen und Stellen sowie zwei Themen sichtbar.
+- **Hochgeladen** am 21.12.2026 mit Freigabe des Nutzers, als ein Commit `754993f` auf `origin/main`, inhaltlich gleich `3c4d49f`. Der Web-Build lief durch; online geöffnet wurde nur die Grenzgänger-Übersicht, der Hinweis ist dort zu sehen. Nur lokal ist danach allein der Commit mit dieser Übergabe.
+- `/weiter` und `/abschliessen` in diesem Projekt benutzt, beide funktionieren. In einem Projekt mit `HANDOFF.md` noch nicht getestet.
+
+### Commits
+- `9cb002a` Anlaufstellen, Beta-Hinweis, Archiv
+- `3c4d49f` St. Gallen als offener Punkt, Stand für das Hochladen
+
+### Entscheidungen
+- **Beta-Hinweis im Streifen statt als Kasten je Seite:** So steht er automatisch auf jeder Seite, auch auf neuen. Er erscheint nur im Web. In der Handy-App haben nur Themen und Grundwissen-Texte den Kasten „Entwurf“; vor einem Gerätetest mit anderen Menschen neu entscheiden.
+- **Archiv ist öffentlich,** wie vorher `STATUS.md`.
+- **`STATUS.md` behält nur die neueste Übergabe,** die vorige kommt ins Archiv (Regel in `CLAUDE.md`). Sie geht vor der Vorgabe in `/abschliessen`, ältere Abschnitte stehen zu lassen.
+
+### Offen und ungeprüft
+- **Steueramt St. Gallen: nicht neu geprüft, Stand 13.12.** Die Seite war am 21.12.2026 von diesem PC aus nicht erreichbar. Die Angaben bleiben unverändert in der App (Entscheidung des Nutzers). **Offener Punkt:** Nummer +41 58 229 48 22 auf der Seite des Kantons prüfen, danach `abgleichAm` in `anlaufstellen.ts` setzen.
+- **Vorwahl aus dem Ausland** für die Terminnummer 050 233 700 und den Familienservice 0800 240 262: auf den Seiten nicht angegeben, deshalb nicht ergänzt.
+- **Gesundheitskasse:** Die Nummer für Grenzgänger steht auf der Seite weiter nur unter Burgenland, deshalb nicht in der App.
+- Hörbarer Ton beim Vorlesen, PDF und Erinnerungen auf dem Handy; PDFs für die Schweiz ansehen; ganzer Fragebogen bei Arbeit in zwei Ländern; Grenzgänger-Seiten im Dunkelmodus.
+- **Zehn Fachfragen:** `docs/pruefung-fachlich.md`, Nachtrag 21.12.2026.
+- **Formulare für 2026** (L 1, L 1i) neu abgleichen, sobald sie erschienen sind; der Menüweg in FinanzOnline ist nicht belegt.
+- **Abhängigkeiten:** `npm audit` mit dem nächsten Expo-Update erneut prüfen, nie `npm audit fix --force`.
+- **Web-Build:** Die GitHub-Actions-Versionen sind noch für Node 20 gebaut, nur eine Warnung.
+- **Bekannte Fehler:** keine.
+
+### Wartet auf den Nutzer
+1. Web-Fassung am Handy ansehen und einmal „Vorlesen“ antippen.
+2. `docs/intern/` an einem privaten Ort sichern (nicht über Git gesichert).
+3. Fachperson sowie Anwältin oder Anwalt finden.
+4. Vor der echten Veröffentlichung: voller Name und Kontakt (bisher „M. K., Feldkirch“), und ob die App Geld einbringen soll.
+5. Sollen Antworten verschlüsselt gespeichert und aus der Gerätesicherung ausgenommen werden?
+
+### Nächste Schritte (Empfehlung)
+1. Steueramt St. Gallen nachprüfen, sobald die Seite wieder erreichbar ist.
+2. Rückmeldungen vom Handy sammeln und am Stück umsetzen, dabei die ungeprüften Punkte nachholen.
+3. Prüfunterlagen an Fachperson und Anwalt geben.
+4. Ganz am Ende: Gerätetest mit `docs/geraetetest.md`, Test mit echten Menschen, App-Name.
+
+### Im Archiv nachlesen
+Frühere Entscheidungen und Gründe, Ideen, Fundstellen in den Lohnsteuerrichtlinien, Kniffe zum Durchspielen im Browser, Liste des Geprüften.
+
 ## Übergabe 21.12.2026, 17:01 Uhr
 
 Nur Arbeitsweise, an der App selbst wurde nichts geändert. Stand der App, offene Punkte und was auf den Nutzer wartet: weiter wie in der Übergabe von 15:06 Uhr.

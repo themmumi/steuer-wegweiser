@@ -196,9 +196,9 @@ export const grenzKvBeitraege: Thema = {
     ],
     beilagen: [],
     hinweise: [
-      'Private Beiträge unter der Kennzahl 187 dürfen laut Formular nicht auch im L 1 oder im L 17 stehen.',
+      'Private Beiträge unter der Kennzahl 187 dürfen laut Formular L 17 für 2026 nicht auch im L 1 oder im L 17 stehen.',
     ],
-    quellen: [STEUERBUCH],
+    quellen: [STEUERBUCH, L17],
   },
   weitereFormulare: [SOZIALBEITRAEGE_IM_L17],
   finanzOnline: null,

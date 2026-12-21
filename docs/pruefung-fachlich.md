@@ -119,11 +119,28 @@ Noch keine Frage, aber zu beobachten: Das Änderungsprotokoll zum Abkommen mit d
 
 ### Zusätzliche Grenzen bei diesen Texten
 
-- **Formulare:** Belegt ist der Stand für 2025 (L 1, L 1i, L 17). Die Formulare für 2026 waren am 13.12.2026 noch nicht erschienen.
+- **Formulare:** L 1 und L 17 sind seit dem Abend des 21.12.2026 für 2026 belegt, das L 1i nur für 2025 (siehe Nachtrag unten).
 - **Kantone:** Gelesen wurden vor allem St. Gallen und Thurgau. Andere Kantone können anders vorgehen.
 - **Rechtsprechung** wurde für die Texte in der App nicht ausgewertet. Bei den Fragen 3 und 4 gibt es laut Recherche Entscheidungen des Bundesfinanzgerichts.
 - **Fristen:** Bei „drei Monate ab Arbeitsbeginn“ zeigt die App den Tag davor, damit der Termin nie zu spät liegt.
 - **Arbeit in Liechtenstein und der Schweiz im selben Jahr:** Die Themen beider Länder erscheinen nebeneinander. Ob das fachlich reicht, ist nicht bewertet.
+
+## Nachtrag 21.12.2026 (Abend): Formulare für 2026 und Formular-Zettel
+
+**Neu gelesen** (als Text mit `pdftotext`): Formular L 1 für 2026 (Version vom 15.04.2026), Ausfüllhilfe L 2 für 2026 (06.05.2026), Formular L 17 für 2026 (06.07.2026), Ausfüllhilfe L 17a für 2026 (30.09.2026).
+
+**Ergebnis des Abgleichs:**
+
+- Alle Kennzahlen im L 1 sind gleich geblieben (158, 169, 717, 718, 719, 720, 721, 722, 916). Die Punkte bei den Werbungskosten haben neue Nummern: 10.1.1 (KZ 717), 10.1.2 (KZ 158), 10.2.2 (KZ 169), 10.2.3 (KZ 719), 10.2.4 (KZ 720), 10.2.5 (KZ 721), 10.2.6 (KZ 722). Punkte 5.1.1 bis 5.1.3, 9.1 und 9.2 sind unverändert.
+- **Betriebsratsumlage:** Das L 1 für 2026 nennt sie ausdrücklich bei Punkt 10.2.10, Kennzahl 724 („z.B. Betriebsratsumlage“), und nimmt sie bei 10.1.1 aus. Die App nennt das jetzt; der Satz „die Unterlagen nennen keine Kennzahl“ ist gestrichen.
+- Im L 17 für 2026 unverändert: KZ 350 (Punkt 4), 351 (4.3), 357 (5.1), 347 (5.2), 358 (6) und das Feld Telearbeitstage. Eine Fußnote bestätigt, dass private Krankenversicherungsbeiträge auf Grund einer ausländischen Versicherungspflicht nur im L 1i unter KZ 187 stehen.
+- **Nicht gefunden:** L 1i, L 1ab, L 1k und L 1d für 2026. Alle Angaben zum L 1i (KZ 154, 187, 377, 544 und die Punkte) und die Felder der Beilage L 1ab (KZ 730, 439, Grad der Behinderung) zeigt die App deshalb sichtbar als „für 2026 noch nicht geprüft“. Ein Test verlangt für jede Kennzahl eine Quelle des Steuerjahres oder diese Markierung.
+- Die Quelle zu Spenden und Kirchenbeitrag hat eine neue Adresse; der Inhalt (Datenübermittlung, Name und Geburtsdatum, Empfänger ohne Einrichtung im Inland) ist gleich.
+- Der Weg durch FinanzOnline ist weiter nicht belegt. Die App verspricht ihn nicht mehr.
+
+**Neu in der App: „Mein Formular-Zettel“** (Bildschirm und Teil des PDFs). Er stellt die Formularangaben der Themen aus dem Ergebnis nach Formular zusammen (L 1, L 1i, L 17, E 9), mit Kennzahl, Punkt und Beilage, „bitte selbst prüfen“ getrennt. Er enthält nur, was auch auf den Themenseiten steht, und sagt nicht, was man einträgt.
+
+**Bitte fachlich ansehen:** ob die Zuordnung der Themen zu den Feldern stimmt, vor allem bei Arbeit im Ausland (welche Felder im L 1i und im L 17 zu einem Thema gehören) und bei Krankheit (L 1ab).
 
 ## Grenzen – das kann nur eine Fachperson klären
 

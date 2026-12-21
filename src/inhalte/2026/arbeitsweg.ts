@@ -1,6 +1,6 @@
 import type { Thema } from '@/fragebogen/typen';
 
-import { FORMULAR_STAND, AUSFUELLHILFE_L2 } from './formular';
+import { AUSFUELLHILFE_L2, FORMULAR_L1, FORMULAR_STAND } from './formular';
 
 export const arbeitsweg: Thema = {
   id: 'arbeitsweg',
@@ -65,7 +65,7 @@ export const arbeitsweg: Thema = {
       'Die beiden Kennzahlen gehören zusammen: Wer eine ausfüllt, muss auch die andere ausfüllen.',
       'Für die Berechnung verweist die Ausfüllhilfe ausschließlich auf den Pendlerrechner.',
     ],
-    quellen: [AUSFUELLHILFE_L2],
+    quellen: [FORMULAR_L1, AUSFUELLHILFE_L2],
   },
   finanzOnline: null,
   quellen: [

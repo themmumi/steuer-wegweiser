@@ -1,6 +1,6 @@
 import type { Thema } from '@/fragebogen/typen';
 
-import { FORMULAR_STAND, AUSFUELLHILFE_L2 } from './formular';
+import { AUSFUELLHILFE_L2, FORMULAR_L1, FORMULAR_STAND } from './formular';
 
 export const familie: Thema = {
   id: 'familie',
@@ -68,7 +68,7 @@ export const familie: Thema = {
     hinweise: [
       'Laut Ausfüllhilfe ist der Alleinverdiener- oder Alleinerzieherabsetzbetrag in der Arbeitnehmerveranlagung zu beantragen, auch wenn er schon bei der Lohnverrechnung berücksichtigt wurde. Punkt 5.1.3 ist dann jedenfalls auszufüllen.',
     ],
-    quellen: [AUSFUELLHILFE_L2],
+    quellen: [FORMULAR_L1, AUSFUELLHILFE_L2],
   },
   finanzOnline: null,
   quellen: [

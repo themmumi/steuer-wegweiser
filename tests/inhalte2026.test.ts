@@ -1,6 +1,6 @@
 import { ergebnis, naechsteOffeneFrage, sichtbareFragen } from '@/fragebogen/logik';
 import { erinnerungAusFrist, fristDatum } from '@/fragebogen/fristen';
-import { formulareVon } from '@/fragebogen/hilfe';
+import { feldUngeprueft, formularJahr, formulareVon } from '@/fragebogen/hilfe';
 import { aktivePfade, fuerPfade } from '@/fragebogen/pfade';
 import { pruefeFragebogen } from '@/fragebogen/pruefung';
 import { fragebogen2026 } from '@/inhalte/2026';
@@ -48,6 +48,40 @@ describe('Inhalte 2026', () => {
       expect(formular.stand).toMatch(/^Formular (L 1|L 1i|L 17|E 9) für \d{4}$/);
       for (const feld of formular.felder) {
         if (feld.kennzahl) expect(feld.kennzahl).toMatch(/^\d{3}$/);
+      }
+    }
+  });
+
+  it('belegen Formularangaben für das Steuerjahr mit einer Quelle dieses Jahres', () => {
+    const jahr = fragebogen2026.steuerjahr;
+    for (const formular of fragebogen2026.themen.flatMap(formulareVon)) {
+      const formularjahr = formularJahr(formular);
+      expect(formularjahr).not.toBeNull();
+      expect(formularjahr).toBeLessThanOrEqual(jahr);
+      if (formularjahr === jahr && formular.felder.some((f) => !feldUngeprueft(f, formular, jahr))) {
+        expect(formular.quellen.some((q) => q.titel.includes(String(jahr)))).toBe(true);
+      }
+    }
+  });
+
+  it('markieren eine Kennzahl im Text als ungeprüft, wenn sie für das Steuerjahr nicht belegt ist', () => {
+    const jahr = fragebogen2026.steuerjahr;
+    const formulare = fragebogen2026.themen.flatMap(formulareVon);
+    const belegt = new Set(
+      formulare.flatMap((f) =>
+        f.felder.filter((feld) => !feldUngeprueft(feld, f, jahr)).map((feld) => feld.kennzahl),
+      ),
+    );
+    const texte = [
+      ...formulare.flatMap((f) => f.hinweise),
+      ...fragebogen2026.themen.flatMap((t) => t.erklaerung),
+      ...fragebogen2026.grundwissen.flatMap((g) => g.absaetze),
+    ];
+    for (const text of texte) {
+      for (const [, kennzahl] of text.matchAll(/Kennzahl (\d{3})/g)) {
+        if (!belegt.has(kennzahl)) {
+          expect(text).toMatch(new RegExp(`noch nicht geprüft|für ${jahr}`));
+        }
       }
     }
   });

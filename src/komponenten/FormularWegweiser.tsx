@@ -1,4 +1,6 @@
-import type { FormularFeld, FormularHinweis } from '@/fragebogen/typen';
+import { feldUngeprueft, formularUngeprueft } from '@/fragebogen/hilfe';
+import type { FormularHinweis } from '@/fragebogen/typen';
+import { feldText, formularName } from '@/fragebogen/zettel';
 
 import { Block } from './Block';
 import { Schrifttext } from './Schrifttext';
@@ -7,29 +9,30 @@ type Props = {
   /** Alle Formulare zum Thema; leer, solange nichts belegt ist. */
   formulare: readonly FormularHinweis[];
   finanzOnline: readonly string[] | null;
+  steuerjahr: number;
 };
 
-function feldText(feld: FormularFeld): string {
-  const nummern = [
-    feld.kennzahl ? `Kennzahl ${feld.kennzahl}` : null,
-    feld.punkt ? `Punkt ${feld.punkt}` : null,
-  ].filter(Boolean);
-  return nummern.length > 0 ? `${nummern.join(', ')}: ${feld.bezeichnung}` : feld.bezeichnung;
-}
+type AngabenProps = { angaben: FormularHinweis; mitTitel: boolean; steuerjahr: number };
 
-/** „Formular L 1 für 2025“ → „Formular L 1“ */
-function formularName(stand: string): string {
-  return stand.replace(/ für \d{4}$/, '');
-}
-
-function FormularAngaben({ angaben, mitTitel }: { angaben: FormularHinweis; mitTitel: boolean }) {
+function FormularAngaben({ angaben, mitTitel, steuerjahr }: AngabenProps) {
+  const ganzUngeprueft = formularUngeprueft(angaben, steuerjahr);
   return (
     <>
       {mitTitel ? (
         <Schrifttext style={{ fontWeight: '700' }}>{formularName(angaben.stand)}</Schrifttext>
       ) : null}
+      {ganzUngeprueft && angaben.felder.length > 0 ? (
+        <Schrifttext style={{ fontWeight: '700' }}>
+          Für {steuerjahr} noch nicht geprüft: Diese Angaben sind nur im {angaben.stand} belegt.
+        </Schrifttext>
+      ) : null}
       {angaben.felder.map((feld) => (
-        <Schrifttext key={feldText(feld)}>• {feldText(feld)}</Schrifttext>
+        <Schrifttext key={feldText(feld)}>
+          • {feldText(feld)}
+          {!ganzUngeprueft && feldUngeprueft(feld, angaben, steuerjahr)
+            ? ` (für ${steuerjahr} noch nicht geprüft)`
+            : ''}
+        </Schrifttext>
       ))}
       {angaben.beilagen.length > 0 ? (
         <>
@@ -49,7 +52,7 @@ function FormularAngaben({ angaben, mitTitel }: { angaben: FormularHinweis; mitT
 }
 
 /** Sagt, wo ein Thema in den Formularen steht – nie, was man eintragen soll. */
-export function FormularWegweiser({ formulare, finanzOnline }: Props) {
+export function FormularWegweiser({ formulare, finanzOnline, steuerjahr }: Props) {
   return (
     <Block titel="Wo steht das in der Erklärung?" symbol="navigate-outline">
       {formulare.length > 0 ? (
@@ -59,6 +62,7 @@ export function FormularWegweiser({ formulare, finanzOnline }: Props) {
               key={angaben.stand}
               angaben={angaben}
               mitTitel={formulare.length > 1}
+              steuerjahr={steuerjahr}
             />
           ))}
           <Schrifttext art="klein" gedaempft>
@@ -68,20 +72,17 @@ export function FormularWegweiser({ formulare, finanzOnline }: Props) {
           </Schrifttext>
         </>
       ) : (
-        <Schrifttext gedaempft>Wo das im Formular steht, wird noch ergänzt.</Schrifttext>
+        <Schrifttext gedaempft>Zu diesem Thema nennt die App keine Stelle im Formular.</Schrifttext>
       )}
 
-      {finanzOnline ? (
-        finanzOnline.map((schritt, nr) => (
-          <Schrifttext key={schritt}>
-            {nr + 1}. {schritt}
-          </Schrifttext>
-        ))
-      ) : (
-        <Schrifttext art="klein" gedaempft>
-          Der Weg durch FinanzOnline wird noch ergänzt.
-        </Schrifttext>
-      )}
+      {/* Den Weg durch FinanzOnline zeigt die App nur, wenn er belegt ist; versprochen wird er nicht. */}
+      {finanzOnline
+        ? finanzOnline.map((schritt, nr) => (
+            <Schrifttext key={schritt}>
+              {nr + 1}. {schritt}
+            </Schrifttext>
+          ))
+        : null}
     </Block>
   );
 }

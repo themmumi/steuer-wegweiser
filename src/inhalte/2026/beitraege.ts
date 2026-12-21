@@ -1,6 +1,6 @@
 import type { Thema } from '@/fragebogen/typen';
 
-import { FORMULAR_STAND, KENNZAHLEN_LISTE } from './formular';
+import { FORMULAR_L1, FORMULAR_STAND } from './formular';
 
 export const beitraege: Thema = {
   id: 'beitraege',
@@ -32,15 +32,23 @@ export const beitraege: Thema = {
     stand: FORMULAR_STAND,
     felder: [
       {
+        punkt: '10.1.1',
         kennzahl: '717',
-        bezeichnung: 'Gewerkschaftsbeiträge, sonstige Beiträge',
+        bezeichnung:
+          'Gewerkschaftsbeiträge und sonstige Beiträge zu Berufsverbänden und Interessensvertretungen, ausgenommen Betriebsratsumlage',
+      },
+      {
+        punkt: '10.2.10',
+        kennzahl: '724',
+        bezeichnung:
+          'Sonstige Werbungskosten, die nicht unter 10.2.2 bis 10.2.9 fallen (z. B. Betriebsratsumlage)',
       },
     ],
     beilagen: [],
     hinweise: [
-      'Unter welcher Kennzahl die Betriebsratsumlage steht, nennen die gelesenen amtlichen Unterlagen nicht ausdrücklich.',
+      'Laut Formular ist Punkt 10.1.1 nur auszufüllen, wenn der Arbeitgeber die Beiträge nicht schon im Lohnzettel in richtiger Höhe berücksichtigt hat.',
     ],
-    quellen: [KENNZAHLEN_LISTE],
+    quellen: [FORMULAR_L1],
   },
   finanzOnline: null,
   quellen: [
@@ -54,4 +62,5 @@ export const beitraege: Thema = {
     },
   ],
   geprueftAm: null,
+  quellenAbgleichAm: '2026-12-21',
 };

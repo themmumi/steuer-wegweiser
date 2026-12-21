@@ -3,41 +3,47 @@
 Wird am Ende jeder Sitzung aktualisiert. Hier stehen nur die neueste Übergabe und das Projektbild.
 Ältere Übergaben: `STATUS-archiv.md` (bei Bedarf lesen).
 
-## Übergabe 21.12.2026, 17:34 Uhr (neuester Stand)
+## Übergabe 21.12.2026, 23:45 Uhr (neuester Stand)
 
 ### Stand
-- Alle fünf Grenzgänger-Phasen sind fertig und online. Die Texte bleiben Entwurf, bis eine Fachperson sie geprüft hat.
-- **Anlaufstellen neu abgeglichen:** 13 von 14 Stellen am 21.12.2026 auf ihren eigenen Seiten bestätigt, keine Nummer war falsch. Ergänzt: Finanzamt und FinanzOnline-Hotline mit Vorwahl für Anrufe aus dem Ausland (+43), wichtig für Einpendler.
-- **Beta-Hinweis:** Der Streifen über jeder Seite der Web-Fassung sagt jetzt auch „noch nicht fachlich geprüft“. Vorher fehlte das auf der Übersicht der Grenzgänger, den vier Art-Seiten und den Fristen.
-- **Ältere Übergaben** liegen in `STATUS-archiv.md`, damit jeder Chat schlanker startet.
-- Geprüft: 235 Tests, Typprüfung und Lint fehlerfrei. Hinweis im Browser in Handygröße auf der Übersicht, allen vier Arten, deren Fristen und Stellen sowie zwei Themen sichtbar.
-- **Hochgeladen** am 21.12.2026 mit Freigabe des Nutzers, als ein Commit auf `origin/main`.
+- **Nr. 1 der Top 5 aus `AUDIT.md` ist fertig** (drei Blöcke), nur lokal, nicht hochgeladen. Online ist weiter der Stand `3c4d49f`.
+  - Block 1: Formularangaben auf L 1 und L 17 für 2026, Ungeprüftes markiert, Spenden-Link ersetzt, FinanzOnline-Versprechen entfernt.
+  - Block 2: Bildschirm „Mein Formular-Zettel“ (`/zettel`) aus Ergebnis und Hauptmenü.
+  - Block 3: Der Zettel steht auch im PDF „Meine Übersicht“, auf eigener Seite; PDF-Knopf auch auf dem Zettel.
+- **Prüfunterlagen nachgeführt:** `docs/pruefung-fachlich.md` hat einen Nachtrag zum Abgleich 2026 und zum Zettel. In der rechtlichen Durchsicht (`docs/intern/`, nur lokal) stehen Abschnitt 5a und Frage 9: Ist der Zettel noch Bedienhilfe? Dazu zwei Beispiel-PDFs mit erfundenen Antworten (Österreich, Liechtenstein).
+- Geprüft: 249 Tests, Typprüfung und Lint fehlerfrei. PDFs für Österreich, Liechtenstein und die Schweiz mit Edge im Hintergrund gedruckt und gelesen; der Zettel-Bildschirm im Browser ohne Fehler.
+
+### Commits
+- `03d9449` Formulare 2026 · `57e3c0b` Formular-Zettel · `9705856` Zettel im PDF und Prüfunterlagen
+
+### Entscheidungen
+- FinanzOnline-Weg nicht versprechen, solange er nicht belegt ist.
+- Was für 2026 nicht belegt ist, bleibt mit Stand 2025 in der App, aber sichtbar markiert.
+- Unterlagen stehen nicht doppelt auf dem Zettel; der Zettel führt zu „Meine Unterlagen“.
+- Im PDF beginnt der Zettel auf einer neuen Seite, damit man ihn neben das Formular legen kann.
 
 ### Offen und ungeprüft
-- **Steueramt St. Gallen: nicht neu geprüft, Stand 13.12.** Die Seite war am 21.12.2026 von diesem PC aus nicht erreichbar. Die Angaben bleiben unverändert in der App (Entscheidung des Nutzers). **Offener Punkt:** Nummer +41 58 229 48 22 auf der Seite des Kantons prüfen, danach `abgleichAm` in `anlaufstellen.ts` setzen.
-- **Vorwahl aus dem Ausland** für die Terminnummer 050 233 700 und den Familienservice 0800 240 262: auf den Seiten nicht angegeben, deshalb nicht ergänzt.
-- **Gesundheitskasse:** Die Nummer für Grenzgänger steht auf der Seite weiter nur unter Burgenland, deshalb nicht in der App.
-- Hörbarer Ton beim Vorlesen, PDF und Erinnerungen auf dem Handy; PDFs für die Schweiz ansehen; ganzer Fragebogen bei Arbeit in zwei Ländern; Grenzgänger-Seiten im Dunkelmodus.
-- **Zehn Fachfragen:** `docs/pruefung-fachlich.md`, Nachtrag 21.12.2026.
-- **Formulare für 2026** (L 1, L 1i) neu abgleichen, sobald sie erschienen sind; der Menüweg in FinanzOnline ist nicht belegt.
-- **Abhängigkeiten:** `npm audit` mit dem nächsten Expo-Update erneut prüfen, nie `npm audit fix --force`.
-- **Bekannte Fehler:** keine.
+- **L 1i, L 1ab, L 1k, L 1d für 2026** erneut suchen; dann die Markierungen entfernen und `docs/pruefung-fachlich.md` ergänzen.
+- **Steueramt St. Gallen:** Der Nutzer prüft https://www.sg.ch/steuern-finanzen/steuern/steuerarten/quellensteuer.html am Handy (Nummer +41 58 229 48 22).
+- Zettel bei Arbeit in zwei Ländern im selben Jahr und für Einpendler aus der Schweiz (E 9) nur über Tests geprüft. PDF auf dem Handy nicht getestet.
+- Weiter offen: Vorwahlen der Anlaufstellen, Gerätetests (Vorlesen, PDF, Erinnerungen, Dunkelmodus), zehn Fachfragen, `npm audit`, Web-Build ohne Tests, kleine Schwächen beim Speichern und Löschen, `/weiter` mit `HANDOFF.md`.
 
 ### Wartet auf den Nutzer
-1. Web-Fassung am Handy ansehen und einmal „Vorlesen“ antippen.
-2. `docs/intern/` an einem privaten Ort sichern (nicht über Git gesichert).
-3. Fachperson sowie Anwältin oder Anwalt finden.
-4. Vor der echten Veröffentlichung: voller Name und Kontakt (bisher „M. K., Feldkirch“), und ob die App Geld einbringen soll.
-5. Sollen Antworten verschlüsselt gespeichert und aus der Gerätesicherung ausgenommen werden?
+1. **Hochladen freigeben:** Nur lokal liegen `AUDIT.md`, die drei Blöcke und die Übergaben. Mit dem Push werden `AUDIT.md` und `docs/pruefung-fachlich.md` öffentlich.
+2. St. Gallen am Handy prüfen.
+3. Fachperson sowie Anwältin oder Anwalt finden; vorher klären, ob die App Geld einbringen soll (Name und Kontakt).
+4. Weiter offen: Web-Fassung am Handy, `docs/intern/` sichern (jetzt mit Beispiel-PDFs), Verschlüsselung.
 
 ### Nächste Schritte (Empfehlung)
-1. Steueramt St. Gallen nachprüfen, sobald die Seite wieder erreichbar ist.
-2. Rückmeldungen vom Handy sammeln und am Stück umsetzen, dabei die ungeprüften Punkte nachholen.
-3. Prüfunterlagen an Fachperson und Anwalt geben.
-4. Ganz am Ende: Gerätetest mit `docs/geraetetest.md`, Test mit echten Menschen, App-Name.
+1. Nach der Freigabe hochladen und die Web-Fassung einmal am Handy öffnen, Zettel und PDF eingeschlossen.
+2. Danach Nr. 3 aus `AUDIT.md` (Lücken bei Grenzgängern) oder Nr. 2 (Prüfung) anstoßen.
+
+### Kniff
+- PDF ohne Handy ansehen: HTML aus `ausdruckHtml` in eine Datei schreiben (kurzer Jest-Test, danach löschen), dann `msedge --headless=new --print-to-pdf=… file:///…` mit eigenem `--user-data-dir` je Datei, nacheinander, nicht parallel.
+- Zum Durchspielen im Browser: `localStorage` mit `antworten-2026` und `lage-2026` setzen, neu laden, danach entfernen.
 
 ### Im Archiv nachlesen
-Frühere Entscheidungen und Gründe, Ideen, Fundstellen in den Lohnsteuerrichtlinien, Kniffe zum Durchspielen im Browser, Liste des Geprüften.
+Blöcke 1 und 2 im Detail, frühere Entscheidungen, Fundstellen, Liste des Geprüften.
 
 ## Projektbild
 - **Ziel:** App, die verständlich erklärt, was Arbeitnehmer von der Steuer absetzen könnten, und durch die Arbeitnehmerveranlagung führt. Nur Information, keine Beratung, kein Einreichen, keine Rechner.

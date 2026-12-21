@@ -2,6 +2,13 @@ import { abschnittTitel, ERGEBNIS_ABSCHNITTE } from './abschnitte';
 import { checkliste, ergebnis, ergebnisGruppe } from './logik';
 import { abdeckungsHinweise, aktivePfade, lageAntwortText } from './pfade';
 import type { Antworten, Fragebogen, Lage } from './typen';
+import {
+  formularZettel,
+  ZETTEL_EINLEITUNG,
+  zettelFeldZeile,
+  zettelUngeprueftText,
+  type ZettelFormular,
+} from './zettel';
 
 /** Macht Text sicher für HTML. */
 function sicher(text: string): string {
@@ -13,6 +20,33 @@ function sicher(text: string): string {
     .replace(/'/g, '&#39;');
 }
 
+/** Ein Formular des Zettels als HTML. */
+function zettelFormularHtml(formular: ZettelFormular, steuerjahr: number): string {
+  const teile = [`<h3>${sicher(formular.name)}</h3>`];
+  if (formular.ungeprueft) {
+    teile.push(`<p class="ungeprueft">${sicher(zettelUngeprueftText(formular, steuerjahr))}</p>`);
+  }
+  for (const e of formular.eintraege) {
+    const zusatz = e.gruppe === 'beachten' ? ` <span class="leise">(${sicher(abschnittTitel('beachten'))})</span>` : '';
+    teile.push(`<p class="zettel-thema"><strong>${sicher(e.thema.titel)}</strong>${zusatz}</p>`);
+    teile.push('<ul class="zettel">');
+    for (const f of e.felder) {
+      teile.push(`<li>${sicher(zettelFeldZeile(f, formular, steuerjahr))}</li>`);
+    }
+    for (const h of e.hinweise) {
+      teile.push(`<li class="leise">${sicher(h)}</li>`);
+    }
+    teile.push('</ul>');
+  }
+  if (formular.beilagen.length > 0) {
+    teile.push(`<p class="zettel-thema"><strong>Beilagen zum ${sicher(formular.name)}</strong></p>`);
+    teile.push('<ul class="zettel">');
+    for (const b of formular.beilagen) teile.push(`<li>• ${sicher(b)}</li>`);
+    teile.push('</ul>');
+  }
+  return teile.join('\n');
+}
+
 /** TT.MM.JJJJ */
 function datumText(datum: Date): string {
   const zwei = (n: number) => String(n).padStart(2, '0');
@@ -21,7 +55,7 @@ function datumText(datum: Date): string {
 
 /**
  * Baut das HTML für das PDF „Meine Übersicht“: Ergebnis, Hinweise aus
- * Lage und Kurz-Check und die Unterlagen-Checkliste mit den Haken. Reine Funktion –
+ * Lage und Kurz-Check, den Formular-Zettel und die Unterlagen-Checkliste mit den Haken. Reine Funktion –
  * sie enthält nur, was die App auch auf dem Bildschirm zeigt.
  */
 export function ausdruckHtml(
@@ -76,6 +110,29 @@ export function ausdruckHtml(
     teile.push('</ul>');
   }
 
+  const zettel = formularZettel(fragebogen, antworten);
+  const zettelFormulare = [...zettel.passend, ...zettel.selbstPruefen];
+  if (zettelFormulare.length > 0) {
+    const jahr = fragebogen.steuerjahr;
+    const stand = [...new Set(zettelFormulare.map((f) => f.stand))].join(', ');
+    teile.push('<h2 class="neue-seite">Mein Formular-Zettel</h2>');
+    teile.push(`<p>${sicher(ZETTEL_EINLEITUNG)}</p>`);
+    teile.push(
+      `<p class="leise">Nach dem ${sicher(stand)}. Punkte und Kennzahlen können sich von Jahr zu Jahr ändern.</p>`,
+    );
+    for (const f of zettel.passend) teile.push(zettelFormularHtml(f, jahr));
+    if (zettel.selbstPruefen.length > 0) {
+      teile.push(`<h2>Mein Formular-Zettel: ${sicher(abschnittTitel('unklar'))}</h2>`);
+      teile.push('<p class="leise">Hier waren Sie nicht sicher. Lesen Sie zuerst die Erklärung zum Thema.</p>');
+      for (const f of zettel.selbstPruefen) teile.push(zettelFormularHtml(f, jahr));
+    }
+    if (zettel.ohneAngabe.length > 0) {
+      teile.push(
+        `<p class="leise">Ohne Stelle im Formular: ${sicher(zettel.ohneAngabe.map((e) => e.thema.titel).join(', '))}.</p>`,
+      );
+    }
+  }
+
   teile.push('<h2>Meine Unterlagen</h2>');
   if (liste.length === 0) {
     teile.push('<p>Nach den Antworten gibt es hier nichts bereitzulegen.</p>');
@@ -110,6 +167,10 @@ export function ausdruckHtml(
   .themen li { padding-left: 10pt; border-left: 3px solid #0b4f8a; }
   .kasten { font-size: 15pt; }
   .leise { color: #444; font-weight: normal; }
+  .neue-seite { break-before: page; page-break-before: always; }
+  .zettel-thema { margin: 8pt 0 2pt; break-after: avoid; page-break-after: avoid; }
+  .zettel li { margin: 0 0 3pt; }
+  .ungeprueft { font-weight: bold; border-left: 3px solid #8a6d00; padding-left: 8pt; }
   .hinweis { border: 1px solid #8a6d00; background: #fff6d6; padding: 8pt; margin: 8pt 0; break-inside: avoid; }
 </style>
 </head>

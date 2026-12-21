@@ -1,6 +1,6 @@
 import type { Thema } from '@/fragebogen/typen';
 
-import { AUSFUELLHILFE_L2, FORMULAR_STAND } from './formular';
+import { FORMULAR_L1, FORMULAR_STAND } from './formular';
 
 export const reisen: Thema = {
   id: 'reisen',
@@ -50,7 +50,7 @@ export const reisen: Thema = {
     stand: FORMULAR_STAND,
     felder: [
       {
-        punkt: '10.8',
+        punkt: '10.2.5',
         kennzahl: '721',
         bezeichnung:
           'Beruflich veranlasste Reisekosten (ohne Fahrtkosten Wohnung/Arbeitsstätte und Familienheimfahrten)',
@@ -58,7 +58,7 @@ export const reisen: Thema = {
     ],
     beilagen: [],
     hinweise: [],
-    quellen: [AUSFUELLHILFE_L2],
+    quellen: [FORMULAR_L1],
   },
   finanzOnline: null,
   quellen: [

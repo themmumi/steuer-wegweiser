@@ -40,6 +40,7 @@ export default function Wurzel() {
           <Stack.Screen name="ergebnis" options={{ title: 'Mein Ergebnis' }} />
           <Stack.Screen name="themen" options={{ title: 'Alle Themen' }} />
           <Stack.Screen name="checkliste" options={{ title: 'Meine Unterlagen' }} />
+          <Stack.Screen name="zettel" options={{ title: 'Mein Formular-Zettel' }} />
           <Stack.Screen name="hilfe/index" options={{ title: 'Hilfe' }} />
           <Stack.Screen name="hilfe/themen" options={{ title: 'Hilfe' }} />
           <Stack.Screen name="hilfe/[anliegen]" options={{ title: 'Hilfe' }} />

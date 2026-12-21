@@ -1,6 +1,6 @@
 import type { Thema } from '@/fragebogen/typen';
 
-import { FORMULAR_STAND, AUSFUELLHILFE_L2 } from './formular';
+import { FORMULAR_L1, FORMULAR_STAND } from './formular';
 
 export const spenden: Thema = {
   id: 'spenden',
@@ -33,20 +33,21 @@ export const spenden: Thema = {
     stand: FORMULAR_STAND,
     felder: [],
     beilagen: [
-      'L 1d – für eine Berücksichtigung, die von der Datenübermittlung abweicht, und für Spenden an ausländische Organisationen',
+      'L 1d – für Sonderausgaben, die nicht schon über die Datenübermittlung automatisch berücksichtigt werden',
     ],
     hinweise: [
-      'Laut Ausfüllhilfe werden inländische Kirchenbeiträge und Spenden an begünstigte inländische Empfänger aufgrund der Datenübermittlung automatisch berücksichtigt und müssen nicht erklärt werden.',
+      'Laut Formular werden inländische Kirchenbeiträge und Spenden an begünstigte inländische Empfänger aufgrund der Datenübermittlung automatisch berücksichtigt und müssen nicht erklärt werden.',
     ],
-    quellen: [AUSFUELLHILFE_L2],
+    quellen: [FORMULAR_L1],
   },
   finanzOnline: null,
   quellen: [
     {
       titel:
         'Finanzministerium: Fragen und Antworten zur automatischen Datenübermittlung bei Sonderausgaben',
-      url: 'https://www.bmf.gv.at/themen/steuern/spenden-gemeinnuetzigkeit/informationen-f%C3%BCr-spenderinnen-und-spender/faq-automatische-datenuebermittlung-sa.html',
+      url: 'https://www.bmf.gv.at/themen/steuern/spenden-gemeinnuetzigkeit/informationen-fuer-spenderinnen-und-spender/faq-automatische-datenuebermittlung-sa.html',
     },
   ],
   geprueftAm: null,
+  quellenAbgleichAm: '2026-12-21',
 };

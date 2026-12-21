@@ -59,7 +59,7 @@ npx expo install <paket>                        # Pakete immer so; Entwicklungsw
 - **`src/design/`:** alle Farben, Größen und Abstände. Keine solchen Werte direkt in Bildschirme schreiben.
 - **`src/fragebogen/`:**
   - `typen.ts` ist das Datenmodell.
-  - `logik.ts`, `pruefung.ts`, `ausdruck.ts`, `begriffe.ts`, `hilfe.ts`, `pfade.ts` und `fristen.ts` sind reine Funktionen ohne React.
+  - `logik.ts`, `pruefung.ts`, `ausdruck.ts`, `begriffe.ts`, `hilfe.ts`, `pfade.ts`, `fristen.ts` und `zettel.ts` (Formular-Zettel) sind reine Funktionen ohne React.
   - `zustand.tsx` ist die einzige Stelle, die `src/speicher/` aufruft.
   - **Lage und Pfade:** Aus der Lage (Wohnland, Arbeitsland) leitet `pfade.ts` die Pfade ab:
     `A` (wohnen und arbeiten in Österreich), `B-LI`, `B-CH` (Grenzgänger), `C-LI`, `C-CH` (Einpendler).

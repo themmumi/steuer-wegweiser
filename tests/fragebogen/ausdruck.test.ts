@@ -85,4 +85,56 @@ describe('ausdruckHtml', () => {
     };
     expect(ausdruckHtml(geprueft, {}, new Set(), datum)).not.toContain('Entwurf');
   });
+
+  it('enthält den Formular-Zettel mit Kennzahl, Beilage und Markierung für Ungeprüftes', () => {
+    const mitFormular: Fragebogen = {
+      ...fragebogen,
+      themen: [
+        thema({
+          id: 'weg',
+          titel: 'Weg zur Arbeit',
+          imFormular: {
+            stand: 'Formular L 1 für 2026',
+            felder: [{ punkt: '9.1', kennzahl: '718', bezeichnung: 'Pendlerpauschale <neu>' }],
+            beilagen: ['L 1ab – Beilage'],
+            hinweise: [],
+            quellen: [{ titel: 'L 1', url: 'https://example.invalid' }],
+          },
+        }),
+        thema({
+          id: 'ausland',
+          titel: 'Ausland',
+          imFormular: {
+            stand: 'Formular L 1i für 2025',
+            felder: [{ kennzahl: '544', bezeichnung: 'Werbungskosten' }],
+            beilagen: [],
+            hinweise: [],
+            quellen: [{ titel: 'L 1i', url: 'https://example.invalid' }],
+          },
+        }),
+      ],
+    };
+    const html = ausdruckHtml(
+      mitFormular,
+      { 'weg-f': 'ja', 'ausland-f': 'weissNicht' },
+      new Set(),
+      datum,
+    );
+
+    expect(html).toContain('<h2 class="neue-seite">Mein Formular-Zettel</h2>');
+    expect(html).toContain('Was Sie eintragen, sagt die App nicht.');
+    expect(html).toContain('• Kennzahl 718, Punkt 9.1: Pendlerpauschale &lt;neu&gt;');
+    expect(html).toContain('• L 1ab – Beilage');
+    expect(html).toContain(
+      'Für 2026 noch nicht geprüft: Diese Angaben sind nur im Formular L 1i für 2025 belegt.',
+    );
+    // „Bitte selbst prüfen“ steht nach den passenden Formularen.
+    expect(html.indexOf('<h3>Formular L 1i</h3>')).toBeGreaterThan(html.indexOf('Mein Formular-Zettel: Bitte selbst prüfen</h2>'));
+  });
+
+  it('lässt den Formular-Zettel weg, wenn kein Thema eine Stelle im Formular hat', () => {
+    const html = ausdruckHtml(fragebogen, { 'weg-f': 'ja' }, new Set(), datum);
+
+    expect(html).not.toContain('Mein Formular-Zettel');
+  });
 });

@@ -45,6 +45,12 @@ export default function Ergebnis() {
             vorleseHinweis="Checkliste zum Abhaken, was Sie bereitlegen können"
             onPress={() => router.push('/checkliste')}
           />
+          <Knopf
+            titel="Mein Formular-Zettel"
+            art="neben"
+            vorleseHinweis="Zeigt, wo die Themen in der Erklärung stehen"
+            onPress={() => router.push('/zettel')}
+          />
           {eigeneArten.length > 0 ? (
             <Knopf
               titel="Mehr zur Arbeit über die Grenze"

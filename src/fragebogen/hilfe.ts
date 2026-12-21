@@ -10,7 +10,15 @@ import {
 
 import { ergebnis, ergebnisGruppe } from './logik';
 import { giltFuer } from './pfade';
-import type { Antworten, FormularHinweis, Fragebogen, Pfad, Quelle, Thema } from './typen';
+import type {
+  Antworten,
+  FormularFeld,
+  FormularHinweis,
+  Fragebogen,
+  Pfad,
+  Quelle,
+  Thema,
+} from './typen';
 
 export function findeAnliegen(id: string | undefined): Anliegen | undefined {
   return anliegen.find((a) => a.id === (id as AnliegenId));
@@ -35,6 +43,29 @@ export function formulareVon(
   thema: Pick<Thema, 'imFormular' | 'weitereFormulare'>,
 ): FormularHinweis[] {
   return [...(thema.imFormular ? [thema.imFormular] : []), ...(thema.weitereFormulare ?? [])];
+}
+
+/** Jahr des Formulars aus seinem Stand, z. B. „Formular L 1 für 2026“ → 2026. */
+export function formularJahr(angaben: Pick<FormularHinweis, 'stand'>): number | null {
+  const treffer = /(\d{4})$/.exec(angaben.stand);
+  return treffer ? Number(treffer[1]) : null;
+}
+
+/** `true`, wenn das ganze Formular nur für ein anderes Jahr als das Steuerjahr belegt ist. */
+export function formularUngeprueft(
+  angaben: Pick<FormularHinweis, 'stand'>,
+  steuerjahr: number,
+): boolean {
+  return formularJahr(angaben) !== steuerjahr;
+}
+
+/** `true`, wenn ein Feld für das Steuerjahr nicht belegt ist. */
+export function feldUngeprueft(
+  feld: FormularFeld,
+  angaben: Pick<FormularHinweis, 'stand'>,
+  steuerjahr: number,
+): boolean {
+  return feld.ungeprueft === true || formularUngeprueft(angaben, steuerjahr);
 }
 
 /**

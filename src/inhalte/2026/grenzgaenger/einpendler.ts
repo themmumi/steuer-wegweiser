@@ -1,6 +1,6 @@
 import type { Thema } from '@/fragebogen/typen';
 
-import { FORMULAR_STAND } from '../formular';
+import { AUSFUELLHILFE_L2, FORMULAR_L1, FORMULAR_STAND } from '../formular';
 import {
   ABGLEICH,
   ABGLEICH_C_LI,
@@ -209,12 +209,7 @@ export const cPendlerpauschale: Thema = {
     ],
     beilagen: [],
     hinweise: [],
-    quellen: [
-      {
-        titel: 'Finanzministerium: Ausfüllhilfe L 2 zum Formular L 1 für 2025',
-        url: 'https://formulare.bmf.gv.at/service/formulare/inter-Steuern/pdfd/2025/L2.pdf',
-      },
-    ],
+    quellen: [FORMULAR_L1, AUSFUELLHILFE_L2],
   },
   finanzOnline: null,
   quellen: [

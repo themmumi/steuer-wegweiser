@@ -14,9 +14,10 @@ export const AUSPENDLER: readonly Pfad[] = ['B-LI', 'B-CH'];
 /** Wohnen in Liechtenstein oder der Schweiz, arbeiten in Österreich. */
 export const EINPENDLER: readonly Pfad[] = ['C-LI', 'C-CH'];
 
-// Die Formulare für 2026 gab es am 13.12.2026 noch nicht; belegt ist der Stand 2025.
+// Das L 17 für 2026 (Version vom 06.07.2026) am 21.12.2026 abgeglichen. Das L 1i für 2026 war
+// noch nicht zu finden; seine Angaben gelten deshalb als ungeprüft (Stand 2025).
 export const STAND_L1I = 'Formular L 1i für 2025';
-export const STAND_L17 = 'Formular L 17 für 2025';
+export const STAND_L17 = 'Formular L 17 für 2026';
 
 export const STEUERBUCH: Quelle = {
   titel: 'Finanzministerium: Das Steuerbuch 2026 (Kapitel Auslandsbezug, mit Muster des L 1i)',
@@ -47,12 +48,12 @@ export const SIF_DBA_NEU: Quelle = {
   url: 'https://www.sif.admin.ch/en/switzerland-austria-protocol-dta',
 };
 export const L17: Quelle = {
-  titel: 'Finanzministerium: Formular L 17 für 2025',
-  url: 'https://formulare.bmf.gv.at/service/formulare/inter-Steuern/pdfs/2025/L17.pdf?open=download',
+  titel: 'Finanzministerium: Formular L 17 für 2026',
+  url: 'https://formulare.bmf.gv.at/service/formulare/inter-Steuern/pdfs/2026/L17.pdf?open=download',
 };
 export const L17A: Quelle = {
-  titel: 'Finanzministerium: Ausfüllhilfe L 17a für 2025',
-  url: 'https://formulare.bmf.gv.at/service/formulare/inter-Steuern/pdfd/2025/L17a.pdf',
+  titel: 'Finanzministerium: Ausfüllhilfe L 17a für 2026',
+  url: 'https://formulare.bmf.gv.at/service/formulare/inter-Steuern/pdfd/2026/L17a.pdf',
 };
 export const E9: Quelle = {
   titel: 'Finanzministerium: Formular E 9',

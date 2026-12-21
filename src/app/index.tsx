@@ -133,6 +133,13 @@ export default function Hauptmenue() {
                         zusatz: 'Checkliste zum Abhaken, was Sie bereitlegen können',
                         onPress: () => router.push('/checkliste'),
                       },
+                      {
+                        schluessel: 'zettel',
+                        symbol: 'navigate-outline' as const,
+                        titel: 'Mein Formular-Zettel',
+                        zusatz: 'Wo die Themen aus Ihrem Ergebnis in der Erklärung stehen',
+                        onPress: () => router.push('/zettel'),
+                      },
                     ]
                   : []),
               ]}
