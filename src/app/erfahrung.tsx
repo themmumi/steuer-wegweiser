@@ -36,7 +36,7 @@ export default function Erfahrung() {
     } else if (auswahl === 'neu') {
       router.push({ pathname: '/grundwissen/[id]', params: { id: 'was', einstieg: '1' } });
     } else {
-      router.push('/kurzcheck');
+      router.push('/lage');
     }
   };
 

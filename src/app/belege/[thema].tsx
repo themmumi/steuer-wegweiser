@@ -17,11 +17,11 @@ type Meldung = 'kameraVerboten' | 'fehler' | null;
 /** Fotos von Belegen zu einem Thema: aufnehmen, aus den Fotos wählen, ansehen, löschen. */
 export default function BelegFotos() {
   const { thema: themaId } = useLocalSearchParams<{ thema: string }>();
-  const { fragebogen, belegFotos, fotoHinzufuegen, fotoLoeschen } = useFragebogen();
+  const { gesamterFragebogen, belegFotos, fotoHinzufuegen, fotoLoeschen } = useFragebogen();
   const farben = useFarben();
   const [meldung, setMeldung] = useState<Meldung>(null);
   const [loeschenGefragt, setLoeschenGefragt] = useState<string | null>(null);
-  const thema = fragebogen.themen.find((t) => t.id === themaId);
+  const thema = gesamterFragebogen.themen.find((t) => t.id === themaId);
 
   if (!thema) {
     return (

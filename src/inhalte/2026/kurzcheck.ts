@@ -2,19 +2,10 @@ import type { KurzCheckFrage } from '@/fragebogen/typen';
 
 /**
  * Fälle, die die App laut Plan noch nicht abdeckt (docs/plan.md, „Kommt später“).
+ * Wohnland und Arbeitsland fragt die Lage-Abfrage davor (src/inhalte/lage.ts).
  * Die Hinweise sagen nur, was die App nicht erklärt – sie enthalten keine Steueraussagen.
  */
 export const kurzCheck: readonly KurzCheckFrage[] = [
-  {
-    id: 'kurzcheck.ausland',
-    text: 'Haben Sie 2026 im Ausland gearbeitet oder Lohn aus dem Ausland bekommen?',
-    erklaerung: {
-      begriff: 'Arbeit im Ausland',
-      text: 'Zum Beispiel: Sie wohnen in Österreich und arbeiten in der Schweiz, in Liechtenstein oder in Deutschland. Solche Personen nennt man Grenzgängerinnen und Grenzgänger.',
-    },
-    hinweis:
-      'Arbeit im Ausland und Lohn aus dem Ausland erklärt diese App noch nicht. Dafür gelten eigene Regeln.',
-  },
   {
     id: 'kurzcheck.nebeneinkuenfte',
     text: 'Hatten Sie 2026 neben Ihrem Lohn noch andere Einnahmen aus Arbeit – zum Beispiel aus selbstständiger Arbeit?',

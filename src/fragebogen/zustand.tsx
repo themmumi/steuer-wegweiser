@@ -25,6 +25,8 @@ import {
   speichereAbgehakt,
   speichereErfahrung,
 } from '@/speicher/einstellungen';
+import { ladeLage, loescheLage, speichereLage } from '@/speicher/lage';
+import { ladeStichtage, loescheStichtage, speichereStichtage } from '@/speicher/stichtage';
 import {
   entferneErinnerung,
   ladeErinnerungen,
@@ -34,11 +36,35 @@ import {
   type PlanErgebnis,
 } from '@/speicher/erinnerungen';
 
+import { erinnerungAusFrist } from './fristen';
 import { bereinigeAntworten } from './logik';
-import type { Antwort, Antworten, Erfahrung, Erinnerung, Fragebogen } from './typen';
+import { aktivePfade, bereinigeLage, fuerPfade } from './pfade';
+import type {
+  Antwort,
+  Antworten,
+  Erfahrung,
+  Erinnerung,
+  Fragebogen,
+  Lage,
+  Pfad,
+  Stichtage,
+} from './typen';
 
 type Zustand = {
+  /** Nur die Inhalte, die zur Lage passen. Damit arbeiten die Bildschirme. */
   fragebogen: Fragebogen;
+  /** Alle Inhalte, auch gerade ausgeblendete – nur für schon abgelegte Fotos und Erinnerungen. */
+  gesamterFragebogen: Fragebogen;
+  /** Wo jemand wohnt und arbeitet; leer, solange nichts gewählt ist. */
+  lage: Lage;
+  /** Speichert die Lage und gibt den neuen Stand zurück. Antworten bleiben erhalten. */
+  setzeLage: (lage: Lage) => Lage;
+  /** Pfade, deren Inhalte gerade gezeigt werden. */
+  pfade: readonly Pfad[];
+  /** Eigene Termine wie der Arbeitsbeginn, von denen Fristen abhängen. */
+  stichtage: Stichtage;
+  /** Speichert die Termine und passt eingeschaltete Erinnerungen an. */
+  setzeStichtage: (stichtage: Stichtage) => void;
   antworten: Antworten;
   /** Speichert eine Antwort und gibt den neuen Stand zurück. */
   beantworte: (frageId: string, antwort: Antwort) => Antworten;
@@ -57,11 +83,13 @@ type Zustand = {
   erinnerungen: GeplanteErinnerungen;
   /** Schaltet eine Erinnerung ein oder aus; beim Einschalten fragt das Gerät ggf. um Erlaubnis. */
   schalteErinnerung: (erinnerung: Erinnerung, an: boolean) => Promise<PlanErgebnis | 'aus'>;
-  /** Löscht Antworten, Erfahrung, Haken, Fotos und Erinnerungen, auch auf dem Gerät. */
+  /** Löscht Lage, Termine, Antworten, Erfahrung, Haken, Fotos und Erinnerungen, auch auf dem Gerät. */
   zuruecksetzen: () => void;
 };
 
 type Geladen = {
+  lage: Lage;
+  stichtage: Stichtage;
   antworten: Antworten;
   erfahrung: Erfahrung | null;
   abgehakt: string[];
@@ -87,13 +115,17 @@ export function FragebogenAnbieter({ children }: { children: ReactNode }) {
   useEffect(() => {
     let aktiv = true;
     Promise.all([
+      ladeLage(fragebogen2026.steuerjahr),
       ladeAntworten(fragebogen2026),
       ladeErfahrung(),
       ladeAbgehakt(fragebogen2026),
       ladeErinnerungen(fragebogen2026),
-    ]).then(([antworten, erfahrung, abgehakt, erinnerungen]) => {
+      ladeStichtage(fragebogen2026.steuerjahr),
+    ]).then(([lage, antworten, erfahrung, abgehakt, erinnerungen, stichtage]) => {
       if (aktiv) {
         setStand({
+          lage,
+          stichtage,
           antworten,
           erfahrung,
           abgehakt,
@@ -107,6 +139,15 @@ export function FragebogenAnbieter({ children }: { children: ReactNode }) {
     };
   }, []);
 
+  const setzeLage = useCallback((lage: Lage) => {
+    const neu = bereinigeLage(lage);
+    setStand((alt) => (alt ? { ...alt, lage: neu } : alt));
+    ohneAbbruch(speichereLage(fragebogen2026.steuerjahr, neu));
+    return neu;
+  }, []);
+
+  // Bereinigt und gespeichert wird immer mit allen Inhalten: Wer die Lage hin und
+  // her ändert, verliert keine Antworten.
   const beantworte = useCallback(
     (frageId: string, antwort: Antwort) => {
       const neu = bereinigeAntworten(fragebogen2026, { ...stand?.antworten, [frageId]: antwort });
@@ -180,9 +221,47 @@ export function FragebogenAnbieter({ children }: { children: ReactNode }) {
     [stand?.erinnerungen],
   );
 
+  const setzeStichtage = useCallback(
+    (stichtage: Stichtage) => {
+      const jahr = fragebogen2026.steuerjahr;
+      setStand((alt) => (alt ? { ...alt, stichtage } : alt));
+      ohneAbbruch(speichereStichtage(jahr, stichtage));
+
+      // Eingeschaltete Erinnerungen wandern mit; geht das nicht mehr, fallen sie weg.
+      const passeAn = async () => {
+        let geplant = stand?.erinnerungen ?? {};
+        for (const frist of fragebogen2026.fristen ?? []) {
+          const id = `frist-${frist.id}`;
+          if (frist.bezug.art !== 'stichtag' || !geplant[id]) {
+            continue;
+          }
+          const erinnerung = erinnerungAusFrist(frist, stichtage, jahr);
+          const plan = erinnerung ? await planeErinnerung(jahr, geplant, erinnerung) : null;
+          geplant =
+            plan?.ergebnis === 'geplant'
+              ? plan.geplant
+              : await entferneErinnerung(jahr, geplant, id);
+        }
+        setStand((alt) => (alt ? { ...alt, erinnerungen: geplant } : alt));
+      };
+      ohneAbbruch(passeAn());
+    },
+    [stand?.erinnerungen],
+  );
+
   const zuruecksetzen = useCallback(() => {
     ohneAbbruch(loescheErinnerungen(fragebogen2026.steuerjahr, stand?.erinnerungen ?? {}));
-    setStand({ antworten: {}, erfahrung: null, abgehakt: [], belegFotos: {}, erinnerungen: {} });
+    setStand({
+      lage: {},
+      stichtage: {},
+      antworten: {},
+      erfahrung: null,
+      abgehakt: [],
+      belegFotos: {},
+      erinnerungen: {},
+    });
+    ohneAbbruch(loescheLage(fragebogen2026.steuerjahr));
+    ohneAbbruch(loescheStichtage(fragebogen2026.steuerjahr));
     ohneAbbruch(loescheAntworten(fragebogen2026.steuerjahr));
     ohneAbbruch(loescheErfahrung());
     ohneAbbruch(loescheAbgehakt(fragebogen2026.steuerjahr));
@@ -196,9 +275,19 @@ export function FragebogenAnbieter({ children }: { children: ReactNode }) {
   const abgehaktListe = stand?.abgehakt;
   const abgehakt = useMemo(() => new Set(abgehaktListe ?? []), [abgehaktListe]);
 
+  const lage = stand?.lage;
+  const pfade = useMemo(() => aktivePfade(fragebogen2026, lage ?? {}), [lage]);
+  const fragebogen = useMemo(() => fuerPfade(fragebogen2026, pfade), [pfade]);
+
   const wert = useMemo(
     () => ({
-      fragebogen: fragebogen2026,
+      fragebogen,
+      gesamterFragebogen: fragebogen2026,
+      lage: lage ?? {},
+      setzeLage,
+      pfade,
+      stichtage: stand?.stichtage ?? {},
+      setzeStichtage,
       antworten: stand?.antworten ?? {},
       beantworte,
       erfahrung: stand?.erfahrung ?? null,
@@ -213,6 +302,12 @@ export function FragebogenAnbieter({ children }: { children: ReactNode }) {
       zuruecksetzen,
     }),
     [
+      fragebogen,
+      lage,
+      setzeLage,
+      pfade,
+      stand?.stichtage,
+      setzeStichtage,
       stand?.erinnerungen,
       schalteErinnerung,
       stand?.belegFotos,

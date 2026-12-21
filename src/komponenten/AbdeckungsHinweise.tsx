@@ -4,7 +4,7 @@ import { Hinweisbox } from './Hinweisbox';
 import { Schrifttext } from './Schrifttext';
 
 /**
- * Alle Hinweise aus dem Kurz-Check in einem Block als Aufzählung: was die App
+ * Alle Hinweise aus Lage und Kurz-Check in einem Block als Aufzählung: was die App
  * noch nicht erklärt. Punkte, bei denen man unsicher war, stehen darunter extra.
  */
 export function AbdeckungsHinweise({ hinweise }: { hinweise: readonly KurzCheckHinweis[] }) {

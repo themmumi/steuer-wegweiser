@@ -70,15 +70,70 @@ Wichtig für die Fachperson: Die Aufzählung im ersten Absatz (Bruttobezüge, Pf
 
 Nebenbefund: FinanzOnline hat eine öffentliche Demo (`finanzonline.bmf.gv.at/html/demo/…`) mit den Abschnitten der Arbeitnehmerveranlagung (z. B. „Werbungskosten, Pendlerpauschale/-euro“, „Außergewöhnliche Belastungen (L1ab)“, „Kinder (L1k)“, „Lohnzettel und Datenübermittlungen“). Die Demo verlinkt Steuerbücher nur bis 2019 und ist deshalb vermutlich veraltet. Für den Menüweg in der App wurde sie nicht verwendet.
 
+## Nachtrag 21.12.2026: Arbeit über die Grenze (Liechtenstein, Schweiz)
+
+**Umfang:** 23 Themen, 11 Texte zum Nachlesen, 4 Grundbegriffe und 7 Fristen in `src/inhalte/2026/grenzgaenger/`. Sie gelten für vier Lagen:
+
+| Kürzel | Wohnen | Arbeiten | Was die App erklärt |
+|---|---|---|---|
+| B-LI | Österreich | Liechtenstein | Steuererklärung in Österreich, Krankenversicherung, Fristen |
+| B-CH | Österreich | Schweiz | dasselbe, dazu Quellensteuer und Schweizer Antrag bis 31. März |
+| C-LI | Liechtenstein | Österreich | nur die österreichische Seite |
+| C-CH | Schweiz | Österreich | nur die österreichische Seite |
+
+Nicht abgedeckt: Deutschland, Italien und andere Länder, Wochenaufenthalt, Selbständige, Entsendungen. Für öffentliche Arbeitgeber in Liechtenstein sagt die App nur, dass eine andere Regel gilt.
+
+### Vorgehen
+
+1. Eine erste Recherche mit Angabe der Sicherheit steht in `docs/grenzgaenger-grundlagen.md`.
+2. Am 13.12.2026 wurden die Quellen gelesen und mit den Texten verglichen. Anders als am 17.11. gehören dazu auch **Rechtstexte und Richtlinien**: die Abkommen mit Liechtenstein und der Schweiz, §§ 16 und 45 EStG und die Lohnsteuerrichtlinien (nur die genutzten Randzahlen).
+3. Am 21.12.2026 wurden die Steuerregel für Einpendler aus Liechtenstein und die genutzten Randzahlen neu gelesen.
+
+Alle Adressen stehen in `src/inhalte/2026/grenzgaenger/quellen.ts`. Eine Liste mit Zitat und Urteil zu jeder einzelnen Aussage wie am 17.11. wurde **nicht** aufbewahrt.
+
+### Ergebnis
+
+| Punkt | Befund | In der App |
+|---|---|---|
+| Einpendler aus Liechtenstein | Art. 15 Abs. 4 des Abkommens (Fassung 21.12.2026, zuletzt geändert durch BGBl. III Nr. 8/2017) erlaubt dem Arbeitsland „höchstens vier vom Hundert“. Der Kurztext und der Überblick nannten das nicht. | seit 21.12.2026 in allen Texten dazu |
+| Lohnsteuerrichtlinien | Verlinkt war die Fassung vom 31.1.2025, inzwischen gibt es die vom 18.12.2025. Rz 6, 7, 12, 244 bis 245a und 252 sind im Wortlaut gleich, Rz 8 ist um den Betrag für 2026 ergänzt. | Link umgestellt, kein Text betroffen |
+| Schweizer Staatsangehörigkeit und Antrag auf unbeschränkte Steuerpflicht | Rz 7 und 7a nennen die Schweiz ausdrücklich. | entsprechend formuliert |
+| Schweiz ohne Grenzgängerregel | Der frühere Absatz im Abkommen ist aufgehoben, ältere Texte im Netz sind überholt. | steht ausdrücklich dabei |
+
+### Offene Fachfragen
+
+Hier sind die Quellen uneinheitlich, fehlen oder reichen nicht. Die App formuliert vorsichtig, verweist auf die zuständige Stelle oder lässt den Punkt weg. Die ersten vier betreffen vermutlich die meisten Menschen oder das meiste Geld; diese Reihung ist eine eigene Einschätzung.
+
+1. **Homeoffice in Österreich bei Arbeit in Liechtenstein.** Wie viele Tage zu Hause oder ohne Rückkehr schaden der Grenzgängerregel? Die WKO (nur Zweitquelle, Stand 1.1.2026) schreibt, dass solche Tage seit 30.6.2022 wieder schädlich sind. Was heißt „in der Nähe der Grenze“?
+2. **Homeoffice bei Arbeit in der Schweiz und bei Einpendlern.** Für die Schweiz stützt sich die App auf das KMU-Portal des Bundes (Stand 2023): keine besondere Regel, Arbeit zu Hause in Österreich wird in Österreich besteuert. Gilt das weiter, und was gilt im umgekehrten Fall?
+3. **Private Krankenversicherung als Werbungskosten.** Rz 244 der Lohnsteuerrichtlinien spricht dagegen, das Formular L 1i hat aber die Kennzahl 187 für private Beiträge auf Grund einer ausländischen Versicherungspflicht. Wann gilt was?
+4. **Auszahlung oder Übertragung des Pensionskassen-Guthabens.** Die App erklärt das bewusst nicht. Ist der Hinweis „vor der Auszahlung beraten lassen“ ausreichend?
+5. **Einpendler aus Liechtenstein: Wird der Abzug bis 4 Prozent in der Praxis vorgenommen?** Laut Rz 6 und 12 und oesterreich.gv.at (1.1.2026) besteuert Österreich nicht. Die WKO (1.1.2026) beschreibt, dass der Arbeitgeber den niedrigeren Betrag aus Lohnsteuer und 4 Prozent einbehält. Die App nennt beides.
+6. **Schweizer Antrag auf nachträgliche ordentliche Veranlagung.** Wie wirkt er auf die Anrechnung in Österreich?
+7. **Krankenversicherung in der Schweiz ohne EU-Staatsangehörigkeit.** Das Bundesamt für Gesundheit beschreibt die Wahl nur für Personen mit EU-Staatsangehörigkeit.
+8. **Einpendler: Versicherungspflicht im Wohnland.** Besteht sie neben der österreichischen Versicherung?
+9. **Arbeitslosigkeit nach Arbeit in Liechtenstein.** Wie läuft das Abkommen BGBl. 1982/76 mit seiner Sonderregel für Grenzgänger beim AMS ab?
+10. **Steueranzahlung durch den Arbeitgeber in Liechtenstein.** Das Beiblatt zum Lohnausweis hat dafür ein Feld. Wie kommt der Betrag zum österreichischen Finanzamt?
+
+Noch keine Frage, aber zu beobachten: Das Änderungsprotokoll zum Abkommen mit der Schweiz ist seit 30.7.2026 unterzeichnet. Das Finanzministerium rechnet mit dem Inkrafttreten am 1.1.2028.
+
+### Zusätzliche Grenzen bei diesen Texten
+
+- **Formulare:** Belegt ist der Stand für 2025 (L 1, L 1i, L 17). Die Formulare für 2026 waren am 13.12.2026 noch nicht erschienen.
+- **Kantone:** Gelesen wurden vor allem St. Gallen und Thurgau. Andere Kantone können anders vorgehen.
+- **Rechtsprechung** wurde für die Texte in der App nicht ausgewertet. Bei den Fragen 3 und 4 gibt es laut Recherche Entscheidungen des Bundesfinanzgerichts.
+- **Fristen:** Bei „drei Monate ab Arbeitsbeginn“ zeigt die App den Tag davor, damit der Termin nie zu spät liegt.
+- **Arbeit in Liechtenstein und der Schweiz im selben Jahr:** Die Themen beider Länder erscheinen nebeneinander. Ob das fachlich reicht, ist nicht bewertet.
+
 ## Grenzen – das kann nur eine Fachperson klären
 
 - **Gilt alles so für das Steuerjahr 2026?** Die meisten Seiten tragen den Stand 1. Jänner 2026. Ausnahmen: die Spenden-Seite (1. Jänner 2025), die Seiten zu Pendlerrechner, Pflichtveranlagung, FinanzOnline-Zugang und ID Austria (kein Datum).
 - **Die amtlichen Seiten widersprechen sich teils selbst.** Beispiele: Pendlereuro „sechs“ (BMF, Stand 2026) gegen „zwei Euro pro Kilometer“ (Pendlerrechner-FAQ, ohne Datum); Einkommensgrenze der Pflichtveranlagung 14.769 Euro (BMF) gegen 14.517 Euro (oesterreich.gv.at); veralteter Möbel-Betrag in der Telearbeits-FAQ. Die App nennt deshalb keine dieser Zahlen.
 - **Vereinfachungen.** Die Texte lassen Sonderfälle weg (z. B. Unzumutbarkeit von Bus und Bahn im Detail, Kindermehrbetrag, Berufsverbände, behinderte Angehörige, Diätpauschalen). Ob das Weglassen im Einzelfall irreführt, ist eine fachliche Wertung.
 - **Die Fragen selbst.** Ob die zwölf bis dreizehn Fragen die richtigen Fälle treffen (z. B. „mindestens 20 Kilometer“ als Einstieg beim Arbeitsweg), wurde nicht fachlich bewertet.
-- **Der Kurz-Check** deckt vier Fälle ab. Ob weitere nötig sind (Kapitalerträge, Arbeitslosengeld, Krankengeld, Auslandsbezug der Familie), ist offen.
+- **Der Kurz-Check** deckt drei Fälle ab, dazu fragt die Lage-Abfrage nach Wohnland und Arbeitsland. Ob weitere nötig sind (Kapitalerträge, Arbeitslosengeld, Krankengeld, Auslandsbezug der Familie), ist offen.
 - **Eine Quelle ist nur über einen Suchauszug gelesen:** die Seite von oesterreich.gv.at zur App „ID Austria“.
-- **Gesetz und Richtlinien wurden nicht gelesen** (EStG, Lohnsteuerrichtlinien). Geprüft wurde nur gegen die Informationsseiten der Behörden.
+- **Gesetz und Richtlinien wurden für die Texte zu Österreich nicht gelesen** (EStG, Lohnsteuerrichtlinien). Geprüft wurde dort nur gegen die Informationsseiten der Behörden. Für die Texte zur Arbeit über die Grenze wurden einzelne Bestimmungen gelesen, siehe Nachtrag 21.12.2026.
 - **Die Beleg-Listen** („Das sollten Sie bereithalten“) sind zum Teil praktische Hinweise ohne wörtliche Quelle.
 
 ## Was eine Fachperson braucht, um schnell fertig zu werden
@@ -86,3 +141,12 @@ Nebenbefund: FinanzOnline hat eine öffentliche Demo (`finanzonline.bmf.gv.at/ht
 - die Dateien in `src/inhalte/2026/` (ein Thema pro Datei, Text und Quellen stehen zusammen),
 - diese Liste der Grenzen,
 - etwa zwei bis drei Stunden. Danach trägt sie pro Datei das Datum in `geprueftAm` ein; erst dann verschwindet „Entwurf“.
+
+**Zusätzlich für die Arbeit über die Grenze:**
+
+- Erfahrung mit Grenzgängern nach Liechtenstein und in die Schweiz, bei Frage 6 und 7 auch mit der Schweizer Seite,
+- den Ordner `src/inhalte/2026/grenzgaenger/` und die zehn offenen Fachfragen aus dem Nachtrag 21.12.2026,
+- am besten die Web-Fassung daneben: Unter „Wo ich wohne und arbeite“ lässt sich jede der vier Lagen einstellen,
+- eigene Zeit dafür; die zwei bis drei Stunden oben gelten nur für die Texte zu Österreich.
+
+Nützlich wäre zu jeder Frage eine von drei Antworten: Text passt so, Text ändern (mit Fundstelle) oder weiter offen lassen.

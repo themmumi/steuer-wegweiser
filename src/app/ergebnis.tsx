@@ -4,9 +4,11 @@ import { View } from 'react-native';
 import { Abstand } from '@/design/masse';
 import type { Ton } from '@/design/toene';
 import { ERGEBNIS_ABSCHNITTE as ABSCHNITTE } from '@/fragebogen/abschnitte';
-import { ergebnis, ergebnisGruppe, kurzCheckHinweise } from '@/fragebogen/logik';
+import { ergebnis, ergebnisGruppe } from '@/fragebogen/logik';
+import { abdeckungsHinweise } from '@/fragebogen/pfade';
 import type { ErgebnisGruppe } from '@/fragebogen/typen';
 import { useFragebogen } from '@/fragebogen/zustand';
+import { GRENZGAENGER_ARTEN } from '@/inhalte/grenzgaengerArten';
 import { AbdeckungsHinweise } from '@/komponenten/AbdeckungsHinweise';
 import { Bildschirm } from '@/komponenten/Bildschirm';
 import { Block } from '@/komponenten/Block';
@@ -30,8 +32,9 @@ function anzahlText(anzahl: number): string {
 
 export default function Ergebnis() {
   const router = useRouter();
-  const { fragebogen, antworten } = useFragebogen();
+  const { fragebogen, antworten, lage, pfade } = useFragebogen();
   const eintraege = ergebnis(fragebogen, antworten);
+  const eigeneArten = GRENZGAENGER_ARTEN.filter((art) => pfade.includes(art.pfad));
 
   return (
     <Bildschirm
@@ -42,6 +45,20 @@ export default function Ergebnis() {
             vorleseHinweis="Checkliste zum Abhaken, was Sie bereitlegen können"
             onPress={() => router.push('/checkliste')}
           />
+          {eigeneArten.length > 0 ? (
+            <Knopf
+              titel="Mehr zur Arbeit über die Grenze"
+              art="neben"
+              onPress={() =>
+                eigeneArten.length === 1
+                  ? router.push({
+                      pathname: '/grenzgaenger/[art]',
+                      params: { art: eigeneArten[0].id },
+                    })
+                  : router.push('/grenzgaenger')
+              }
+            />
+          ) : null}
           <Knopf titel="Antworten ändern" art="neben" onPress={() => router.push('/uebersicht')} />
           <PdfKnopf />
         </>
@@ -52,7 +69,7 @@ export default function Ergebnis() {
           Das ist eine allgemeine Orientierung und keine Prüfung Ihres persönlichen Falls.
         </Schrifttext>
       </View>
-      <AbdeckungsHinweise hinweise={kurzCheckHinweise(fragebogen, antworten)} />
+      <AbdeckungsHinweise hinweise={abdeckungsHinweise(fragebogen, antworten, lage)} />
 
       {ABSCHNITTE.map(({ status, titel, text }) => {
         const themen = eintraege.filter((e) => ergebnisGruppe(e) === status);

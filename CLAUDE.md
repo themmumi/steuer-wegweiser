@@ -33,6 +33,7 @@ npx expo install <paket>                        # Pakete immer so; Entwicklungsw
 - **Nichts zu Expo hochladen** (EAS Build, EAS Update), außer auf ausdrückliche Bitte.
 - **Nie `npx prettier --write` laufen lassen.** Es gibt keine Prettier-Konfiguration, deshalb würden viele Dateien umformatiert. Maßstab ist der Stil der Datei: einfache Anführungszeichen, Zeilen bis etwa 100 Zeichen.
 - **Expo-Doku zur installierten Version lesen,** nicht aus dem Gedächtnis arbeiten: https://docs.expo.dev/versions/v58.0.0/. In `@testing-library/react-native` 14 sind `render` und `fireEvent` asynchron.
+- **Leere Seite in der Vorschau?** Der Entwicklungsserver hängt manchmal; neu starten und etwa zehn Sekunden warten.
 - **Neue Route unbekannt?** Meldet die Typprüfung eine neue Route als unbekannt, den Entwicklungsserver neu starten. Er erzeugt die Typen in `.expo/types/`.
 
 ## Aufbau
@@ -43,7 +44,8 @@ npx expo install <paket>                        # Pakete immer so; Entwicklungsw
   - Text läuft über `Schrifttext`, Aktionen über `Knopf`.
   - `Knopf` hat die Arten `haupt` (höchstens einer pro Bildschirm), `neben` und `link`.
   - Bildschirme mit einer Frage nutzen `FrageAnsicht`: Frage lesen, unten mit `Auswahl` wählen,
-    mit „Weiter“ bestätigen. Antwortknöpfe sind nie fest am Bildschirmrand.
+    mit „Weiter“ bestätigen. Für andere Antworten als Ja/Nein gibt es dort `AuswahlFrage` und
+    `MehrfachFrage`; den gemeinsamen Aufbau macht `FrageRahmen`. Antwortknöpfe sind nie fest am Bildschirmrand.
   - Das Hauptmenü (`index.tsx`) ist der Ausgangspunkt; „Menü“ oben rechts führt von überall hin.
   - Kästen sind immer ein `Block` (Art über `ton`), antippbare Listen immer eine `Liste`,
     Zwischenüberschriften einer Seite ein `Abschnitt`. Keine eigenen Kästen bauen.
@@ -51,16 +53,29 @@ npx expo install <paket>                        # Pakete immer so; Entwicklungsw
 - **`src/design/`:** alle Farben, Größen und Abstände. Keine solchen Werte direkt in Bildschirme schreiben.
 - **`src/fragebogen/`:**
   - `typen.ts` ist das Datenmodell.
-  - `logik.ts`, `pruefung.ts`, `ausdruck.ts`, `begriffe.ts` und `hilfe.ts` sind reine Funktionen ohne React.
+  - `logik.ts`, `pruefung.ts`, `ausdruck.ts`, `begriffe.ts`, `hilfe.ts`, `pfade.ts` und `fristen.ts` sind reine Funktionen ohne React.
   - `zustand.tsx` ist die einzige Stelle, die `src/speicher/` aufruft.
+  - **Lage und Pfade:** Aus der Lage (Wohnland, Arbeitsland) leitet `pfade.ts` die Pfade ab:
+    `A` (wohnen und arbeiten in Österreich), `B-LI`, `B-CH` (Grenzgänger), `C-LI`, `C-CH` (Einpendler).
+  - Inhalte tragen optional `pfade`; ohne Angabe gelten sie nur für `A`.
+  - Ein Pfad wird erst mit `fertigePfade` in `src/inhalte/<Jahr>/index.ts` freigeschaltet, wenn seine
+    Inhalte vollständig und belegt sind. Bis dahin sieht man die Inhalte von `A` und einen Hinweis.
+  - Bildschirme nutzen `fragebogen` (gefiltert). Geladen, bereinigt und gespeichert wird immer mit dem
+    ganzen Fragebogen, sonst gehen beim Ändern der Lage Antworten verloren.
+  - Die vier Arten von Grenzgängern im Menü stehen in `src/inhalte/grenzgaengerArten.ts`, eine pro Pfad. Ihre Seiten
+    (`src/app/grenzgaenger/`) kann man auch lesen, wenn sie nicht zur eigenen Lage passen; Fragebogen und Ergebnis
+    folgen immer der Lage. Themen- und Hilfeseite nutzen deshalb `gesamterFragebogen`.
 - **`src/speicher/`:** Ablage auf dem Gerät.
-  - Antworten, Einstellungen und Erinnerungen liegen in AsyncStorage, Belegfotos in `expo-file-system`.
+  - Antworten, Lage, Stichtage (Arbeitsbeginn), Einstellungen und Erinnerungen liegen in AsyncStorage, Belegfotos in `expo-file-system`.
   - Was nicht mehr zum Fragebogen passt, wird beim Lesen verworfen.
   - „Alles löschen“ entfernt alles.
 - **`src/inhalte/<Jahr>/`:** alle Steuerinhalte als Daten, zusammengestellt in `index.ts`.
+  - `grenzgaenger/`: alle Inhalte für Arbeit über die Grenze, mit eigenen Quellen-Konstanten in `quellen.ts`.
   - Themen (eine Datei pro Thema), Kurz-Check, Grundwissen, Grundbegriffe und Erinnerungen.
   - Die Belege zum Formular L 1 stehen in `formular.ts`.
-  - `src/inhalte/anlaufstellen.ts` enthält die Stellen für die Hilfe-Abfrage.
+  - `src/inhalte/anlaufstellen.ts` enthält die Stellen für die Hilfe-Abfrage; `themenStellen` legt fest,
+    welche Stellen bei einem bestimmten Thema statt der allgemeinen erscheinen.
+  - `src/inhalte/lage.ts` enthält die Texte der Lage-Abfrage, `src/inhalte/quellen.ts` die erlaubten Quellen.
 - **`tests/`:**
   - `@/` verweist auf `src/`.
   - `tests/inhalte2026.test.ts` prüft die Inhaltsregeln unten und spielt die erfundenen Fälle aus `testdaten/faelle2026.ts` durch.
@@ -79,9 +94,12 @@ npx expo install <paket>                        # Pakete immer so; Entwicklungsw
   - Erklärtexte sagen „man“, nicht „Sie“, und empfehlen nichts.
   - Kein freies Fragefeld, kein KI-Chat zu Steuerfragen, kein Einreichen bei FinanzOnline.
 - **Nur belegte Aussagen.**
-  - Jede Aussage braucht eine amtliche Quelle (bmf.gv.at, oesterreich.gv.at).
+  - Jede Aussage braucht eine amtliche Quelle. Welche Seiten gelten, steht nur in `src/inhalte/quellen.ts`
+    (Österreich, Liechtenstein, Schweiz mit Kantonen, EU).
+  - Arbeiterkammer und WKO sind nur Zweitquellen, nie die einzige.
   - Beträge und Voraussetzungen nie aus dem Gedächtnis eintragen.
   - Nach einer inhaltlichen Änderung gilt der Abgleich erst wieder, wenn die neue Aussage mit Zitat belegt ist.
+- **Jährlicher Prüftermin** im Jänner und Anlässe für sofortiges Prüfen: `docs/plan.md`, Abschnitt 9.
 - **Prüfdaten:**
   - `geprueftAm` setzt nur eine Fachperson, Claude nie.
   - Der eigene Quellenabgleich steht in `quellenAbgleichAm`.
@@ -90,6 +108,12 @@ npx expo install <paket>                        # Pakete immer so; Entwicklungsw
   - `kurzGesagt` fasst nur den Erklärtext zusammen.
   - `imFormular` sagt nur, wo etwas steht, nie, was man einträgt.
   - Ein Grundbegriff doppelt keinen Begriff einer Frage.
+- **Kein Versicherungsvergleich,** keine Produktnamen von Versicherungen, keine Vermittlung. Nur: welche Wege es gibt, welche Frist gilt, welche Stelle zuständig ist.
+- **Keine Rechner** für Steuer, Quellensteuer, Nachzahlung oder Prämien.
+- **Lage-Abfrage:** Sie fragt nur und sagt nichts zur Steuer.
+- **Fristen:** Jede Frist braucht `belegtIn` auf einen Grundwissen-Text, der im selben Pfad gezeigt wird. Angezeigt wird sie in
+  `grenzgaenger/fristen.tsx` als Orientierung mit zuständiger Stelle, nie als verbindlicher Termin. Ihre Erinnerung
+  heißt `frist-<id>`.
 - **Kurz-Check:** Seine Hinweise sagen nur, was die App nicht abdeckt. Er schließt niemanden aus.
 - **Ergebnis:**
   - Drei Stufen: „könnte in Frage kommen“, „bitte selbst prüfen“ und „eher nicht“. Auch „eher nicht“ bleibt lesbar.
@@ -100,7 +124,7 @@ npx expo install <paket>                        # Pakete immer so; Entwicklungsw
   - Jede ist aus, bis man sie selbst einschaltet, und kommt genau einmal.
   - Steueraussagen nur mit `belegtIn` auf einen Grundwissen-Text.
 - **Anlaufstellen:**
-  - Nur Seiten von bmf.gv.at, oesterreich.gv.at, arbeiterkammer.at und ksw.or.at.
+  - Nur amtliche Seiten laut `src/inhalte/quellen.ts`, dazu arbeiterkammer.at und ksw.or.at.
   - Jede Angabe trägt `abgleichAm`, Öffnungszeiten stehen nicht in der App.
   - Vor jeder Veröffentlichung neu abgleichen.
 - **Formular L 1:**
@@ -122,6 +146,7 @@ npx expo install <paket>                        # Pakete immer so; Entwicklungsw
 
 - **Antworten auf Deutsch und kurz:** Ergebnis zuerst, wenige Punkte, dann ein Vorschlag für den nächsten Schritt. Keine Dateilisten oder Prüfprotokolle, außer auf Wunsch. Nach Werkzeug-Arbeit kurz zusammenfassen.
 - **Selbstständig arbeiten:** Kleine und technische Entscheidungen selbst treffen. Nur Wichtiges fragen. Muss der Nutzer selbst etwas tun, deutlich sagen und Schritt für Schritt hinführen.
+- **Eine Phase nach der anderen:** Bei Aufträgen mit mehreren Phasen nach jeder Phase committen, Stand festhalten und anhalten.
 - **Ein Ansatz statt mehrerer.** Subagenten nur für Paralleles.
 - **Commit, wenn ein vereinbarter Block fertig und getestet ist,** ohne Rückfrage und nicht nach jedem Einzelschritt. Nachrichten auf Deutsch.
   - Remote ist das öffentliche Repo `themmumi/steuer-wegweiser`. Pushen nur nach Rückfrage.
@@ -129,6 +154,8 @@ npx expo install <paket>                        # Pakete immer so; Entwicklungsw
     Windows-Benutzernamen enthalten. Deshalb nie `git push` mit dem lokalen `main`,
     sondern den Stand als einen Commit auf `origin/main` setzen:
     `git commit-tree "HEAD^{tree}" -p origin/main -m "…"`, dann `git push origin <hash>:main`.
+  - `STATUS.md`, `CLAUDE.md` und `docs/` werden mit dem Push öffentlich: nichts Persönliches über den Nutzer hineinschreiben.
+  - Die rechtliche Durchsicht liegt nur lokal in `docs/intern/` und wird nie committet.
   - Private Pfade gehören nach `CLAUDE.local.md` und `.claude/settings.local.json`, nie ins Repo.
   - Jeder Push auf `main` baut die Web-Fassung neu (`.github/workflows/web.yml`):
     https://themmumi.github.io/steuer-wegweiser/

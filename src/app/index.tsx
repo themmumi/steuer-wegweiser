@@ -6,7 +6,14 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Abstand } from '@/design/masse';
 import { useFarben } from '@/design/useFarben';
 import { fortschritt, naechsteKurzCheckFrage, naechsteOffeneFrage } from '@/fragebogen/logik';
+import {
+  istBeantwortet,
+  lageAntwortText,
+  lageSchritte,
+  naechsterLageSchritt,
+} from '@/fragebogen/pfade';
 import { useFragebogen } from '@/fragebogen/zustand';
+import { GRENZGAENGER_ARTEN } from '@/inhalte/grenzgaengerArten';
 import { Abschnitt } from '@/komponenten/Abschnitt';
 import { Bildschirm } from '@/komponenten/Bildschirm';
 import { Block } from '@/komponenten/Block';
@@ -31,18 +38,25 @@ function erinnerungAnzahl(anzahl: number): string {
 export default function Hauptmenue() {
   const router = useRouter();
   const farben = useFarben();
-  const { fragebogen, antworten, erfahrung, erinnerungen, zuruecksetzen } = useFragebogen();
+  const { fragebogen, lage, pfade, antworten, erfahrung, erinnerungen, zuruecksetzen } = useFragebogen();
 
-  // Der Kurz-Check zählt beim Fortschritt mit.
+  const eigeneArten = GRENZGAENGER_ARTEN.filter((art) => pfade.includes(art.pfad));
+  const nurUeberGrenze = !pfade.includes('A');
+
+  // Lage-Abfrage und Kurz-Check zählen beim Fortschritt mit.
+  const lageOffen = naechsterLageSchritt(lage) !== null;
+  const lageFragen = lageSchritte(lage);
+  const lageBeantwortet = lageFragen.filter((s) => istBeantwortet(lage, s)).length;
   const offeneKurzCheckFrage = naechsteKurzCheckFrage(fragebogen, antworten);
   const fragenTeil = fortschritt(fragebogen, antworten);
   const kurzCheckBeantwortet = fragebogen.kurzCheck.filter(
     (f) => antworten[f.id] !== undefined,
   ).length;
-  const beantwortet = kurzCheckBeantwortet + fragenTeil.beantwortet;
-  const gesamt = fragebogen.kurzCheck.length + fragenTeil.gesamt;
+  const beantwortet = lageBeantwortet + kurzCheckBeantwortet + fragenTeil.beantwortet;
+  const gesamt = lageFragen.length + fragebogen.kurzCheck.length + fragenTeil.gesamt;
   const angefangen = beantwortet > 0;
-  const fertig = !offeneKurzCheckFrage && naechsteOffeneFrage(fragebogen, antworten) === null;
+  const fertig =
+    !lageOffen && !offeneKurzCheckFrage && naechsteOffeneFrage(fragebogen, antworten) === null;
 
   const fragebogenOeffnen = () => {
     if (fertig) {
@@ -50,6 +64,8 @@ export default function Hauptmenue() {
     } else if (!erfahrung) {
       // Beim ersten Mal: kurzer Hinweis, was die App ist, dann die Frage nach der Erfahrung.
       router.push('/hinweis');
+    } else if (lageOffen) {
+      router.push('/lage');
     } else {
       router.push(offeneKurzCheckFrage ? '/kurzcheck' : '/fragebogen');
     }
@@ -63,7 +79,9 @@ export default function Hauptmenue() {
           <Schrifttext art="klein" gedaempft>
             Steuer-Wegweiser · Steuerjahr {fragebogen.steuerjahr}
           </Schrifttext>
-          <Schrifttext art="titel">Geld vom Finanzamt zurückholen</Schrifttext>
+          <Schrifttext art="titel">
+            {nurUeberGrenze ? 'Steuer bei Arbeit über die Grenze' : 'Geld vom Finanzamt zurückholen'}
+          </Schrifttext>
         </View>
 
         <Block
@@ -122,6 +140,28 @@ export default function Hauptmenue() {
           </Abschnitt>
         ) : null}
 
+        <Abschnitt titel="Grenzgänger">
+          <Liste
+            eintraege={[
+              ...eigeneArten.map((art) => ({
+                schluessel: art.id,
+                symbol: 'swap-horizontal-outline' as const,
+                titel: art.titel,
+                zusatz: `${art.wer} · Ihre Angabe`,
+                onPress: () =>
+                  router.push({ pathname: '/grenzgaenger/[art]', params: { art: art.id } }),
+              })),
+              {
+                schluessel: 'grenzgaenger',
+                symbol: 'git-compare-outline',
+                titel: eigeneArten.length > 0 ? 'Alle Arten von Grenzgängern' : 'Arbeiten über die Grenze',
+                zusatz: 'Auspendler und Einpendler, Liechtenstein und Schweiz',
+                onPress: () => router.push('/grenzgaenger'),
+              },
+            ]}
+          />
+        </Abschnitt>
+
         <Abschnitt titel="Nachlesen">
           <Liste
             eintraege={[
@@ -129,14 +169,18 @@ export default function Hauptmenue() {
                 schluessel: 'grundwissen',
                 symbol: 'bulb-outline',
                 titel: 'Gut zu wissen',
-                zusatz: 'Was die Arbeitnehmerveranlagung ist und wie sie abläuft',
+                zusatz: nurUeberGrenze
+                  ? 'Regeln, Termine und Formulare kurz erklärt'
+                  : 'Was die Arbeitnehmerveranlagung ist und wie sie abläuft',
                 onPress: () => router.push('/grundwissen'),
               },
               {
                 schluessel: 'themen',
                 symbol: 'albums-outline',
                 titel: 'Alle Themen',
-                zusatz: 'Weg zur Arbeit, Familie, Spenden und mehr',
+                zusatz: nurUeberGrenze
+                  ? 'Steuer, Krankenversicherung, Familie und mehr'
+                  : 'Weg zur Arbeit, Familie, Spenden und mehr',
                 onPress: () => router.push('/themen'),
               },
               {
@@ -157,7 +201,9 @@ export default function Hauptmenue() {
                 schluessel: 'hilfe',
                 symbol: 'call-outline',
                 titel: 'Wo bekomme ich Hilfe?',
-                zusatz: 'Finanzamt, Arbeiterkammer, Steuerberatung',
+                zusatz: nurUeberGrenze
+                  ? 'Finanzamt, Krankenkasse, Ämter, Steuerberatung'
+                  : 'Finanzamt, Arbeiterkammer, Steuerberatung',
                 onPress: () => router.push('/hilfe'),
               },
               {
@@ -174,6 +220,15 @@ export default function Hauptmenue() {
         <Abschnitt titel="Einstellungen">
           <Liste
             eintraege={[
+              {
+                schluessel: 'lage',
+                symbol: 'location-outline',
+                titel: 'Wo ich wohne und arbeite',
+                zusatz: lageOffen
+                  ? 'Noch nicht gewählt'
+                  : `Wohnen: ${lageAntwortText(lage, 'lage.wohnland')} · Arbeiten: ${lageAntwortText(lage, 'lage.arbeitslaender')}`,
+                onPress: () => router.push({ pathname: '/lage', params: { aendern: '1' } }),
+              },
               {
                 schluessel: 'erfahrung',
                 symbol: 'options-outline',
@@ -198,8 +253,8 @@ export default function Hauptmenue() {
             <View style={{ gap: Abstand.s }}>
               <Hinweisbox titel="Wirklich alles löschen?" symbol="trash-outline">
                 <Schrifttext>
-                  Alle Ihre Antworten, die Haken in der Checkliste, die Fotos von Belegen, die
-                  Erinnerungen und die Wahl, wie viel die App erklärt, werden von diesem Gerät
+                  Wo Sie wohnen und arbeiten, Ihr Arbeitsbeginn, alle Ihre Antworten, die Haken in
+                  der Checkliste, die Fotos von Belegen, die Erinnerungen und die Wahl, wie viel die App erklärt, werden von diesem Gerät
                   gelöscht. Das lässt sich nicht rückgängig machen.
                 </Schrifttext>
               </Hinweisbox>

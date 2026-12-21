@@ -4,7 +4,8 @@ import { Block } from './Block';
 import { Schrifttext } from './Schrifttext';
 
 type Props = {
-  imFormular: FormularHinweis | null;
+  /** Alle Formulare zum Thema; leer, solange nichts belegt ist. */
+  formulare: readonly FormularHinweis[];
   finanzOnline: readonly string[] | null;
 };
 
@@ -16,29 +17,54 @@ function feldText(feld: FormularFeld): string {
   return nummern.length > 0 ? `${nummern.join(', ')}: ${feld.bezeichnung}` : feld.bezeichnung;
 }
 
-/** Sagt, wo ein Thema im Formular steht – nie, was man eintragen soll. */
-export function FormularWegweiser({ imFormular, finanzOnline }: Props) {
+/** „Formular L 1 für 2025“ → „Formular L 1“ */
+function formularName(stand: string): string {
+  return stand.replace(/ für \d{4}$/, '');
+}
+
+function FormularAngaben({ angaben, mitTitel }: { angaben: FormularHinweis; mitTitel: boolean }) {
+  return (
+    <>
+      {mitTitel ? (
+        <Schrifttext style={{ fontWeight: '700' }}>{formularName(angaben.stand)}</Schrifttext>
+      ) : null}
+      {angaben.felder.map((feld) => (
+        <Schrifttext key={feldText(feld)}>• {feldText(feld)}</Schrifttext>
+      ))}
+      {angaben.beilagen.length > 0 ? (
+        <>
+          <Schrifttext style={{ fontWeight: '700' }}>
+            Beilagen zum {formularName(angaben.stand)}
+          </Schrifttext>
+          {angaben.beilagen.map((beilage) => (
+            <Schrifttext key={beilage}>• {beilage}</Schrifttext>
+          ))}
+        </>
+      ) : null}
+      {angaben.hinweise.map((hinweis) => (
+        <Schrifttext key={hinweis}>{hinweis}</Schrifttext>
+      ))}
+    </>
+  );
+}
+
+/** Sagt, wo ein Thema in den Formularen steht – nie, was man eintragen soll. */
+export function FormularWegweiser({ formulare, finanzOnline }: Props) {
   return (
     <Block titel="Wo steht das in der Erklärung?" symbol="navigate-outline">
-      {imFormular ? (
+      {formulare.length > 0 ? (
         <>
-          {imFormular.felder.map((feld) => (
-            <Schrifttext key={feldText(feld)}>• {feldText(feld)}</Schrifttext>
-          ))}
-          {imFormular.beilagen.length > 0 ? (
-            <>
-              <Schrifttext style={{ fontWeight: '700' }}>Beilagen zum Formular L 1</Schrifttext>
-              {imFormular.beilagen.map((beilage) => (
-                <Schrifttext key={beilage}>• {beilage}</Schrifttext>
-              ))}
-            </>
-          ) : null}
-          {imFormular.hinweise.map((hinweis) => (
-            <Schrifttext key={hinweis}>{hinweis}</Schrifttext>
+          {formulare.map((angaben) => (
+            <FormularAngaben
+              key={angaben.stand}
+              angaben={angaben}
+              mitTitel={formulare.length > 1}
+            />
           ))}
           <Schrifttext art="klein" gedaempft>
-            Nach dem {imFormular.stand}. Punkte und Kennzahlen können sich von Jahr zu Jahr ändern.
-            Die Kennzahl ist die Nummer, unter der ein Feld im Formular steht.
+            Nach dem {formulare.map((f) => f.stand).join(', ')}. Punkte und Kennzahlen können sich
+            von Jahr zu Jahr ändern. Die Kennzahl ist die Nummer, unter der ein Feld im Formular
+            steht.
           </Schrifttext>
         </>
       ) : (

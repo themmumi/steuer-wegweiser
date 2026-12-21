@@ -1,6 +1,7 @@
 import { abschnittTitel, ERGEBNIS_ABSCHNITTE } from './abschnitte';
-import { checkliste, ergebnis, ergebnisGruppe, kurzCheckHinweise } from './logik';
-import type { Antworten, Fragebogen } from './typen';
+import { checkliste, ergebnis, ergebnisGruppe } from './logik';
+import { abdeckungsHinweise, aktivePfade, lageAntwortText } from './pfade';
+import type { Antworten, Fragebogen, Lage } from './typen';
 
 /** Macht Text sicher für HTML. */
 function sicher(text: string): string {
@@ -19,8 +20,8 @@ function datumText(datum: Date): string {
 }
 
 /**
- * Baut das HTML für das PDF „Meine Übersicht“: Ergebnis, Hinweise aus dem
- * Kurz-Check und die Unterlagen-Checkliste mit den Haken. Reine Funktion –
+ * Baut das HTML für das PDF „Meine Übersicht“: Ergebnis, Hinweise aus
+ * Lage und Kurz-Check und die Unterlagen-Checkliste mit den Haken. Reine Funktion –
  * sie enthält nur, was die App auch auf dem Bildschirm zeigt.
  */
 export function ausdruckHtml(
@@ -28,13 +29,23 @@ export function ausdruckHtml(
   antworten: Antworten,
   abgehakt: ReadonlySet<string>,
   erstelltAm: Date,
+  lage: Lage = {},
 ): string {
   const eintraege = ergebnis(fragebogen, antworten);
-  const hinweise = kurzCheckHinweise(fragebogen, antworten);
+  const hinweise = abdeckungsHinweise(fragebogen, antworten, lage);
   const liste = checkliste(fragebogen, antworten);
   const teile: string[] = [];
 
-  teile.push(`<h1>Meine Übersicht zur Arbeitnehmerveranlagung ${fragebogen.steuerjahr}</h1>`);
+  const worum = aktivePfade(fragebogen, lage).includes('A')
+    ? 'zur Arbeitnehmerveranlagung'
+    : 'zur Arbeit über die Grenze';
+  teile.push(`<h1>Meine Übersicht ${worum} ${fragebogen.steuerjahr}</h1>`);
+  // Für ein Beratungsgespräch wichtig: Davon hängt ab, welche Themen hier stehen.
+  const wohnen = lageAntwortText(lage, 'lage.wohnland');
+  const arbeiten = lageAntwortText(lage, 'lage.arbeitslaender');
+  if (wohnen && arbeiten) {
+    teile.push(`<p><strong>Wohnen:</strong> ${sicher(wohnen)} · <strong>Arbeiten:</strong> ${sicher(arbeiten)}</p>`);
+  }
   const entwurf = fragebogen.themen.some((t) => t.geprueftAm === null)
     ? ' Die Texte der App sind teilweise ein Entwurf und noch nicht von einer Fachperson geprüft.'
     : '';
@@ -93,6 +104,7 @@ export function ausdruckHtml(
   h1 { font-size: 20pt; margin: 0 0 8pt; }
   h2 { font-size: 16pt; margin: 20pt 0 6pt; border-bottom: 1px solid #888; padding-bottom: 3pt; }
   h3 { font-size: 13pt; margin: 12pt 0 4pt; }
+  h2, h3 { break-after: avoid; page-break-after: avoid; }
   ul { margin: 0; padding-left: 0; list-style: none; }
   li { margin: 0 0 6pt; break-inside: avoid; }
   .themen li { padding-left: 10pt; border-left: 3px solid #0b4f8a; }

@@ -1,7 +1,7 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 
-import { kurzCheckHinweise } from '@/fragebogen/logik';
+import { abdeckungsHinweise } from '@/fragebogen/pfade';
 import type { Antwort } from '@/fragebogen/typen';
 import { useFragebogen } from '@/fragebogen/zustand';
 import { FrageAnsicht } from '@/komponenten/FrageAnsicht';
@@ -12,7 +12,7 @@ import { FrageAnsicht } from '@/komponenten/FrageAnsicht';
  */
 export default function KurzCheck() {
   const router = useRouter();
-  const { fragebogen, antworten, beantworte } = useFragebogen();
+  const { fragebogen, antworten, beantworte, lage } = useFragebogen();
   const fragen = fragebogen.kurzCheck;
   const [index, setIndex] = useState(() => {
     const offen = fragen.findIndex((f) => antworten[f.id] === undefined);
@@ -24,7 +24,7 @@ export default function KurzCheck() {
     const neu = beantworte(frage.id, antwort);
     if (index + 1 < fragen.length) {
       setIndex(index + 1);
-    } else if (kurzCheckHinweise(fragebogen, neu).length > 0) {
+    } else if (abdeckungsHinweise(fragebogen, neu, lage).length > 0) {
       router.push('/abdeckung');
     } else {
       router.push('/fragebogen');

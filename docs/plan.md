@@ -37,7 +37,7 @@ Ausgangslage laut deinen Antworten: Du bist Privatperson bzw. Entwickler ohne St
 | Liste als PDF exportieren | Kleiner Aufwand, direkt nach dem MVP |
 | Lohnabrechnung auslesen | Siehe Abschnitt 2 – Nutzen kleiner als gedacht |
 | FinanzOnline-Anbindung | Siehe Abschnitt 2 – derzeit nicht planbar |
-| Grenzgänger (Schweiz, Liechtenstein, Deutschland) | In Vorarlberg häufig, aber fachlich schwierig (eigene Formulare, Doppelbesteuerungsabkommen) |
+| Grenzgänger (Schweiz, Liechtenstein, Deutschland) – Liechtenstein und Schweiz seit 13.12.2026 umgesetzt, Deutschland nicht | In Vorarlberg häufig, aber fachlich schwierig (eigene Formulare, Doppelbesteuerungsabkommen) |
 | Nebeneinkünfte, Vermietung, Pension, Auslandseinkünfte | Andere Formulare, andere Regeln |
 | Frühere Steuerjahre, weitere Sprachen | Reine Fleißarbeit, sobald das Gerüst steht |
 
@@ -159,6 +159,7 @@ Bausteine: Expo Router (Navigation), SQLite auf dem Gerät plus sicherer Schlüs
 Willkommen
   → Wichtiger Hinweis (was die App ist und was nicht)
   → Steuerjahr
+  → Lage (Wohnland, Arbeitsland)
   → Kurz-Check ──(Fall nicht abgedeckt)──→ Hinweis + Anlaufstellen
   → Fragebogen (Kapitel für Kapitel, eine Frage pro Bildschirm)
        ↔ „Was heißt das?“ (Erklärung zum Begriff)
@@ -219,6 +220,27 @@ docs/                 dieser Plan, rechtliche Notizen, Quellen
 - Wer prüft die Inhalte fachlich, und wann holst du die rechtliche Einschätzung ein?
 - Name der App.
 - Finanzierung – kann warten, solange kein Server geplant ist.
+
+## 9. Jährlicher Prüftermin
+
+Steuerinhalte veralten jedes Jahr. Deshalb gibt es einen festen Termin **im Jänner** und Anlässe, bei denen sofort geprüft wird. Geprüft wird immer gegen den Wortlaut der amtlichen Seite, nie aus dem Gedächtnis.
+
+**Jeden Jänner:**
+
+1. **Formulare:** Sind L 1, L 1i, L 17 und E 9 für das neue Jahr erschienen? Belegt ist bisher der Stand 2025. Punkte und Kennzahlen neu abgleichen, denn sie verschieben sich von Jahr zu Jahr (`formular.ts`, `imFormular` der Themen, `STAND_L1I` und `STAND_L17` in `grenzgaenger/quellen.ts`).
+2. **Werte im Erklärtext:** alle Beträge, Prozentsätze und Kilometergrenzen, darunter der Hinzurechnungsbetrag und die Einkommensgrenze bei der unbeschränkten Steuerpflicht für Einpendler. Fundstelle: `src/inhalte/<Jahr>/` nach „Euro“ und „Prozent“ durchsuchen.
+3. **Fristen:** Termine für Erklärung, Vorauszahlungen, Antrag in der Schweiz und Krankenversicherung (`grenzgaenger/fristen.ts` und die Texte, auf die sie sich stützen).
+4. **Quellen:** Sind alle Adressen noch erreichbar? Gibt es eine neue Fassung der Lohnsteuerrichtlinien und des Steuerbuchs?
+5. **Anlaufstellen:** Telefonnummern und Seiten in `anlaufstellen.ts`; zusätzlich vor jeder Veröffentlichung.
+6. **Offene Fachfragen:** Liste in `STATUS.md` durchgehen. Gibt es inzwischen eine amtliche Aussage?
+
+**Sofort, wenn es so weit ist:**
+
+- **Abkommen Österreich–Schweiz:** Das Änderungsprotokoll vom 30. Juli 2026 soll laut Finanzministerium am 1. Jänner 2028 in Kraft treten. Vorher prüfen, ob beide Länder zugestimmt haben und was sich für den Lohn ändert. Betroffen sind alle Texte zu Arbeit und Wohnen in der Schweiz.
+- Neue Regeln für Homeoffice über die Grenze (Steuer oder Sozialversicherung).
+- Ein neues Steuerjahr in der App: neuer Ordner in `src/inhalte/`, nicht den alten überschreiben.
+
+**Danach:** `quellenAbgleichAm` nur bei den Texten neu setzen, die wirklich verglichen wurden. `geprueftAm` setzt nur eine Fachperson.
 
 ## Quellen
 

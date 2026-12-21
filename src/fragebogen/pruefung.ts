@@ -1,4 +1,7 @@
-import type { Bedingung, Fragebogen } from './typen';
+import { formulareVon } from './hilfe';
+import type { Bedingung, Fragebogen, Pfad } from './typen';
+
+const pfadeVon = (eintrag: { pfade?: readonly Pfad[] }): readonly Pfad[] => eintrag.pfade ?? ['A'];
 
 /**
  * Prüft die Inhalte eines Fragebogens auf handwerkliche Fehler.
@@ -10,6 +13,22 @@ export function pruefeFragebogen(fragebogen: Fragebogen): string[] {
   const themenIds = new Set<string>();
   const bisherigeFragen = new Set<string>();
   const alleFragen = new Set(fragebogen.themen.flatMap((t) => t.fragen.map((f) => f.id)));
+
+  /** Wo ein Eintrag gezeigt wird, muss auch das da sein, worauf er verweist. */
+  const pruefePfade = (ort: string, pfade: readonly Pfad[], ziel: string, zielPfade: readonly Pfad[]) => {
+    for (const pfad of pfade.filter((p) => !zielPfade.includes(p))) {
+      fehler.push(`${ort}: verweist auf ${ziel}, das für Pfad ${pfad} nicht gezeigt wird`);
+    }
+  };
+  const pfadeDerFrage = new Map(
+    fragebogen.themen.flatMap((t) => t.fragen.map((f) => [f.id, pfadeVon(t)] as const)),
+  );
+
+  for (const pfad of fragebogen.fertigePfade ?? []) {
+    if (!fragebogen.themen.some((t) => pfadeVon(t).includes(pfad))) {
+      fehler.push(`Pfad ${pfad} ist als fertig eingetragen, hat aber keine Themen`);
+    }
+  }
 
   const pruefeBedingung = (b: Bedingung, ort: string, erlaubt: ReadonlySet<string>) => {
     if (!erlaubt.has(b.frageId)) {
@@ -32,6 +51,35 @@ export function pruefeFragebogen(fragebogen: Fragebogen): string[] {
     if (artikel.quellen.length === 0) {
       fehler.push(`Artikel „${artikel.id}“ hat keine Quelle`);
     }
+  }
+
+  const artikelPfade = new Map(fragebogen.grundwissen.map((a) => [a.id, pfadeVon(a)] as const));
+  const pruefeBelege = (ort: string, pfade: readonly Pfad[], belegtIn: readonly string[]) => {
+    for (const id of belegtIn) {
+      const ziel = artikelPfade.get(id);
+      if (ziel) {
+        pruefePfade(ort, pfade, `Artikel „${id}“`, ziel);
+      } else {
+        fehler.push(`${ort}: verweist auf unbekannten Artikel „${id}“`);
+      }
+    }
+  };
+  for (const e of fragebogen.erinnerungen) {
+    pruefeBelege(`Erinnerung „${e.id}“`, pfadeVon(e), e.belegtIn);
+  }
+  const fristIds = new Set<string>();
+  for (const frist of fragebogen.fristen ?? []) {
+    if (fristIds.has(frist.id)) {
+      fehler.push(`Frist „${frist.id}“ kommt doppelt vor`);
+    }
+    fristIds.add(frist.id);
+    if (frist.pfade.length === 0) {
+      fehler.push(`Frist „${frist.id}“ gilt für keinen Pfad`);
+    }
+    if (frist.belegtIn.length === 0) {
+      fehler.push(`Frist „${frist.id}“ hat keinen Beleg`);
+    }
+    pruefeBelege(`Frist „${frist.id}“`, frist.pfade, frist.belegtIn);
   }
 
   // Kurz-Check-Fragen zählen bei den doppelten IDs mit, aber Bedingungen dürfen nicht auf sie verweisen.
@@ -61,8 +109,7 @@ export function pruefeFragebogen(fragebogen: Fragebogen): string[] {
     if (thema.kurzGesagt.trim() === '') {
       fehler.push(`Thema „${thema.id}“ hat keinen Satz „Auf gut Deutsch“`);
     }
-    if (thema.imFormular) {
-      const f = thema.imFormular;
+    for (const f of formulareVon(thema)) {
       if (f.quellen.length === 0) {
         fehler.push(`Thema „${thema.id}“: Formular-Angaben ohne Quelle`);
       }
@@ -86,6 +133,14 @@ export function pruefeFragebogen(fragebogen: Fragebogen): string[] {
 
     for (const bedingung of thema.relevantWenn.flat()) {
       pruefeBedingung(bedingung, `Thema „${thema.id}“`, alleFragen);
+    }
+
+    const verweise = [...thema.relevantWenn.flat(), ...thema.fragen.flatMap((f) => f.zeigeWenn ?? [])];
+    for (const frageId of new Set(verweise.map((b) => b.frageId))) {
+      const ziel = pfadeDerFrage.get(frageId);
+      if (ziel) {
+        pruefePfade(`Thema „${thema.id}“`, pfadeVon(thema), `Frage „${frageId}“`, ziel);
+      }
     }
   }
   return fehler;

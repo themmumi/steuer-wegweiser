@@ -13,9 +13,11 @@ import { VorleseKnopf } from '@/komponenten/VorleseKnopf';
 /** Ein allgemeiner Text zum Nachlesen, mit Quellen. */
 export default function GrundwissenArtikel() {
   const router = useRouter();
-  // `einstieg=1`: Der Text kommt beim ersten Mal vor dem Kurz-Check (Erfahrung „noch nie“).
+  // `einstieg=1`: Der Text kommt beim ersten Mal vor den Fragen (Erfahrung „noch nie“).
   const { id, einstieg } = useLocalSearchParams<{ id: string; einstieg?: string }>();
-  const { fragebogen } = useFragebogen();
+  // Aus allen Texten: Eine eingeschaltete Erinnerung kann auf einen Text verweisen, der
+  // nicht mehr zur Lage passt.
+  const { gesamterFragebogen: fragebogen } = useFragebogen();
   const artikel = fragebogen.grundwissen.find((a) => a.id === id);
 
   if (!artikel) {
@@ -30,7 +32,7 @@ export default function GrundwissenArtikel() {
     <Bildschirm
       fuss={
         einstieg ? (
-          <Knopf titel="Weiter zu den Fragen" onPress={() => router.push('/kurzcheck')} />
+          <Knopf titel="Weiter zu den Fragen" onPress={() => router.push('/lage')} />
         ) : undefined
       }>
       <Stack.Screen options={{ title: 'Gut zu wissen' }} />

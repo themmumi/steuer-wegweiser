@@ -30,13 +30,13 @@ const ZUSATZ: Partial<Record<ErgebnisGruppe, string>> = {
  */
 export default function Checkliste() {
   const router = useRouter();
-  const { fragebogen, antworten, abgehakt, hakeAb, belegFotos } = useFragebogen();
+  const { fragebogen, gesamterFragebogen, antworten, abgehakt, hakeAb, belegFotos } = useFragebogen();
   const gruppen = checkliste(fragebogen, antworten);
   const alle = gruppen.flatMap((g) => g.punkte);
   const erledigt = alle.filter((p) => abgehakt.has(p.id)).length;
   // Fotos zu Themen, die nach den Antworten nicht mehr in der Liste stehen, gehen nicht verloren.
   const inListe = new Set(gruppen.map((g) => g.thema.id));
-  const weitereFotos = fragebogen.themen.filter(
+  const weitereFotos = gesamterFragebogen.themen.filter(
     (t) => !inListe.has(t.id) && (belegFotos[t.id]?.length ?? 0) > 0,
   );
   const zeigeFotos = (themaId: string) =>

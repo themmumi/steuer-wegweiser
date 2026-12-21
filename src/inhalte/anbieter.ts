@@ -6,7 +6,6 @@
  * Veröffentlichung ergänzt“. Vor der Veröffentlichung müssen Name und Wohnort
  * gesetzt sein; ein Test in tests/inhalte2026.test.ts erinnert daran nicht
  * automatisch, weil die Angaben nur der Inhaber machen kann.
- * Siehe docs/pruefung-rechtlich.md.
  */
 export type Anbieter = {
   /** Name oder Firma des Medieninhabers. */

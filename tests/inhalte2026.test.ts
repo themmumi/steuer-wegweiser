@@ -1,8 +1,12 @@
 import { ergebnis, naechsteOffeneFrage, sichtbareFragen } from '@/fragebogen/logik';
+import { erinnerungAusFrist, fristDatum } from '@/fragebogen/fristen';
+import { formulareVon } from '@/fragebogen/hilfe';
+import { aktivePfade, fuerPfade } from '@/fragebogen/pfade';
 import { pruefeFragebogen } from '@/fragebogen/pruefung';
 import { fragebogen2026 } from '@/inhalte/2026';
+import { istAmtlich, istErlaubteQuelle } from '@/inhalte/quellen';
 
-import { faelle2026 } from '../testdaten/faelle2026';
+import { faelle2026, grenzFaelle2026 } from '../testdaten/faelle2026';
 
 describe('Inhalte 2026', () => {
   it('sind handwerklich in Ordnung', () => {
@@ -18,14 +22,17 @@ describe('Inhalte 2026', () => {
   });
 
   it('nennen für jedes Thema und jeden Grundwissen-Text amtliche Quellen', () => {
-    const quellen = [
-      ...fragebogen2026.themen.flatMap((t) => [...t.quellen, ...(t.imFormular?.quellen ?? [])]),
-      ...fragebogen2026.grundwissen.flatMap((a) => a.quellen),
-      ...fragebogen2026.grundbegriffe.flatMap((g) => g.quellen),
+    const texte = [
+      ...fragebogen2026.themen,
+      ...fragebogen2026.themen.flatMap(formulareVon),
+      ...fragebogen2026.grundwissen,
+      ...fragebogen2026.grundbegriffe,
     ];
-    for (const g of fragebogen2026.grundbegriffe) expect(g.quellen.length).toBeGreaterThan(0);
-    for (const quelle of quellen) {
-      expect(quelle.url).toMatch(/^https:\/\/([a-z]+\.)*(bmf\.gv\.at|oesterreich\.gv\.at)\//);
+    for (const { quellen } of texte) {
+      const urls = quellen.map((q) => q.url);
+      // AK und WKO sind nur Zweitquellen: Eine amtliche muss immer dabei sein.
+      expect(urls.some(istAmtlich)).toBe(true);
+      expect(urls.filter((url) => !istErlaubteQuelle(url))).toEqual([]);
     }
   });
 
@@ -37,10 +44,9 @@ describe('Inhalte 2026', () => {
   });
 
   it('sagen beim Formular nur, wo etwas steht, und nennen den Stand', () => {
-    for (const thema of fragebogen2026.themen) {
-      if (!thema.imFormular) continue;
-      expect(thema.imFormular.stand).toMatch(/^Formular L 1 für \d{4}$/);
-      for (const feld of thema.imFormular.felder) {
+    for (const formular of fragebogen2026.themen.flatMap(formulareVon)) {
+      expect(formular.stand).toMatch(/^Formular (L 1|L 1i|L 17|E 9) für \d{4}$/);
+      for (const feld of formular.felder) {
         if (feld.kennzahl) expect(feld.kennzahl).toMatch(/^\d{3}$/);
       }
     }
@@ -76,6 +82,34 @@ describe('Inhalte 2026', () => {
     }
   });
 
+  it('haben Fristen ohne Betrag und ohne Anrede, deren Erinnerung vor der Frist kommt', () => {
+    const fristen = fragebogen2026.fristen ?? [];
+    expect(fristen.length).toBeGreaterThan(0);
+    const stichtage = { arbeitsbeginn: '2026-03-01' };
+    for (const f of fristen) {
+      const text = `${f.titel} ${f.beschreibung} ${f.mitteilung.titel} ${f.mitteilung.text}`;
+      expect(text).not.toMatch(/€|Euro|\bSie\b|Ihnen|Ihr/);
+      const datum = fristDatum(f, stichtage, 2026)!;
+      expect(datum > '2026-01-01').toBe(true);
+      expect(erinnerungAusFrist(f, stichtage, 2026)!.datum < datum).toBe(true);
+    }
+  });
+
+  it('rechnen die Fristen so, wie sie im Grundwissen stehen', () => {
+    const datum = (id: string) =>
+      fristDatum(
+        fragebogen2026.fristen!.find((f) => f.id === id)!,
+        { arbeitsbeginn: '2026-03-01' },
+        2026,
+      );
+    expect(datum('li-krankenversicherung')).toBe('2026-05-31');
+    expect(datum('ch-krankenversicherung')).toBe('2026-05-31');
+    expect(datum('ch-veranlagung')).toBe('2027-03-31');
+    expect(datum('erklaerung-papier')).toBe('2027-04-30');
+    expect(datum('erklaerung-online')).toBe('2027-06-30');
+    expect(datum('vorauszahlung-aendern')).toBe('2027-09-30');
+  });
+
   it('beurteilen in den Texten nicht den Einzelfall', () => {
     const verboten =
       /Sie können .*absetzen|steht Ihnen zu|Sie haben Anspruch|Sie bekommen .* zurück/i;
@@ -83,7 +117,7 @@ describe('Inhalte 2026', () => {
       ...fragebogen2026.themen.flatMap((t) => [
         t.kurzGesagt,
         ...t.erklaerung,
-        ...(t.imFormular?.hinweise ?? []),
+        ...formulareVon(t).flatMap((f) => f.hinweise),
       ]),
       ...fragebogen2026.grundwissen.flatMap((a) => a.absaetze),
       ...fragebogen2026.grundbegriffe.map((g) => g.text),
@@ -108,8 +142,8 @@ describe('Inhalte 2026', () => {
       ...fragebogen2026.themen.flatMap((t) => [
         t.kurzGesagt,
         ...t.erklaerung,
-        ...(t.imFormular?.hinweise ?? []),
-        ...(t.imFormular?.beilagen ?? []),
+        ...formulareVon(t).flatMap((f) => f.hinweise),
+        ...formulareVon(t).flatMap((f) => f.beilagen),
       ]),
       ...fragebogen2026.grundwissen.flatMap((a) => a.absaetze),
       ...fragebogen2026.grundbegriffe.map((g) => g.text),
@@ -134,17 +168,66 @@ describe('Inhalte 2026', () => {
   });
 });
 
-describe.each(faelle2026)('Fall: $name', (fall) => {
+/** Die Themen von Pfad A, in ihrer Reihenfolge. Änderungen daran müssen Absicht sein. */
+const THEMEN_A = [
+  'arbeitsweg',
+  'telearbeit',
+  'arbeitsmittel',
+  'bildung',
+  'reisen',
+  'beitraege',
+  'familie',
+  'spenden',
+  'krankheit',
+  'einkommen',
+  'arbeitgeber',
+];
+
+describe.each(grenzFaelle2026)('Grenzgänger-Fall: $name', (fall) => {
+  const gefiltert = fuerPfade(fragebogen2026, fall.pfade);
+
+  it('ist über die Lage erreichbar', () => {
+    expect(aktivePfade(fragebogen2026, fall.lage)).toEqual(fall.pfade);
+  });
+
   it('stellt genau die erwarteten Fragen', () => {
-    expect(sichtbareFragen(fragebogen2026, fall.antworten).map((f) => f.id)).toEqual(
+    expect(sichtbareFragen(gefiltert, fall.antworten).map((f) => f.id)).toEqual(
       fall.gestellteFragen,
     );
-    expect(naechsteOffeneFrage(fragebogen2026, fall.antworten)).toBeNull();
+    expect(naechsteOffeneFrage(gefiltert, fall.antworten)).toBeNull();
   });
 
   it('ordnet die Themen wie erwartet ein', () => {
     const tatsaechlich = Object.fromEntries(
-      ergebnis(fragebogen2026, fall.antworten).map((e) => [e.thema.id, e.status]),
+      ergebnis(gefiltert, fall.antworten).map((e) => [e.thema.id, e.status]),
+    );
+    expect(tatsaechlich).toEqual(fall.erwartet);
+  });
+});
+
+describe.each(faelle2026)('Fall: $name', (fall) => {
+  const gefiltert = fuerPfade(fragebogen2026, ['A']);
+
+  it('bleibt gleich, wenn jemand in Österreich wohnt und arbeitet', () => {
+    const pfade = aktivePfade(fragebogen2026, {
+      wohnland: 'oesterreich',
+      arbeitslaender: ['oesterreich'],
+    });
+    expect(pfade).toEqual(['A']);
+    expect(gefiltert.themen.map((t) => t.id)).toEqual(THEMEN_A);
+    expect(gefiltert.fristen).toEqual([]);
+  });
+
+  it('stellt genau die erwarteten Fragen', () => {
+    expect(sichtbareFragen(gefiltert, fall.antworten).map((f) => f.id)).toEqual(
+      fall.gestellteFragen,
+    );
+    expect(naechsteOffeneFrage(gefiltert, fall.antworten)).toBeNull();
+  });
+
+  it('ordnet die Themen wie erwartet ein', () => {
+    const tatsaechlich = Object.fromEntries(
+      ergebnis(gefiltert, fall.antworten).map((e) => [e.thema.id, e.status]),
     );
     expect(tatsaechlich).toEqual(fall.erwartet);
   });

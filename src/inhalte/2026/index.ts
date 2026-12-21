@@ -10,6 +10,39 @@ import { erinnerungen } from './erinnerungen';
 import { familie } from './familie';
 import { grundbegriffe } from './grundbegriffe';
 import { grundwissen } from './grundwissen';
+import {
+  chKrankenversicherung,
+  grenzFamilie,
+  grenzHomeoffice,
+  grenzJobende,
+  liKrankenversicherung,
+} from './grenzgaenger/auspendlerAlltag';
+import {
+  grenzArbeitsweg,
+  grenzAusgaben,
+  grenzKvBeitraege,
+  grenzPensionskasse,
+} from './grenzgaenger/auspendlerAusgaben';
+import {
+  chAnrechnung,
+  chVeranlagung,
+  grenzErklaerung,
+  grenzSonderzahlungen,
+  grenzVorauszahlung,
+  liAnrechnung,
+} from './grenzgaenger/auspendlerSteuer';
+import {
+  cChOption,
+  cChVeranlagung,
+  cFamilie,
+  cHomeoffice,
+  cJobende,
+  cKrankenversicherung,
+  cLiLohnsteuer,
+  cPendlerpauschale,
+} from './grenzgaenger/einpendler';
+import { grenzFristen } from './grenzgaenger/fristen';
+import { grenzGrundbegriffe, grenzGrundwissen } from './grenzgaenger/grundwissen';
 import { krankheit } from './krankheit';
 import { kurzCheck } from './kurzcheck';
 import { reisen } from './reisen';
@@ -19,12 +52,39 @@ import { telearbeit } from './telearbeit';
 /** Die Reihenfolge hier ist die Reihenfolge der Fragen in der App. */
 export const fragebogen2026: Fragebogen = {
   steuerjahr: 2026,
+  // Erst eintragen, wenn die Inhalte eines Pfades vollständig und belegt sind.
+  fertigePfade: ['A', 'B-LI', 'B-CH', 'C-LI', 'C-CH'],
   quellenAbgleichAm: '2026-11-17',
-  grundwissen,
+  grundwissen: [...grenzGrundwissen, ...grundwissen],
   erinnerungen,
-  grundbegriffe,
+  grundbegriffe: [...grundbegriffe, ...grenzGrundbegriffe],
+  fristen: grenzFristen,
   kurzCheck,
   themen: [
+    // Arbeit über die Grenze zuerst: Daraus ergeben sich Pflichten mit Fristen.
+    grenzErklaerung,
+    liKrankenversicherung,
+    chKrankenversicherung,
+    liAnrechnung,
+    chAnrechnung,
+    chVeranlagung,
+    grenzSonderzahlungen,
+    grenzVorauszahlung,
+    grenzArbeitsweg,
+    grenzHomeoffice,
+    grenzAusgaben,
+    grenzKvBeitraege,
+    grenzPensionskasse,
+    grenzFamilie,
+    grenzJobende,
+    cLiLohnsteuer,
+    cChVeranlagung,
+    cChOption,
+    cPendlerpauschale,
+    cKrankenversicherung,
+    cHomeoffice,
+    cFamilie,
+    cJobende,
     arbeitsweg,
     telearbeit,
     arbeitsmittel,

@@ -1,6 +1,33 @@
 /** „Weiß ich nicht“ ist immer eine erlaubte Antwort. */
 export type Antwort = 'ja' | 'nein' | 'weissNicht';
 
+/** Länder, nach denen die Lage-Abfrage unterscheidet. */
+export type Land = 'oesterreich' | 'liechtenstein' | 'schweiz' | 'anderes';
+
+/** Wo jemand mit der Arbeit über die Grenze gerade steht. */
+export type Phase = 'vorBeginn' | 'erstesJahr' | 'laufend' | 'wechsel' | 'pension';
+
+/**
+ * Wo jemand wohnt und arbeitet. Ein fehlendes Feld heißt: noch nicht beantwortet.
+ * Steuert nur, welche Inhalte die App zeigt – keine Beurteilung des Einzelfalls.
+ */
+export type Lage = {
+  wohnland?: Land | 'weissNicht';
+  /** Mehrere möglich, etwa nach einem Wechsel im Lauf des Jahres. */
+  arbeitslaender?: readonly (Land | 'weissNicht')[];
+  /** Nur bei Wohnen in Österreich und Arbeit in Liechtenstein gefragt. */
+  oeffentlicherArbeitgeber?: Antwort;
+  /** Nur gefragt, wenn jemand für die Arbeit über die Grenze geht. */
+  phase?: Phase | 'weissNicht';
+};
+
+/**
+ * Pfad durch die Inhalte, nach Wohnland und Arbeitsland:
+ * A = Österreich/Österreich, B = Wohnen in Österreich, Arbeit in LI oder CH,
+ * C = Wohnen in LI oder CH, Arbeit in Österreich.
+ */
+export type Pfad = 'A' | 'B-LI' | 'B-CH' | 'C-LI' | 'C-CH';
+
 /** Bisher gegebene Antworten, nach Frage-ID. */
 export type Antworten = Readonly<Partial<Record<string, Antwort>>>;
 
@@ -39,10 +66,10 @@ export type FormularFeld = {
  * Punkte und Kennzahlen können sich von Jahr zu Jahr ändern, deshalb steht der Stand dabei.
  */
 export type FormularHinweis = {
-  /** Nach welchem Formular die Angaben belegt sind, z. B. „Formular L 1 für 2025“. */
+  /** Nach welchem Formular die Angaben belegt sind, z. B. „Formular L 1 für 2025“ oder „Formular L 1i für 2025“. */
   stand: string;
   felder: readonly FormularFeld[];
-  /** Beilagen zum L 1, die für das Thema gebraucht werden, mit kurzem Zweck. */
+  /** Beilagen zu diesem Formular, die für das Thema gebraucht werden, mit kurzem Zweck. */
   beilagen: readonly string[];
   /** Hinweise aus der amtlichen Ausfüllhilfe. */
   hinweise: readonly string[];
@@ -58,6 +85,8 @@ export type Thema = {
    * hinweist. Es steht im Ergebnis dann unter „Das sollten Sie beachten“.
    */
   pflicht?: boolean;
+  /** Für welche Pfade der Eintrag gilt; ohne Angabe nur für Pfad A. */
+  pfade?: readonly Pfad[];
   fragen: readonly Frage[];
   /**
    * Wann das Thema in Frage kommen könnte: Oder-Gruppen von Und-Bedingungen.
@@ -75,6 +104,8 @@ export type Thema = {
   belege: readonly string[];
   /** Wo das Thema im Formular L 1 steht; `null`, solange das nicht belegt ist. */
   imFormular: FormularHinweis | null;
+  /** Weitere Formulare neben `imFormular`, z. B. L 1i und L 17 bei Arbeit im Ausland. */
+  weitereFormulare?: readonly FormularHinweis[];
   /** Schritte in FinanzOnline; `null`, solange der Weg noch nicht ausgearbeitet ist. */
   finanzOnline: readonly string[] | null;
   /** Amtliche Quellen, auf denen der Text beruht. Mindestens eine. */
@@ -99,7 +130,8 @@ export type KurzCheckFrage = Pick<Frage, 'id' | 'text' | 'erklaerung'> & {
 };
 
 export type KurzCheckHinweis = {
-  frage: KurzCheckFrage;
+  /** Eine Frage des Kurz-Checks oder ein Hinweis aus der Lage-Abfrage. */
+  frage: Pick<KurzCheckFrage, 'id' | 'hinweis'>;
   /** `true` bei „Ja“, `false` bei „Weiß ich nicht“. */
   sicher: boolean;
 };
@@ -107,6 +139,8 @@ export type KurzCheckHinweis = {
 /** Allgemeiner Text zum Nachlesen, unabhängig von den Antworten. */
 export type Artikel = {
   id: string;
+  /** Für welche Pfade der Eintrag gilt; ohne Angabe nur für Pfad A. */
+  pfade?: readonly Pfad[];
   titel: string;
   absaetze: readonly string[];
   /** Amtliche Quellen, auf denen der Text beruht. Mindestens eine. */
@@ -122,6 +156,8 @@ export type Artikel = {
  * Erklärt nur allgemein, was der Begriff bedeutet – ohne Betrag, ohne Einzelfall.
  */
 export type Grundbegriff = {
+  /** Für welche Pfade der Eintrag gilt; ohne Angabe nur für Pfad A. */
+  pfade?: readonly Pfad[];
   begriff: string;
   text: string;
   /** Amtliche Quellen, auf denen der Text beruht. Mindestens eine. */
@@ -138,6 +174,8 @@ export type Grundbegriff = {
  */
 export type Erinnerung = {
   id: string;
+  /** Für welche Pfade der Eintrag gilt; ohne Angabe nur für Pfad A. */
+  pfade?: readonly Pfad[];
   /** Name in der App, z. B. „Belege sammeln“. */
   titel: string;
   /** Was die Erinnerung sagt und warum dieser Termin – für die Liste in der App. */
@@ -150,8 +188,46 @@ export type Erinnerung = {
   belegtIn: readonly string[];
 };
 
+/** Eigene Termine, von denen Fristen abhängen (JJJJ-MM-TT). Bleiben auf dem Gerät. */
+export type Stichtage = {
+  arbeitsbeginn?: string;
+  versicherungsbeginn?: string;
+};
+
+/** Wovon eine Frist abhängt. Monate zählen vor Tagen; ohne Angabe gilt 0. */
+export type FristBezug =
+  | { art: 'stichtag'; ab: keyof Stichtage; monate?: number; tage?: number }
+  /** Ab dem 31. Dezember des Steuerjahrs. */
+  | { art: 'jahresende'; monate?: number; tage?: number }
+  /** Fester Termin, JJJJ-MM-TT. */
+  | { art: 'termin'; datum: string };
+
+/**
+ * Eine Frist, die man kennen sollte. Das errechnete Datum ist nur eine
+ * Orientierung; verbindlich ist die Auskunft der zuständigen Stelle.
+ */
+export type Frist = {
+  id: string;
+  pfade: readonly Pfad[];
+  titel: string;
+  /** Worum es geht und welche Stelle zuständig ist. Ohne Betrag. */
+  beschreibung: string;
+  /** Text der Mitteilung, falls jemand sich erinnern lässt. */
+  mitteilung: { titel: string; text: string };
+  bezug: FristBezug;
+  /** Wie viele Tage vor der Frist die Erinnerung kommt. */
+  vorlaufTage: number;
+  /** IDs der Grundwissen-Texte, die die Frist belegen. Mindestens einer. */
+  belegtIn: readonly string[];
+};
+
 export type Fragebogen = {
   steuerjahr: number;
+  /**
+   * Pfade, deren Inhalte fertig sind; ohne Angabe nur A. Für andere Pfade zeigt
+   * die App die Inhalte von A und sagt, dass sie den Fall noch nicht erklärt.
+   */
+  fertigePfade?: readonly Pfad[];
   /**
    * Wann alle Texte zuletzt Aussage für Aussage mit ihren amtlichen Quellen
    * verglichen wurden (JJJJ-MM-TT). Das ersetzt nicht die Prüfung durch eine
@@ -162,6 +238,8 @@ export type Fragebogen = {
   erinnerungen: readonly Erinnerung[];
   /** Grundbegriffe für das Lexikon, zusätzlich zu den Erklärungen bei den Fragen. */
   grundbegriffe: readonly Grundbegriff[];
+  /** Fristen für Grenzgängerinnen und Grenzgänger; ohne Angabe keine. */
+  fristen?: readonly Frist[];
   kurzCheck: readonly KurzCheckFrage[];
   themen: readonly Thema[];
 };

@@ -84,6 +84,7 @@ export const grundwissen: readonly Artikel[] = [
   },
   {
     id: 'zugang',
+    pfade: ['A', 'B-LI', 'B-CH', 'C-CH'],
     titel: 'FinanzOnline und ID Austria',
     absaetze: [
       'FinanzOnline ist die Internetseite des Finanzamts. Dort kann man die Arbeitnehmerveranlagung selbst ausfüllen und abschicken.',

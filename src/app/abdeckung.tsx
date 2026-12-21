@@ -1,6 +1,6 @@
 import { useRouter } from 'expo-router';
 
-import { kurzCheckHinweise } from '@/fragebogen/logik';
+import { abdeckungsHinweise } from '@/fragebogen/pfade';
 import { useFragebogen } from '@/fragebogen/zustand';
 import { AbdeckungsHinweise } from '@/komponenten/AbdeckungsHinweise';
 import { Bildschirm } from '@/komponenten/Bildschirm';
@@ -14,8 +14,8 @@ import { Schrifttext } from '@/komponenten/Schrifttext';
  */
 export default function Abdeckung() {
   const router = useRouter();
-  const { fragebogen, antworten } = useFragebogen();
-  const hinweise = kurzCheckHinweise(fragebogen, antworten);
+  const { fragebogen, antworten, lage } = useFragebogen();
+  const hinweise = abdeckungsHinweise(fragebogen, antworten, lage);
 
   return (
     <Bildschirm fuss={<Knopf titel="Weiter zu den Fragen" onPress={() => router.push('/fragebogen')} />}>

@@ -47,6 +47,19 @@ describe('ausdruckHtml', () => {
     expect(html).not.toContain('Spendenbeleg');
   });
 
+  it('nennt Wohnland und Arbeitsland und passt den Titel an', () => {
+    const grenze: Fragebogen = { ...fragebogen, fertigePfade: ['A', 'C-LI'] };
+    const html = ausdruckHtml(grenze, {}, new Set(), datum, {
+      wohnland: 'liechtenstein',
+      arbeitslaender: ['oesterreich'],
+    });
+    expect(html).toContain('Meine Übersicht zur Arbeit über die Grenze 2026');
+    expect(html).toContain('<strong>Wohnen:</strong> Liechtenstein');
+    expect(html).toContain('<strong>Arbeiten:</strong> Österreich');
+    // Ohne Angaben zur Lage steht dazu nichts im PDF.
+    expect(ausdruckHtml(fragebogen, {}, new Set(), datum)).not.toContain('Wohnen:');
+  });
+
   it('macht Text sicher für HTML', () => {
     const html = ausdruckHtml(fragebogen, { 'weg-f': 'ja' }, new Set(), datum);
     expect(html).toContain('Weg &lt;zur&gt; Arbeit');

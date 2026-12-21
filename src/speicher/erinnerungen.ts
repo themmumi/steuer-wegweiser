@@ -50,7 +50,10 @@ export async function ladeErinnerungen(fragebogen: Fragebogen): Promise<Geplante
     if (typeof daten !== 'object' || daten === null || Array.isArray(daten)) {
       return {};
     }
-    const bekannt = new Set(fragebogen.erinnerungen.map((e) => e.id));
+    const bekannt = new Set([
+      ...fragebogen.erinnerungen.map((e) => e.id),
+      ...(fragebogen.fristen ?? []).map((f) => `frist-${f.id}`),
+    ]);
     return Object.fromEntries(
       Object.entries(daten).filter(
         (paar): paar is [string, string] => bekannt.has(paar[0]) && typeof paar[1] === 'string',

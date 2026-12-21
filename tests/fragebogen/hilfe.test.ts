@@ -1,27 +1,29 @@
 import { findeAnliegen, nachlesenZu, stellenFuer, themenZurAuswahl } from '@/fragebogen/hilfe';
 import { fragebogen2026 } from '@/inhalte/2026';
-import { anlaufstellen, anliegen, themenWerkzeuge } from '@/inhalte/anlaufstellen';
+import { anlaufstellen, anliegen, themenStellen, themenWerkzeuge } from '@/inhalte/anlaufstellen';
+import { AMTLICHE_SEITEN, liegtAuf, WEITERE_ANLAUFSTELLEN } from '@/inhalte/quellen';
 
-const ERLAUBTE_SEITEN =
-  /^https:\/\/([a-z0-9-]+\.)*(bmf\.gv\.at|oesterreich\.gv\.at|arbeiterkammer\.at|ksw\.or\.at)\//;
+const PFADE = ['A', 'B-LI', 'B-CH', 'C-LI', 'C-CH'] as const;
+
+const erlaubt = (url: string) => liegtAuf(url, [...AMTLICHE_SEITEN, ...WEITERE_ANLAUFSTELLEN]);
 
 describe('Anlaufstellen', () => {
   it('verweisen nur auf amtliche oder gesetzliche Stellen', () => {
     for (const stelle of anlaufstellen) {
-      expect(stelle.quelle.url).toMatch(ERLAUBTE_SEITEN);
+      expect(erlaubt(stelle.quelle.url)).toBe(true);
       for (const k of stelle.kontakte) {
         if (k.art === 'link') {
-          expect(k.url).toMatch(ERLAUBTE_SEITEN);
+          expect(erlaubt(k.url)).toBe(true);
         } else {
-          expect(k.nummer).toMatch(/^0\d{6,}$/);
+          expect(k.nummer).toMatch(/^(0|\+423|\+41)\d{6,}$/);
           // Die angezeigte Nummer ist dieselbe, nur mit Leerzeichen.
-          expect(k.titel.replace(/\D/g, '')).toContain(k.nummer);
+          expect(k.titel.replace(/\D/g, '')).toContain(k.nummer.replace('+', ''));
         }
       }
       expect(stelle.abgleichAm).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     }
     for (const werkzeuge of Object.values(themenWerkzeuge)) {
-      for (const w of werkzeuge) expect(w.quelle.url).toMatch(ERLAUBTE_SEITEN);
+      for (const w of werkzeuge) expect(erlaubt(w.quelle.url)).toBe(true);
     }
   });
 
@@ -36,8 +38,31 @@ describe('Anlaufstellen', () => {
     for (const a of anliegen) {
       expect(a.stellen.length).toBeGreaterThan(0);
       for (const id of a.stellen) expect(ids.has(id)).toBe(true);
-      expect(stellenFuer(a)).toHaveLength(a.stellen.length);
+      if (a.id !== 'grenze') {
+        for (const pfad of PFADE) expect(stellenFuer(a, [pfad]).length).toBeGreaterThan(0);
+      }
     }
+    const grenze = findeAnliegen('grenze')!;
+    expect(stellenFuer(grenze, ['A'])).toEqual([]);
+    for (const pfad of PFADE.slice(1)) {
+      expect(stellenFuer(grenze, [pfad]).length).toBeGreaterThan(0);
+    }
+  });
+
+  it('haben bei Themen mit eigenen Stellen in jedem Pfad des Themas eine passende', () => {
+    for (const [id, stellen] of Object.entries(themenStellen)) {
+      const thema = fragebogen2026.themen.find((t) => t.id === id)!;
+      expect(thema).toBeDefined();
+      for (const s of stellen) expect(anlaufstellen.some((a) => a.id === s)).toBe(true);
+      for (const pfad of thema.pfade ?? (['A'] as const)) {
+        expect(stellenFuer(findeAnliegen('thema')!, [pfad], id).length).toBeGreaterThan(0);
+      }
+    }
+  });
+
+  it('schicken niemanden mit Grenzpendeln zur Arbeiterkammer', () => {
+    const namen = stellenFuer(findeAnliegen('begleitung')!, ['B-LI']).map((s) => s.id);
+    expect(namen).toEqual(['finanzamt-termin', 'steuerberatung']);
   });
 
   it('kennen Werkzeuge nur zu Themen, die es gibt', () => {

@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
 
-import { FrageAnsicht } from '@/komponenten/FrageAnsicht';
+import { FrageAnsicht, MehrfachFrage } from '@/komponenten/FrageAnsicht';
 
 // Nur die Erfahrung wird gebraucht; der echte Zustand würde den Gerätespeicher laden.
 jest.mock('@/fragebogen/zustand', () => ({ useFragebogen: () => ({ erfahrung: 'etwas' }) }));
@@ -56,5 +56,43 @@ describe('FrageAnsicht', () => {
 
     await fireEvent.press(screen.getByRole('button', { name: 'Vorherige Frage' }));
     expect(onVorherige).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('MehrfachFrage', () => {
+  it('erlaubt mehrere Antworten, „Weiß ich nicht“ aber nur allein', async () => {
+    const onAntwort = jest.fn();
+    await render(
+      <MehrfachFrage
+        kopf="Test"
+        frage={frage}
+        optionen={[
+          { wert: 'a', titel: 'Eins' },
+          { wert: 'b', titel: 'Zwei' },
+          { wert: 'w', titel: 'Weiß ich nicht' },
+        ]}
+        nurAllein="w"
+        gewaehlt={[]}
+        onAntwort={onAntwort}
+      />,
+    );
+    const tippe = async (name: string) => fireEvent.press(screen.getByRole('checkbox', { name }));
+    const weiter = async () => fireEvent.press(screen.getByRole('button', { name: 'Weiter' }));
+
+    await weiter();
+    expect(onAntwort).not.toHaveBeenCalled();
+
+    await tippe('Zwei');
+    await tippe('Eins');
+    await weiter();
+    expect(onAntwort).toHaveBeenLastCalledWith(['a', 'b']);
+
+    await tippe('Weiß ich nicht');
+    await weiter();
+    expect(onAntwort).toHaveBeenLastCalledWith(['w']);
+
+    await tippe('Eins');
+    await weiter();
+    expect(onAntwort).toHaveBeenLastCalledWith(['a']);
   });
 });

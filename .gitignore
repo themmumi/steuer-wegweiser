@@ -66,3 +66,6 @@ Kundendaten/
 
 # Aufträge aus Jarvis-Chats bleiben nur auf diesem PC
 auftraege/
+
+# Rechtliche Durchsicht bleibt nur auf diesem PC
+docs/intern/

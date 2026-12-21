@@ -1,7 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Notifications from 'expo-notifications';
 
-import type { Erinnerung, Fragebogen } from '@/fragebogen/typen';
+import type { Erinnerung, Fragebogen, Frist } from '@/fragebogen/typen';
 import {
   entferneErinnerung,
   ladeErinnerungen,
@@ -60,6 +60,25 @@ describe('Erinnerungen', () => {
     expect([wann.getFullYear(), wann.getMonth(), wann.getDate(), wann.getHours()]).toEqual([
       2027, 2, 1, 9,
     ]);
+  });
+
+  it('kennt auch Erinnerungen, die aus einer Frist entstehen', async () => {
+    const frist: Frist = {
+      id: 'kv',
+      pfade: ['B-LI'],
+      titel: 'Frist',
+      beschreibung: 'b',
+      mitteilung: { titel: 'T', text: 'Text' },
+      bezug: { art: 'jahresende', monate: 3 },
+      vorlaufTage: 30,
+      belegtIn: [],
+    };
+    await planeErinnerung(2026, {}, { ...erinnerung, id: 'frist-kv' }, vorher);
+
+    expect(await ladeErinnerungen({ ...fragebogen, fristen: [frist] })).toEqual({
+      'frist-kv': 'kennung-1',
+    });
+    expect(await ladeErinnerungen(fragebogen)).toEqual({});
   });
 
   it('plant einmalig zum Termin und merkt sich die Kennung', async () => {

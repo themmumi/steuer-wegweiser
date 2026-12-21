@@ -12,12 +12,11 @@ const FEHLT = 'Wird vor der Veröffentlichung ergänzt.';
 /**
  * Dauerhaft erreichbare Hinweise: was die App ist und nicht ist, Gewähr, Stand
  * der Inhalte, Umgang mit Daten und wer hinter der App steht.
- * Vorläufiger Wortlaut – vor der Veröffentlichung rechtlich prüfen lassen
- * (docs/pruefung-rechtlich.md).
+ * Vorläufiger Wortlaut – vor der Veröffentlichung rechtlich prüfen lassen.
  */
 export default function Info() {
-  const { fragebogen } = useFragebogen();
-  const texte = [...fragebogen.themen, ...fragebogen.grundwissen];
+  const { fragebogen, gesamterFragebogen } = useFragebogen();
+  const texte = [...gesamterFragebogen.themen, ...gesamterFragebogen.grundwissen];
   const geprueft = texte.filter((t) => t.geprueftAm !== null).length;
 
   return (
@@ -67,8 +66,8 @@ export default function Info() {
 
       <Block titel="Ihre Daten" symbol="lock-closed-outline">
         <Schrifttext>
-          Ihre Antworten, die Haken in der Unterlagen-Checkliste, Fotos von Belegen, eingeschaltete
-          Erinnerungen und Ihre Wahl, wie viel die App erklärt, werden nur auf diesem Gerät
+          Ihre Angaben zu Wohnland und Arbeitsland, Ihr Arbeitsbeginn, Ihre Antworten, die Haken in
+          der Unterlagen-Checkliste, Fotos von Belegen, eingeschaltete Erinnerungen und Ihre Wahl, wie viel die App erklärt, werden nur auf diesem Gerät
           gespeichert. Auch Erinnerungen plant nur dieses Gerät; es gibt keine Push-Nachrichten. Es gibt kein Konto und keinen Server.
           Die App überträgt nichts davon und verwendet keine Dienste, die Ihr Verhalten auswerten.
         </Schrifttext>

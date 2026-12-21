@@ -33,6 +33,7 @@ export default function Wurzel() {
           <Stack.Screen name="index" options={{ title: 'Hauptmenü', headerShown: false }} />
           <Stack.Screen name="hinweis" options={{ title: 'Wichtiger Hinweis' }} />
           <Stack.Screen name="erfahrung" options={{ title: 'Erfahrung' }} />
+          <Stack.Screen name="lage" options={{ title: 'Wohnen und Arbeiten' }} />
           <Stack.Screen name="kurzcheck" options={{ title: 'Kurz-Check' }} />
           <Stack.Screen name="abdeckung" options={{ title: 'Bitte beachten' }} />
           <Stack.Screen name="fragebogen" options={{ title: 'Fragen' }} />
@@ -42,6 +43,9 @@ export default function Wurzel() {
           <Stack.Screen name="hilfe/index" options={{ title: 'Hilfe' }} />
           <Stack.Screen name="hilfe/themen" options={{ title: 'Hilfe' }} />
           <Stack.Screen name="hilfe/[anliegen]" options={{ title: 'Hilfe' }} />
+          <Stack.Screen name="grenzgaenger/index" options={{ title: 'Grenzgänger' }} />
+          <Stack.Screen name="grenzgaenger/[art]" options={{ title: 'Grenzgänger' }} />
+          <Stack.Screen name="grenzgaenger/fristen" options={{ title: 'Fristen' }} />
           <Stack.Screen name="erinnerungen" options={{ title: 'Erinnerungen' }} />
           <Stack.Screen name="begriffe" options={{ title: 'Begriffe erklärt' }} />
           <Stack.Screen name="belege/[thema]" options={{ title: 'Fotos von Belegen' }} />

@@ -37,7 +37,7 @@ function druckeImBrowser(html: string) {
  * verlässt das Gerät, außer man teilt es selbst.
  */
 export function PdfKnopf() {
-  const { fragebogen, antworten, abgehakt } = useFragebogen();
+  const { fragebogen, antworten, abgehakt, lage } = useFragebogen();
   const [fehler, setFehler] = useState(false);
   const laeuft = useRef(false);
 
@@ -48,7 +48,7 @@ export function PdfKnopf() {
     laeuft.current = true;
     setFehler(false);
     try {
-      const html = ausdruckHtml(fragebogen, antworten, abgehakt, new Date());
+      const html = ausdruckHtml(fragebogen, antworten, abgehakt, new Date(), lage);
       if (Platform.OS === 'web') {
         druckeImBrowser(html);
         return;

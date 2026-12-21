@@ -4,6 +4,7 @@ import { FORMULAR_STAND, AUSFUELLHILFE_L2, KENNZAHLEN_LISTE } from './formular';
 
 export const krankheit: Thema = {
   id: 'krankheit',
+  pfade: ['A', 'B-LI', 'B-CH'],
   titel: 'Krankheit und Behinderung',
   fragen: [
     {

@@ -4,6 +4,7 @@ import { FORMULAR_STAND, AUSFUELLHILFE_L2 } from './formular';
 
 export const spenden: Thema = {
   id: 'spenden',
+  pfade: ['A', 'B-LI', 'B-CH'],
   titel: 'Spenden und Kirchenbeitrag',
   fragen: [
     {
