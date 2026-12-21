@@ -1,10 +1,20 @@
 # Plan: App zur Arbeitnehmerveranlagung
 
-Stand: 16.11.2026. Noch kein Code. Dieser Plan ist eine technische und organisatorische Einschätzung, **keine Rechtsberatung** – die rechtlichen Teile (Abschnitte 3 und 4) sollten vor der Veröffentlichung einmal von einer Anwältin oder einem Anwalt geprüft werden.
+Erstellt am 16.11.2026, nachgeführt am 21.12.2026. Dieser Plan ist eine technische und organisatorische Einschätzung, **keine Rechtsberatung** – die rechtlichen Teile (Abschnitte 3 und 4) sollten vor der Veröffentlichung einmal von einer Anwältin oder einem Anwalt geprüft werden.
 
-Ausgangslage laut deinen Antworten: Du bist Privatperson bzw. Entwickler ohne Steuerberater im Projekt, die Finanzierung ist offen, der Ordner `Kundendaten` ist nur vorsorglich angelegt.
+Ausgangslage: Im Projekt arbeitet keine Steuerberaterin und kein Steuerberater mit, die Finanzierung ist offen. Den Ordner `Kundendaten` gibt es bewusst nicht; die Sperre bleibt als Schutz.
+
+## 0. Stand am 21.12.2026
+
+- **Die erste Version ist gebaut**, mit allen Pfaden (A, B-LI, B-CH, C-LI, C-CH), und läuft als Web-Fassung: https://themmumi.github.io/steuer-wegweiser/
+- **Dazu schon fertig**, obwohl ursprünglich „später“: Belegfotos auf dem Gerät, PDF „Meine Übersicht“, Erinnerungen, Vorlesen, „Mein Formular-Zettel“ (wo ein Thema im Formular steht).
+- **Noch nicht passiert:** fachliche und rechtliche Prüfung, Tests auf echten Handys, Probelauf mit Menschen aus der Zielgruppe, Veröffentlichung in den Stores.
+- **Alle Inhalte sind Entwurf.** Jede Aussage hat eine amtliche Quelle, aber keine Fachperson hat sie geprüft.
+- Die Bestandsaufnahme mit Ampeln und Top 5 steht in `AUDIT.md`, der laufende Stand in `STATUS.md`. Der Fahrplan steht in Abschnitt 8.
 
 ## 1. Erste Version (MVP)
+
+Umgesetzt bis auf die Ausnahmen, die unten bei den Punkten stehen.
 
 **Kernidee:** Ein geführter Fragebogen findet heraus, welche Absetzmöglichkeiten für jemanden *in Frage kommen könnten*, erklärt sie in einfacher Sprache und zeigt, wo man sie in FinanzOnline selbst einträgt. Die App füllt nichts aus, reicht nichts ein und rechnet keinen Erstattungsbetrag aus.
 
@@ -23,23 +33,26 @@ Ausgangslage laut deinen Antworten: Du bist Privatperson bzw. Entwickler ohne St
   - Krankheitskosten, Behinderung
   - geringes Einkommen, Lehre, Teilzeit, nicht ganzjährig beschäftigt (Rückerstattung von Sozialversicherung, „Negativsteuer“)
   - mehrere Arbeitgeber im Jahr (Hinweis auf Pflichtveranlagung)
-- **Ergebnis:** eine persönliche Liste „Das könnte für Sie in Frage kommen“ – pro Punkt: Erklärung, welche Belege man braucht, und der Weg in FinanzOnline (Menü, Abschnitt, Feld).
+- **Ergebnis:** eine persönliche Liste „Das könnte für Sie in Frage kommen“ – pro Punkt: Erklärung, welche Belege man braucht, und wo es im Formular steht.
+  - *Stand 21.12.2026:* Den Weg in FinanzOnline (Menü, Abschnitt, Feld) zeigt die App nicht, solange er nicht belegt ist. Stattdessen nennt „Mein Formular-Zettel“ Formular, Punkt und Kennzahl. Belegt sind L 1 und L 17 für 2026; L 1i, L 1ab, L 1k und L 1d stehen noch auf 2025 und sind in der App markiert.
 - **Grundwissen:** Was ist die Arbeitnehmerveranlagung, bis wann geht sie (fünf Jahre rückwirkend), was ist die automatische („antragslose“) Veranlagung, was ist ID Austria.
 - **Speichern nur auf dem Gerät**, Fortsetzen jederzeit, „Alles löschen“-Knopf.
 - **Bedienung:** eine Frage pro Bildschirm, große Schrift, „Was heißt das?“ bei jedem Fachbegriff.
 
 ### Kommt später
 
-| Ausbaustufe | Warum nicht im MVP |
-|---|---|
-| Grober Schätzwert der Erstattung | Fehleranfällig, rückt näher an individuelle Beratung (Abschnitt 3) |
-| Belege sammeln (Fotos, lokal) | Nützlich, aber nicht nötig für den Kernnutzen |
-| Liste als PDF exportieren | Kleiner Aufwand, direkt nach dem MVP |
-| Lohnabrechnung auslesen | Siehe Abschnitt 2 – Nutzen kleiner als gedacht |
-| FinanzOnline-Anbindung | Siehe Abschnitt 2 – derzeit nicht planbar |
-| Grenzgänger (Schweiz, Liechtenstein, Deutschland) – Liechtenstein und Schweiz seit 13.12.2026 umgesetzt, Deutschland nicht | In Vorarlberg häufig, aber fachlich schwierig (eigene Formulare, Doppelbesteuerungsabkommen) |
-| Nebeneinkünfte, Vermietung, Pension, Auslandseinkünfte | Andere Formulare, andere Regeln |
-| Frühere Steuerjahre, weitere Sprachen | Reine Fleißarbeit, sobald das Gerüst steht |
+| Ausbaustufe | Warum nicht im MVP | Stand 21.12.2026 |
+|---|---|---|
+| Grober Schätzwert der Erstattung | Fehleranfällig, rückt näher an individuelle Beratung (Abschnitt 3) | Verworfen: keine Rechner (`CLAUDE.md`) |
+| Belege sammeln (Fotos, lokal) | Nützlich, aber nicht nötig für den Kernnutzen | Umgesetzt |
+| Liste als PDF exportieren | Kleiner Aufwand, direkt nach dem MVP | Umgesetzt, mit Formular-Zettel |
+| Lohnabrechnung auslesen | Siehe Abschnitt 2 – Nutzen kleiner als gedacht | Offen; ohne Schätzwert kaum Nutzen |
+| FinanzOnline-Anbindung | Siehe Abschnitt 2 – derzeit nicht planbar | Offen, nicht geplant |
+| Grenzgänger Liechtenstein und Schweiz | In Vorarlberg häufig, aber fachlich schwierig (eigene Formulare, Doppelbesteuerungsabkommen) | Umgesetzt seit 13.12.2026, mit Lücken (`AUDIT.md`, Nr. 3) |
+| Einpendler aus Liechtenstein und der Schweiz | Nur die österreichische Seite | Umgesetzt |
+| Grenzgänger Deutschland | Wie oben | Offen |
+| Nebeneinkünfte, Vermietung, Pension, Auslandseinkünfte | Andere Formulare, andere Regeln | Offen; der Kurz-Check sagt bei Nebeneinkünften, Vermietung und Pension, dass die App das nicht abdeckt |
+| Frühere oder spätere Steuerjahre, weitere Sprachen | Reine Fleißarbeit, sobald das Gerüst steht | Offen; lohnt sich erst nach der Fachprüfung von 2026 |
 
 **Zu „zuerst Vorarlberg“:** Das Einkommensteuerrecht gilt bundesweit gleich. „Vorarlberg“ bedeutet inhaltlich nur zwei Dinge: das Grenzgänger-Thema und regionale Anlaufstellen (z. B. AK Vorarlberg). Die App funktioniert von Anfang an in ganz Österreich; die Beschränkung ist eine Frage der Bewerbung, nicht der Technik.
 
@@ -110,9 +123,9 @@ Ein Haftungsausschluss schützt nur begrenzt: Er macht aus Beratung keine Inform
 
 ## 4. Datenschutz (DSGVO)
 
-**Dein Vorschlag „so viel wie möglich nur auf dem Gerät“ ist die richtige Wahl** – für dieses Projekt sogar die mit Abstand beste:
+**„So viel wie möglich nur auf dem Gerät“ ist die richtige Wahl** – für dieses Projekt sogar die mit Abstand beste:
 
-- Kein Server heißt: kein Datenleck bei dir, kein Auftragsverarbeiter, keine Übermittlung in Drittländer, kein Konto, keine Betriebskosten.
+- Kein Server heißt: kein Datenleck beim Anbieter, kein Auftragsverarbeiter, keine Übermittlung in Drittländer, kein Konto, keine Betriebskosten.
 - Das ist wichtig, weil die Antworten **besonders geschützte Daten** verraten können: Kirchenbeitrag (Religion), Krankheitskosten und Behinderung (Gesundheit), Gewerkschaftsbeitrag (Gewerkschaftszugehörigkeit). Auf einem Server würde das strenge Pflichten auslösen.
 - Es ist auch ein ehrliches Verkaufsargument: „Ihre Angaben verlassen Ihr Handy nicht.“
 
@@ -120,23 +133,25 @@ Ein Haftungsausschluss schützt nur begrenzt: Er macht aus Beratung keine Inform
 
 - **Geräte-Backups:** iCloud und Google sichern App-Daten standardmäßig mit. Entweder die Daten vom Backup ausnehmen oder klar darauf hinweisen.
 - **Verlust des Geräts = Verlust der Daten.** Das ist der Preis; ein PDF-Export mildert ihn.
-- **Schutz auf dem Gerät:** verschlüsselte Ablage, optional Sperre per Fingerabdruck oder Gesichtserkennung.
+- **Schutz auf dem Gerät:** verschlüsselte Ablage, optional Sperre per Fingerabdruck oder Gesichtserkennung. *Stand 21.12.2026:* noch unverschlüsselt (`AUDIT.md`, Nr. 5); vor den Stores nötig, für die Web-Vorschau nicht.
 - **Keine Analyse- oder Absturzdienste**, die Inhalte oder Kennungen übertragen. Wenn überhaupt, dann nur anonyme Zähler nach Einwilligung.
 - **Datenschutzerklärung** und die Datenschutz-Angaben in den App-Stores braucht es trotzdem – sie fallen dann sehr kurz aus.
 - **Jede spätere Server-Funktion** (Synchronisation, Texterkennung in der Cloud, Konto, Bezahlung außerhalb des Stores) ändert die Lage grundlegend und braucht eine neue Bewertung.
 
-**Zum Ordner `Kundendaten`:** Die App selbst braucht ihn nicht. Zum Testen reichen erfundene Fälle in `testdaten/`. Echte Unterlagen fremder Personen sollten auch fürs Testen nicht verwendet werden – das wäre eine Datenverarbeitung, für die du verantwortlich bist. Die Regeln in der CLAUDE.md bleiben, wie sie sind.
+**Zum Ordner `Kundendaten`:** Die App selbst braucht ihn nicht. Zum Testen reichen erfundene Fälle in `testdaten/`. Echte Unterlagen fremder Personen sollten auch fürs Testen nicht verwendet werden – das wäre eine Datenverarbeitung, für die der Anbieter verantwortlich wäre. Die Regeln in der CLAUDE.md bleiben, wie sie sind.
 
 ## 5. Technik
 
 **Vorschlag: React Native mit Expo, in TypeScript.**
 
 - Eine Codebasis für iPhone, iPad, Android-Handy und -Tablet.
-- **Du entwickelst unter Windows:** iPhone-Apps lassen sich eigentlich nur auf einem Mac bauen. Expo baut sie in der Cloud (EAS Build), ein Mac ist nicht nötig. Testen geht auf dem eigenen Handy über die App „Expo Go“.
+- **Entwickelt wird unter Windows:** iPhone-Apps lassen sich eigentlich nur auf einem Mac bauen. Expo baut sie in der Cloud (EAS Build), ein Mac ist nicht nötig. Testen geht auf dem eigenen Handy über die App „Expo Go“.
 - Verwendet die echten Bedienelemente des Systems. Dadurch greifen die Schriftgrößen-Einstellung des Handys und die Vorlesefunktion automatisch – wichtig für ältere Nutzer.
 - Großes Ökosystem, viel Dokumentation.
 
 Bausteine: Expo Router (Navigation), SQLite auf dem Gerät plus sicherer Schlüsselspeicher (Ablage), Jest und React Native Testing Library (Tests).
+
+*So ist es gebaut (Stand 21.12.2026):* Expo SDK 58. Die Ablage nutzt AsyncStorage für Antworten und Einstellungen und `expo-file-system` für Belegfotos, ohne Verschlüsselung. Entwickelt und gezeigt wird zuerst die Web-Fassung; jeder Push baut sie auf GitHub Pages neu. Expo Go und Gerätetests kommen am Ende.
 
 **Zwei Architektur-Entscheidungen, unabhängig vom Framework:**
 
@@ -164,8 +179,10 @@ Willkommen
   → Fragebogen (Kapitel für Kapitel, eine Frage pro Bildschirm)
        ↔ „Was heißt das?“ (Erklärung zum Begriff)
   → Ergebnis: „Das könnte für Sie in Frage kommen“
-       → Detail: Erklärung · Belege · Wo in FinanzOnline eintragen
-  → Schritt für Schritt: So geht es in FinanzOnline weiter
+       → Detail: Erklärung · Belege · Wo es im Formular steht
+  → Mein Formular-Zettel · Meine Unterlagen · PDF „Meine Übersicht“
+
+(Ursprünglich geplant: „Wo in FinanzOnline eintragen“. Bleibt weg, solange der Weg nicht belegt ist.)
 
 Jederzeit erreichbar: Übersicht/Fortschritt · Begriffe von A bis Z ·
 Einstellungen (Schriftgröße, Daten löschen) · Info, Impressum, Datenschutz
@@ -198,28 +215,52 @@ assets/               Symbole, Bilder
 docs/                 dieser Plan, rechtliche Notizen, Quellen
 ```
 
-## 8. Reihenfolge und offene Entscheidungen
+## 8. Reihenfolge, Fahrplan und offene Entscheidungen
 
-**Reihenfolge:**
+**Ursprüngliche Reihenfolge (Stand 21.12.2026):**
 
-1. Entscheidungen unten treffen.
-2. Gerüst: Expo-Projekt, Navigation, Design-Grundlagen, ein Beispielbildschirm auf dem eigenen Handy.
-3. Fragebogen-Logik mit zwei, drei Themen und Tests.
-4. Alle Themen des MVP als Inhalte ausarbeiten.
-5. Ergebnis- und Wegweiser-Bildschirme.
-6. Fachliche und rechtliche Durchsicht; Probelauf mit echten Personen aus der Zielgruppe, besonders älteren.
-7. Veröffentlichung in den Stores.
+1. ✅ Entscheidungen zu Steuerjahr und Technik.
+2. ✅ Gerüst: Expo-Projekt, Navigation, Design-Grundlagen.
+3. ✅ Fragebogen-Logik mit Tests.
+4. ✅ Alle Themen des MVP als Inhalte, dazu Grenzgänger und Einpendler.
+5. ✅ Ergebnis-Bildschirme, Formular-Zettel statt FinanzOnline-Wegweiser.
+6. ⬜ Fachliche und rechtliche Durchsicht; Probelauf mit echten Personen aus der Zielgruppe, besonders älteren.
+7. ⬜ Veröffentlichung in den Stores.
 
-**Entschieden am 16.11.2026:**
+**Fahrplan bis zur Veröffentlichung:**
 
-- Steuerjahr der ersten Version: 2026.
-- Technik: React Native mit Expo, in TypeScript.
+Die Nummern in Klammern verweisen auf die Top 5 in `AUDIT.md`. Die Schritte A und B laufen gleichzeitig: A erledigt die Entwicklung, B braucht Entscheidungen und Kontakte außerhalb des Codes und dauert vermutlich am längsten.
 
-**Offene Entscheidungen für dich:**
+| Schritt | Was | Wann | Fertig, wenn |
+|---|---|---|---|
+| A1 | Prüftermin Jänner (Abschnitt 9): L 1i, L 1ab, L 1k, L 1d und E 9 für 2026 suchen und abgleichen | Jänner 2027 | Keine Markierung „Stand 2025“ mehr, Nachtrag in `docs/pruefung-fachlich.md` |
+| A2 | Grenzgänger-Lücken schließen (Nr. 3) | Jänner bis Februar 2027 | Jede neue Aussage mit amtlicher Quelle, Fälle in `testdaten/` |
+| A3 | Angaben auf dem Gerät besser schützen, erster Teil (Nr. 5): Fehler beim Speichern und Löschen melden, „Alles löschen“ immer zeigen, Zwischendateien aufräumen | Februar 2027 | Tests grün |
+| A4 | Fragebogen verständlicher (Nr. 4): „Warum fragen wir das?“, Fortschritt, keine doppelten Fragen bei zwei Ländern | Februar bis März 2027 | Tests grün, im Browser durchgespielt |
+| A5 | Kleinkram: Tests vor jedem Web-Build, Quellen-Links regelmäßig prüfen, `npm audit` | nebenbei | Workflow bricht bei roten Tests ab |
+| B1 | Entscheiden, ob die App Geld einbringen soll; davon hängen Pflichtangaben und rechtliche Bewertung ab | so bald wie möglich | Entscheidung festgehalten |
+| B2 | Name der App endgültig festlegen (Arbeitstitel „Steuer-Wegweiser“), Kontakt für Impressum | nach B1 | Name und Kontakt stehen |
+| B3 | Fachperson (Steuerberatung) und Anwältin oder Anwalt finden und beauftragen (Nr. 2) | nach B1 | Beide haben den Stand 2026 geprüft, `geprueftAm` gesetzt |
+| C1 | Probelauf mit Menschen aus der Zielgruppe, besonders älteren, auf der Web-Fassung | nach B3 | Rückmeldungen eingearbeitet |
+| C2 | Vor den Stores: Verschlüsselung und Ausnahme aus Geräte-Sicherungen (Nr. 5, zweiter Teil), Gerätetests (Vorlesen, PDF, Erinnerungen, Dunkelmodus), Impressum und Datenschutzerklärung, Anlaufstellen neu abgleichen, Entwicklerkonten | nach B3 | Alles auf iPhone und Android geprüft |
+| C3 | Veröffentlichung in den Stores | nach C2 | App in beiden Stores |
 
-- Wer prüft die Inhalte fachlich, und wann holst du die rechtliche Einschätzung ein?
-- Name der App.
-- Finanzierung – kann warten, solange kein Server geplant ist.
+**Zeitpunkt:** Die Jahreslohnzettel sind meist erst Ende Februar beim Finanzamt; ab dann wird die App für 2026 gebraucht (`AUDIT.md`, Empfehlung). Bis dahin sollen A1 bis A3 auf der Web-Fassung sein. Die Stores sind erst nach der Prüfung (B3) dran, auch wenn das nach Ende Februar ist.
+
+**Danach:** Steuerjahr 2027 als neuer Ordner, Abkommen Österreich–Schweiz ab 2028 (Abschnitt 9), Grenzgänger Deutschland.
+
+**Entschieden:**
+
+- 16.11.2026: Steuerjahr der ersten Version 2026; React Native mit Expo, in TypeScript.
+- 13.12.2026: Grenzgänger Liechtenstein und Schweiz sowie Einpendler aufgenommen.
+- 21.12.2026: Den FinanzOnline-Weg nicht versprechen, solange er nicht belegt ist; was für 2026 nicht belegt ist, bleibt mit Stand 2025 in der App, aber sichtbar markiert.
+- Kein Schätzwert der Erstattung, keine Rechner.
+
+**Offene Entscheidungen:**
+
+- Soll die App Geld einbringen? (B1, zuerst)
+- Name der App. (B2)
+- Wer prüft fachlich und rechtlich, und wann? (B3)
 
 ## 9. Jährlicher Prüftermin
 
@@ -227,7 +268,7 @@ Steuerinhalte veralten jedes Jahr. Deshalb gibt es einen festen Termin **im Jän
 
 **Jeden Jänner:**
 
-1. **Formulare:** Sind L 1, L 1i, L 17 und E 9 für das neue Jahr erschienen? Belegt ist bisher der Stand 2025. Punkte und Kennzahlen neu abgleichen, denn sie verschieben sich von Jahr zu Jahr (`formular.ts`, `imFormular` der Themen, `STAND_L1I` und `STAND_L17` in `grenzgaenger/quellen.ts`).
+1. **Formulare:** Sind L 1, L 1i, L 1ab, L 1k, L 1d, L 17 und E 9 für das neue Jahr erschienen? Für 2026 belegt sind bisher L 1 und L 17 (Stand 21.12.2026), die übrigen stehen auf 2025. Punkte und Kennzahlen neu abgleichen, denn sie verschieben sich von Jahr zu Jahr (`formular.ts`, `imFormular` der Themen, `STAND_L1I` und `STAND_L17` in `grenzgaenger/quellen.ts`).
 2. **Werte im Erklärtext:** alle Beträge, Prozentsätze und Kilometergrenzen, darunter der Hinzurechnungsbetrag und die Einkommensgrenze bei der unbeschränkten Steuerpflicht für Einpendler. Fundstelle: `src/inhalte/<Jahr>/` nach „Euro“ und „Prozent“ durchsuchen.
 3. **Fristen:** Termine für Erklärung, Vorauszahlungen, Antrag in der Schweiz und Krankenversicherung (`grenzgaenger/fristen.ts` und die Texte, auf die sie sich stützen).
 4. **Quellen:** Sind alle Adressen noch erreichbar? Gibt es eine neue Fassung der Lohnsteuerrichtlinien und des Steuerbuchs?

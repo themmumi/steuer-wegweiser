@@ -15,7 +15,9 @@ export const AUSPENDLER: readonly Pfad[] = ['B-LI', 'B-CH'];
 export const EINPENDLER: readonly Pfad[] = ['C-LI', 'C-CH'];
 
 // Das L 17 für 2026 (Version vom 06.07.2026) am 21.12.2026 abgeglichen. Das L 1i für 2026 war
-// noch nicht zu finden; seine Angaben gelten deshalb als ungeprüft (Stand 2025).
+// noch nicht erschienen; seine Angaben gelten deshalb als ungeprüft (Stand 2025). Die Kennzahlen
+// 544, 187, 154 und 377 stehen gleich in der Kennzahlenliste für 2026 (`KENNZAHLEN_LISTE_2026`),
+// die Punkte des Formulars aber nicht; deshalb bleibt die Markierung.
 export const STAND_L1I = 'Formular L 1i für 2025';
 export const STAND_L17 = 'Formular L 17 für 2026';
 

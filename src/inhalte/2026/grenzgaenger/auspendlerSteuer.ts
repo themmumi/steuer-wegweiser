@@ -1,5 +1,7 @@
 import type { FormularHinweis, Thema } from '@/fragebogen/typen';
 
+import { KENNZAHLEN_LISTE_2026 } from '../formular';
+
 import {
   ABGLEICH,
   AUSPENDLER,
@@ -28,9 +30,9 @@ const STEUER_IM_L17: FormularHinweis = {
   felder: [{ punkt: '6', kennzahl: '358', bezeichnung: 'Einbehaltene Steuer' }],
   beilagen: [],
   hinweise: [
-    'Ohne Formular L 17, also bei nur zwölf Monatslöhnen, steht die anzurechnende ausländische Steuer laut Steuerbuch im L 1i unter der Kennzahl 377. Diese Kennzahl ist nur für 2025 belegt und für 2026 noch nicht geprüft.',
+    'Ohne Formular L 17, also bei nur zwölf Monatslöhnen, steht die anzurechnende ausländische Steuer laut Steuerbuch im L 1i unter der Kennzahl 377. Diese Kennzahl nennt auch die Kennzahlenliste des Finanzministeriums für 2026; das L 1i für 2026 selbst war noch nicht erschienen.',
   ],
-  quellen: [L17, STEUERBUCH],
+  quellen: [L17, STEUERBUCH, KENNZAHLEN_LISTE_2026],
 };
 
 export const grenzErklaerung: Thema = {

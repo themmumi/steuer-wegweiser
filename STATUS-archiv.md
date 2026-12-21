@@ -3,6 +3,47 @@
 Ältere Übergaben, unverändert aus `STATUS.md` verschoben, neueste zuerst. Wird nicht beim Start geladen.
 Bei Widerspruch gilt `STATUS.md`.
 
+## Übergabe 21.12.2026, 23:45 Uhr
+
+### Stand
+- **Nr. 1 der Top 5 aus `AUDIT.md` ist fertig** (drei Blöcke) und **online** seit 21.12.2026: lokaler Stand `7b8a90d`, auf `origin/main` als `81c9275`. Der Web-Neubau lief durch; Zettel und Hinweis-Bildschirm auf der Web-Fassung geprüft.
+  - Block 1: Formularangaben auf L 1 und L 17 für 2026, Ungeprüftes markiert, Spenden-Link ersetzt, FinanzOnline-Versprechen entfernt.
+  - Block 2: Bildschirm „Mein Formular-Zettel“ (`/zettel`) aus Ergebnis und Hauptmenü.
+  - Block 3: Der Zettel steht auch im PDF „Meine Übersicht“, auf eigener Seite; PDF-Knopf auch auf dem Zettel.
+- **Prüfunterlagen nachgeführt:** `docs/pruefung-fachlich.md` hat einen Nachtrag zum Abgleich 2026 und zum Zettel. In der rechtlichen Durchsicht (`docs/intern/`, nur lokal) stehen Abschnitt 5a und Frage 9: Ist der Zettel noch Bedienhilfe? Dazu zwei Beispiel-PDFs mit erfundenen Antworten (Österreich, Liechtenstein).
+- Geprüft: 249 Tests, Typprüfung und Lint fehlerfrei. PDFs für Österreich, Liechtenstein und die Schweiz mit Edge im Hintergrund gedruckt und gelesen; der Zettel-Bildschirm im Browser ohne Fehler.
+
+### Commits
+- `03d9449` Formulare 2026 · `57e3c0b` Formular-Zettel · `9705856` Zettel im PDF und Prüfunterlagen
+
+### Entscheidungen
+- FinanzOnline-Weg nicht versprechen, solange er nicht belegt ist.
+- Was für 2026 nicht belegt ist, bleibt mit Stand 2025 in der App, aber sichtbar markiert.
+- Unterlagen stehen nicht doppelt auf dem Zettel; der Zettel führt zu „Meine Unterlagen“.
+- Im PDF beginnt der Zettel auf einer neuen Seite, damit man ihn neben das Formular legen kann.
+
+### Offen und ungeprüft
+- **L 1i, L 1ab, L 1k, L 1d für 2026** erneut suchen; dann die Markierungen entfernen und `docs/pruefung-fachlich.md` ergänzen.
+- **Steueramt St. Gallen:** Der Nutzer prüft https://www.sg.ch/steuern-finanzen/steuern/steuerarten/quellensteuer.html am Handy (Nummer +41 58 229 48 22).
+- Zettel bei Arbeit in zwei Ländern im selben Jahr und für Einpendler aus der Schweiz (E 9) nur über Tests geprüft. PDF auf dem Handy nicht getestet.
+- Weiter offen: Vorwahlen der Anlaufstellen, Gerätetests (Vorlesen, PDF, Erinnerungen, Dunkelmodus), zehn Fachfragen, `npm audit`, Web-Build ohne Tests, kleine Schwächen beim Speichern und Löschen, `/weiter` mit `HANDOFF.md`.
+
+### Wartet auf den Nutzer
+1. St. Gallen am Handy prüfen.
+2. Fachperson sowie Anwältin oder Anwalt finden; vorher klären, ob die App Geld einbringen soll (Name und Kontakt).
+3. Weiter offen: Web-Fassung am Handy, `docs/intern/` sichern (jetzt mit Beispiel-PDFs), Verschlüsselung.
+
+### Nächste Schritte (Empfehlung)
+1. Die Web-Fassung einmal am Handy öffnen, Zettel und PDF eingeschlossen.
+2. Danach Nr. 3 aus `AUDIT.md` (Lücken bei Grenzgängern) oder Nr. 2 (Prüfung) anstoßen.
+
+### Kniff
+- PDF ohne Handy ansehen: HTML aus `ausdruckHtml` in eine Datei schreiben (kurzer Jest-Test, danach löschen), dann `msedge --headless=new --print-to-pdf=… file:///…` mit eigenem `--user-data-dir` je Datei, nacheinander, nicht parallel.
+- Zum Durchspielen im Browser: `localStorage` mit `antworten-2026` und `lage-2026` setzen, neu laden, danach entfernen.
+
+### Im Archiv nachlesen
+Blöcke 1 und 2 im Detail, frühere Entscheidungen, Fundstellen, Liste des Geprüften.
+
 ## Übergabe 21.12.2026, 23:15 Uhr
 
 ### Stand

@@ -36,7 +36,7 @@ describe('formularZettel', () => {
 
     const unsicher = zettel.selbstPruefen[0];
     expect(unsicher.eintraege.map((e) => e.thema.id)).toEqual(['krankheit']);
-    expect(unsicher.eintraege[0].felder.some((f) => f.ungeprueft)).toBe(true);
+    expect(unsicher.eintraege[0].felder.some((f) => f.ungeprueft)).toBe(false);
     expect(unsicher.beilagen).toEqual(['L 1ab – für außergewöhnliche Belastungen']);
   });
 

@@ -142,6 +142,21 @@ Noch keine Frage, aber zu beobachten: Das Änderungsprotokoll zum Abkommen mit d
 
 **Bitte fachlich ansehen:** ob die Zuordnung der Themen zu den Feldern stimmt, vor allem bei Arbeit im Ausland (welche Felder im L 1i und im L 17 zu einem Thema gehören) und bei Krankheit (L 1ab).
 
+## Nachtrag 21.12.2026 (spät): Beilagen für 2026
+
+**Gesucht:** die Beilagen L 1i, L 1ab, L 1k und L 1d für 2026 auf formulare.bmf.gv.at. Keine davon war veröffentlicht; die Fassungen für 2025 sind dort abrufbar. Die Ausfüllhilfe L 2 für 2026 nennt alle vier Beilagen mit demselben Namen und Zweck. Das E 9 trägt kein Jahr.
+
+**Stattdessen gelesen:** die [Kennzahlenliste des Finanzministeriums zur Arbeitnehmerveranlagung 2026](https://www.bmf.gv.at/dam/jcr:eb55cf73-a1a9-40d1-9398-9976eb867158/BMF_Allgemeines_Arbeitnehmerveranlagung_2026.2026-10-07-13-29-28.pdf) (Stand 07.10.2026, Unterlage für Software-Hersteller) und mit der Liste für 2025 verglichen.
+
+**Ergebnis:**
+
+- **L 1ab (Krankheit, Behinderung):** Kennzahl 730 „Krankheitskosten (inkl. Zahnersatz)“, „Grad der Behinderung“ und Kennzahl 439 „Anstelle der pauschalen Freibeträge werden tatsächliche Kosten geltend gemacht“ stehen für 2026 wörtlich gleich. Die Markierung „ungeprüft“ ist entfernt; Quelle ist jetzt die Liste für 2026.
+- **L 1i (Arbeit über die Grenze):** Die Kennzahlen 544, 187, 154 und 377 stehen für 2026 gleich. Die Liste nennt aber keine Punkte des Papierformulars (z. B. 1.4.1, 2.2.4, 6.2). Deshalb bleibt das L 1i als „Stand 2025“ markiert, bis das Formular erscheint. Beim Hinweis zur Kennzahl 377 steht die Liste 2026 jetzt als Quelle.
+- **Geändert hat sich** in der Liste die Beschreibung der Kennzahl 359 („Höhe der ausländischen Einkünfte“ statt eines Pensions-Hinweises). Die App nennt die Kennzahl 359 nicht.
+- **L 1k und L 1d** nennt die App nur als Beilage mit Zweck, ohne Kennzahlen; der Zweck stimmt mit der Ausfüllhilfe L 2 für 2026 überein.
+
+**Noch offen:** Sobald das L 1i für 2026 erscheint, die Punkte abgleichen und `STAND_L1I` umstellen.
+
 ## Grenzen – das kann nur eine Fachperson klären
 
 - **Gilt alles so für das Steuerjahr 2026?** Die meisten Seiten tragen den Stand 1. Jänner 2026. Ausnahmen: die Spenden-Seite (1. Jänner 2025), die Seiten zu Pendlerrechner, Pflichtveranlagung, FinanzOnline-Zugang und ID Austria (kein Datum).

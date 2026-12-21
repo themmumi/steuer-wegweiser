@@ -3,47 +3,45 @@
 Wird am Ende jeder Sitzung aktualisiert. Hier stehen nur die neueste Übergabe und das Projektbild.
 Ältere Übergaben: `STATUS-archiv.md` (bei Bedarf lesen).
 
-## Übergabe 21.12.2026, 23:45 Uhr (neuester Stand)
+## Übergabe 21.12.2026, nach 23:45 Uhr: Projektplan und Beilagen 2026 (neuester Stand)
 
 ### Stand
-- **Nr. 1 der Top 5 aus `AUDIT.md` ist fertig** (drei Blöcke), nur lokal, nicht hochgeladen. Online ist weiter der Stand `3c4d49f`.
-  - Block 1: Formularangaben auf L 1 und L 17 für 2026, Ungeprüftes markiert, Spenden-Link ersetzt, FinanzOnline-Versprechen entfernt.
-  - Block 2: Bildschirm „Mein Formular-Zettel“ (`/zettel`) aus Ergebnis und Hauptmenü.
-  - Block 3: Der Zettel steht auch im PDF „Meine Übersicht“, auf eigener Seite; PDF-Knopf auch auf dem Zettel.
-- **Prüfunterlagen nachgeführt:** `docs/pruefung-fachlich.md` hat einen Nachtrag zum Abgleich 2026 und zum Zettel. In der rechtlichen Durchsicht (`docs/intern/`, nur lokal) stehen Abschnitt 5a und Frage 9: Ist der Zettel noch Bedienhilfe? Dazu zwei Beispiel-PDFs mit erfundenen Antworten (Österreich, Liechtenstein).
-- Geprüft: 249 Tests, Typprüfung und Lint fehlerfrei. PDFs für Österreich, Liechtenstein und die Schweiz mit Edge im Hintergrund gedruckt und gelesen; der Zettel-Bildschirm im Browser ohne Fehler.
+- **Projektplan nachgeführt** (`docs/plan.md`): neuer Abschnitt 0 „Stand“, Ausbaustufen mit Stand, Fahrplan in Abschnitt 8 mit drei Spuren (A Entwicklung, B Entscheidungen und Kontakte, C Veröffentlichung). Persönliche Anrede entfernt.
+- **A1 aus dem Fahrplan teilweise erledigt:** Die Beilagen L 1i, L 1ab, L 1k und L 1d für 2026 sind beim BMF noch nicht erschienen (404, die Fassungen für 2025 sind abrufbar). Stattdessen die Kennzahlenliste des BMF für 2026 (Stand 07.10.2026) gelesen.
+  - L 1ab (Krankheit): alle drei Felder für 2026 belegt, Markierung entfernt.
+  - L 1i: Kennzahlen 544, 187, 154, 377 gleich, die Punkte des Formulars aber nicht belegt; bleibt als „Stand 2025“ markiert.
+  - Nachtrag in `docs/pruefung-fachlich.md`.
+- Geprüft: 249 Tests, Typprüfung und Lint fehlerfrei. Nur lokal, nicht gepusht.
 
 ### Commits
-- `03d9449` Formulare 2026 · `57e3c0b` Formular-Zettel · `9705856` Zettel im PDF und Prüfunterlagen
+- `f448c0e` Projektplan · `8593554` L 1ab über Kennzahlenliste 2026
 
 ### Entscheidungen
-- FinanzOnline-Weg nicht versprechen, solange er nicht belegt ist.
-- Was für 2026 nicht belegt ist, bleibt mit Stand 2025 in der App, aber sichtbar markiert.
-- Unterlagen stehen nicht doppelt auf dem Zettel; der Zettel führt zu „Meine Unterlagen“.
-- Im PDF beginnt der Zettel auf einer neuen Seite, damit man ihn neben das Formular legen kann.
+- Die Kennzahlenliste des BMF (Unterlage für Software-Hersteller) gilt als Beleg für Kennzahlen und Feldnamen, nicht für Punktnummern des Papierformulars.
 
 ### Offen und ungeprüft
-- **L 1i, L 1ab, L 1k, L 1d für 2026** erneut suchen; dann die Markierungen entfernen und `docs/pruefung-fachlich.md` ergänzen.
+- **L 1i für 2026:** sobald erschienen, Punkte abgleichen, `STAND_L1I` umstellen (Adresse: `formulare.bmf.gv.at/service/formulare/inter-Steuern/pdfs/2026/L1i.pdf?open=download`). Im Jänner erneut versuchen.
 - **Steueramt St. Gallen:** Der Nutzer prüft https://www.sg.ch/steuern-finanzen/steuern/steuerarten/quellensteuer.html am Handy (Nummer +41 58 229 48 22).
 - Zettel bei Arbeit in zwei Ländern im selben Jahr und für Einpendler aus der Schweiz (E 9) nur über Tests geprüft. PDF auf dem Handy nicht getestet.
 - Weiter offen: Vorwahlen der Anlaufstellen, Gerätetests (Vorlesen, PDF, Erinnerungen, Dunkelmodus), zehn Fachfragen, `npm audit`, Web-Build ohne Tests, kleine Schwächen beim Speichern und Löschen, `/weiter` mit `HANDOFF.md`.
 
 ### Wartet auf den Nutzer
-1. **Hochladen freigeben:** Nur lokal liegen `AUDIT.md`, die drei Blöcke und die Übergaben. Mit dem Push werden `AUDIT.md` und `docs/pruefung-fachlich.md` öffentlich.
+1. Push der beiden Commits freigeben.
 2. St. Gallen am Handy prüfen.
-3. Fachperson sowie Anwältin oder Anwalt finden; vorher klären, ob die App Geld einbringen soll (Name und Kontakt).
-4. Weiter offen: Web-Fassung am Handy, `docs/intern/` sichern (jetzt mit Beispiel-PDFs), Verschlüsselung.
+3. Geldfrage klären (Fahrplan B1), dann Name, Kontakt, Fachperson und Anwalt.
+4. Weiter offen: Web-Fassung am Handy, `docs/intern/` sichern, Verschlüsselung.
 
 ### Nächste Schritte (Empfehlung)
-1. Nach der Freigabe hochladen und die Web-Fassung einmal am Handy öffnen, Zettel und PDF eingeschlossen.
-2. Danach Nr. 3 aus `AUDIT.md` (Lücken bei Grenzgängern) oder Nr. 2 (Prüfung) anstoßen.
+1. Fahrplan A2: Lücken bei Grenzgängern schließen (`AUDIT.md`, Nr. 3).
+2. Oder A3: Fehler beim Speichern und Löschen melden (klein, `AUDIT.md`, Nr. 5).
 
 ### Kniff
-- PDF ohne Handy ansehen: HTML aus `ausdruckHtml` in eine Datei schreiben (kurzer Jest-Test, danach löschen), dann `msedge --headless=new --print-to-pdf=… file:///…` mit eigenem `--user-data-dir` je Datei, nacheinander, nicht parallel.
-- Zum Durchspielen im Browser: `localStorage` mit `antworten-2026` und `lage-2026` setzen, neu laden, danach entfernen.
+- BMF-Formulare: Formulare unter `.../pdfs/<Jahr>/<Name>.pdf?open=download`, Ausfüllhilfen unter `.../pdfd/<Jahr>/<Name>.pdf`. Die Kennzahlenlisten stehen auf der BMF-Seite „Datenstrom Arbeitnehmer/innenveranlagung“.
+- `pypdf` liegt im Python 3.11 von pyenv; den Shim nicht mit `-c` aufrufen, sondern ein Skript an `python3.exe` übergeben.
+- PDF ohne Handy ansehen und Durchspielen im Browser: siehe Archiv, Übergabe 23:45 Uhr.
 
 ### Im Archiv nachlesen
-Blöcke 1 und 2 im Detail, frühere Entscheidungen, Fundstellen, Liste des Geprüften.
+Formular-Zettel (drei Blöcke), frühere Entscheidungen, Fundstellen, Liste des Geprüften.
 
 ## Projektbild
 - **Ziel:** App, die verständlich erklärt, was Arbeitnehmer von der Steuer absetzen könnten, und durch die Arbeitnehmerveranlagung führt. Nur Information, keine Beratung, kein Einreichen, keine Rechner.
