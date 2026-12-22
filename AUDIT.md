@@ -51,7 +51,7 @@ Alle 34 Themen, 16 Grundwissen-Texte und 10 Grundbegriffe haben eine amtliche Qu
 **Was fehlt, nach Gewicht:**
 
 1. **Wo der Lohn selbst steht, wenn es nur zwölf Monatslöhne gibt.** Die App nennt dafür nur das L 1i. Die Recherche in `docs/grenzgaenger-grundlagen.md` nennt Kennzahlen, sie kamen nicht in die App.
-2. **Familie und Gewerkschaft für Auspendler.** Alleinverdiener-, Alleinerzieher- und Unterhaltsabsetzbetrag sowie Gewerkschaftsbeiträge gibt es nur für Menschen, die in Österreich wohnen und arbeiten. Ob und wie sie bei Auslandslohn gelten, ist noch zu belegen.
+2. **Familie und Gewerkschaft für Auspendler** (erledigt 22.12.2026)**.** Alleinverdiener-, Alleinerzieher- und Unterhaltsabsetzbetrag sowie Gewerkschaftsbeiträge gibt es nur für Menschen, die in Österreich wohnen und arbeiten. Ob und wie sie bei Auslandslohn gelten, ist noch zu belegen.
 3. **Umrechnung von Franken in Euro.** Es gibt nur den Verweis auf das L 17a. Laut L 17a für 2026 veröffentlicht das Ministerium eine Kurstabelle „L 17b“, frühestens Mitte Jänner.
 4. **Mitarbeiterprämie 2026.** Laut L 17a gehört sie nicht zu den Sonderzahlungen in Kennzahl 351. Die App fragt allgemein nach „Bonus“ und erwähnt das nicht.
 5. **Das Wort „Gratifikation“.** Es ist im Arbeitsland üblich und steht im L 17a, in der App kommt es nicht vor.

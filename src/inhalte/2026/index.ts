@@ -12,6 +12,7 @@ import { grundbegriffe } from './grundbegriffe';
 import { grundwissen } from './grundwissen';
 import {
   chKrankenversicherung,
+  grenzAbsetzbetraege,
   grenzFamilie,
   grenzHomeoffice,
   grenzJobende,
@@ -20,6 +21,7 @@ import {
 import {
   grenzArbeitsweg,
   grenzAusgaben,
+  grenzGewerkschaft,
   grenzKvBeitraege,
   grenzPensionskasse,
 } from './grenzgaenger/auspendlerAusgaben';
@@ -73,9 +75,11 @@ export const fragebogen2026: Fragebogen = {
     grenzArbeitsweg,
     grenzHomeoffice,
     grenzAusgaben,
+    grenzGewerkschaft,
     grenzKvBeitraege,
     grenzPensionskasse,
     grenzFamilie,
+    grenzAbsetzbetraege,
     grenzJobende,
     cLiLohnsteuer,
     cChVeranlagung,

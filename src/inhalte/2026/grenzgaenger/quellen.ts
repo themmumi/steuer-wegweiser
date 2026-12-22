@@ -9,6 +9,9 @@ export const ABGLEICH = '2026-12-13';
 /** Texte zur Steuer der Einpendler aus Liechtenstein, am 21.12.2026 neu gelesen. */
 export const ABGLEICH_C_LI = '2026-12-21';
 
+/** Familie und Gewerkschaft bei Lohn aus dem Ausland, am 22.12.2026 gelesen. */
+export const ABGLEICH_FAMILIE = '2026-12-22';
+
 /** Wohnen in Österreich, arbeiten in Liechtenstein oder der Schweiz. */
 export const AUSPENDLER: readonly Pfad[] = ['B-LI', 'B-CH'];
 /** Wohnen in Liechtenstein oder der Schweiz, arbeiten in Österreich. */
@@ -70,9 +73,15 @@ export const LSTR: Quelle = {
   titel: 'Finanzministerium: Lohnsteuerrichtlinien 2002',
   url: 'https://findok.bmf.gv.at/findok/iwg/19/19974/19974.26.pdf',
 };
+/** Fassung für 2026 (bis 31.12.2026). Ab 2027 gilt eine neue: NOR40279888. */
 export const ESTG_16: Quelle = {
   titel: 'RIS: Einkommensteuergesetz § 16 (Werbungskosten)',
-  url: 'https://ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279888/NOR40279888.pdf',
+  url: 'https://ris.bka.gv.at/Dokumente/Bundesnormen/NOR40274823/NOR40274823.pdf',
+};
+/** Fassung für 2026 (bis 31.12.2026). Ab 2027 gilt eine neue: NOR40279911. */
+export const ESTG_33: Quelle = {
+  titel: 'RIS: Einkommensteuergesetz § 33 (Absetzbeträge)',
+  url: 'https://ris.bka.gv.at/eli/bgbl/1988/400/P33/NOR40279893',
 };
 export const ESTG_45: Quelle = {
   titel: 'RIS: Einkommensteuergesetz § 45 (Vorauszahlungen)',

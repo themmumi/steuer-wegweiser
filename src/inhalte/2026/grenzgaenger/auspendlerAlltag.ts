@@ -1,8 +1,9 @@
 import type { Thema } from '@/fragebogen/typen';
 
-import { AUSFUELLHILFE_L2, FORMULAR_STAND } from '../formular';
+import { AUSFUELLHILFE_L2, FORMULAR_L1, FORMULAR_STAND } from '../formular';
 import {
   ABGLEICH,
+  ABGLEICH_FAMILIE,
   AHV_LI,
   AMS,
   AUSPENDLER,
@@ -11,12 +12,14 @@ import {
   BSV_FAMILIE,
   BSV_TELEARBEIT,
   DBA_LI,
+  ESTG_33,
   ESTG_45,
   KMU_HOMEOFFICE,
   L17,
   LLV_KV,
   LLV_TELEARBEIT,
   LLV_U1,
+  LSTR,
   OEGK,
   OE_FAMILIE,
   SG_KV,
@@ -138,7 +141,9 @@ export const grenzFamilie: Thema = {
   imFormular: {
     stand: FORMULAR_STAND,
     felder: [],
-    beilagen: ['L 1k – für den Familienbonus Plus; für jedes Kind eine eigene Beilage'],
+    beilagen: [
+      'L 1k – für den Familienbonus Plus und den Unterhaltsabsetzbetrag; für jedes Kind eine eigene Beilage',
+    ],
     hinweise: [
       'Die Ausgleichszahlung steht nicht in der Steuererklärung. Dafür gibt es das eigene Formular Beih38.',
     ],
@@ -148,6 +153,69 @@ export const grenzFamilie: Thema = {
   quellen: [OE_FAMILIE, BKA_FAMILIE, AHV_LI, BSV_FAMILIE, STEUERBUCH],
   geprueftAm: null,
   quellenAbgleichAm: ABGLEICH,
+};
+
+export const grenzAbsetzbetraege: Thema = {
+  id: 'grenz-absetzbetraege',
+  titel: 'Absetzbeträge für Familien',
+  pfade: AUSPENDLER,
+  fragen: [
+    {
+      id: 'grenz-absetzbetraege.unterhalt',
+      text: 'Haben Sie 2026 Unterhalt für ein Kind gezahlt, das nicht bei Ihnen wohnt?',
+      erklaerung: {
+        begriff: 'Unterhalt bei Arbeit im Ausland',
+        text: 'Gemeint sind regelmäßige Zahlungen für ein Kind, das in einem anderen Haushalt lebt. Viele sagen dazu „Alimente“.',
+      },
+    },
+  ],
+  relevantWenn: [
+    [{ frageId: 'grenz-familie.kind', antworten: ['ja'] }],
+    [{ frageId: 'grenz-absetzbetraege.unterhalt', antworten: ['ja'] }],
+  ],
+  kurzGesagt:
+    'Die österreichischen Absetzbeträge für Familien können auch bei Lohn aus dem Ausland in Frage kommen. Kinderzulage aus dem Ausland allein reicht für Alleinverdienende und Alleinerziehende aber nicht.',
+  erklaerung: [
+    'Ein Absetzbetrag wird direkt von der Steuer abgezogen. Diese Absetzbeträge setzen voraus, dass man in Österreich unbeschränkt steuerpflichtig ist. Das ist man grundsätzlich, wenn man hier wohnt.',
+    'Der Alleinverdienerabsetzbetrag ist für Personen mit mindestens einem Kind gedacht, die mehr als sechs Monate im Jahr verheiratet sind oder in einer Partnerschaft leben. Die Partnerin oder der Partner darf nur wenig verdienen und muss grundsätzlich auch in Österreich unbeschränkt steuerpflichtig sein.',
+    'Der Alleinerzieherabsetzbetrag ist für Personen gedacht, die mit mindestens einem Kind mehr als sechs Monate im Jahr nicht mit einer Partnerin oder einem Partner zusammenleben.',
+    'Für beide muss mehr als sechs Monate lang Anspruch auf österreichische Familienbeihilfe bestehen. Laut Lohnsteuerrichtlinien reicht es, wenn der Anspruch dem Grunde nach besteht, etwa wenn wegen der Regeln zwischen den Staaten zuerst das andere Land zuständig ist. Familienleistungen aus dem Ausland allein reichen nicht.',
+    'Der Unterhaltsabsetzbetrag ist für Personen gedacht, die für ein Kind in einem anderen Haushalt den gesetzlichen Unterhalt zahlen. Das Kind muss in der EU, im EWR oder in der Schweiz leben; Liechtenstein gehört zum EWR. Weder man selbst noch die Partnerin oder der Partner im selben Haushalt darf für dieses Kind Familienbeihilfe bekommen.',
+    'Zum Familienbonus Plus steht mehr beim Thema „Kinder bei Arbeit im Ausland“.',
+  ],
+  belege: [
+    'Name, Geburtsdatum und Sozialversicherungsnummer des Kindes',
+    'Bescheid oder Mitteilung über Familienbeihilfe oder Ausgleichszahlung in Österreich',
+    'Nachweis über das Einkommen der Partnerin oder des Partners',
+    'Bei Unterhalt: Zahlungsnachweise und die Vereinbarung oder der Beschluss über die Höhe',
+  ],
+  imFormular: {
+    stand: FORMULAR_STAND,
+    felder: [
+      {
+        punkt: '5.1.1',
+        bezeichnung:
+          'Alleinverdienerabsetzbetrag wird beantragt und ich erkläre, dass mein*e Partner*in diesen nicht in Anspruch nimmt.',
+      },
+      { punkt: '5.1.2', bezeichnung: 'Alleinerzieherabsetzbetrag wird beantragt.' },
+      {
+        punkt: '5.1.3',
+        bezeichnung:
+          'Anzahl der Kinder, für die ich oder mein*e Partner*in für mindestens sieben Monate die Familienbeihilfe bezogen habe/hat',
+      },
+    ],
+    beilagen: [
+      'L 1k – für den Familienbonus Plus und den Unterhaltsabsetzbetrag; für jedes Kind eine eigene Beilage',
+    ],
+    hinweise: [
+      'Das Formular fragt bei Punkt 5.1.3 nach bezogener Familienbeihilfe. Wie das zu verstehen ist, wenn nur im Ausland Kinderzulage ausgezahlt wurde, sagt das Formular nicht. Das muss man für den eigenen Fall mit dem Finanzamt klären.',
+    ],
+    quellen: [FORMULAR_L1, AUSFUELLHILFE_L2],
+  },
+  finanzOnline: null,
+  quellen: [LSTR, ESTG_33, STEUERBUCH],
+  geprueftAm: null,
+  quellenAbgleichAm: ABGLEICH_FAMILIE,
 };
 
 export const grenzHomeoffice: Thema = {

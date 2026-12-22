@@ -1,12 +1,14 @@
 import type { FormularHinweis, Thema } from '@/fragebogen/typen';
 
-import { AUSFUELLHILFE_L2, FORMULAR_STAND } from '../formular';
+import { AUSFUELLHILFE_L2, FORMULAR_STAND, KENNZAHLEN_LISTE_2026 } from '../formular';
 import {
   ABGLEICH,
+  ABGLEICH_FAMILIE,
   AUSPENDLER,
   ESTG_16,
   L17,
   L17A,
+  L1I_2025,
   LSTR,
   STAND_L17,
   STAND_L1I,
@@ -149,6 +151,57 @@ export const grenzAusgaben: Thema = {
   ],
   geprueftAm: null,
   quellenAbgleichAm: ABGLEICH,
+};
+
+export const grenzGewerkschaft: Thema = {
+  id: 'grenz-gewerkschaft',
+  titel: 'Gewerkschaft bei Arbeit im Ausland',
+  pfade: AUSPENDLER,
+  fragen: [
+    {
+      id: 'grenz-gewerkschaft.gezahlt',
+      text: 'Haben Sie 2026 Beiträge an eine Gewerkschaft oder einen Berufsverband gezahlt?',
+      erklaerung: {
+        begriff: 'Berufsverband',
+        text: 'Das ist ein Verein, der die beruflichen Interessen seiner Mitglieder vertritt. Auch eine Gewerkschaft gehört dazu.',
+      },
+    },
+  ],
+  relevantWenn: [[{ frageId: 'grenz-gewerkschaft.gezahlt', antworten: ['ja'] }]],
+  kurzGesagt:
+    'Beiträge an eine Gewerkschaft können zu den Werbungskosten gehören. Hängen sie mit dem Lohn aus dem Ausland zusammen, stehen sie in der Beilage L 1i und nicht im Formular L 1.',
+  erklaerung: [
+    'Beiträge für die freiwillige Mitgliedschaft bei Gewerkschaften und Berufsverbänden nennt das Einkommensteuergesetz bei den Werbungskosten.',
+    'Dafür gibt es zwei Bedingungen: Der Verband muss sich ausschließlich oder überwiegend um die beruflichen Interessen seiner Mitglieder kümmern. Und der Beitrag muss angemessen und in den Statuten festgesetzt sein.',
+    'Diese Beiträge werden nicht auf den Pauschalbetrag für Werbungskosten angerechnet. Sie können sich also zusätzlich auswirken.',
+    'Hat man den Beitrag selbst bezahlt, wird er laut Lohnsteuerrichtlinien in der Veranlagung berücksichtigt.',
+    'Werbungskosten, die mit dem Lohn aus dem Ausland zusammenhängen, gehören in die Beilage L 1i. Sie dürfen nicht zusätzlich im Formular L 1 stehen.',
+    'Ob Beiträge an einen Verband in Liechtenstein oder der Schweiz genauso behandelt werden, sagen die gelesenen amtlichen Unterlagen nicht ausdrücklich. Das gilt auch für Beiträge, die der Arbeitgeber dort wegen eines Gesamtarbeitsvertrags vom Lohn abzieht. Das muss man für den eigenen Fall mit dem Finanzamt oder einer Steuerberatung klären.',
+  ],
+  belege: [
+    'Jahresbestätigung oder Zahlungsbelege der Gewerkschaft oder des Berufsverbands',
+    'Lohnabrechnungen, wenn der Beitrag vom Lohn abgezogen wurde',
+  ],
+  imFormular: {
+    stand: STAND_L1I,
+    felder: [
+      {
+        punkt: '2.2.3',
+        kennzahl: '154',
+        bezeichnung:
+          'Werbungskosten betreffend Auslandseinkünfte ohne Anrechnung auf das Werbungskostenpauschale, die im Formular L 17 nicht berücksichtigt wurden',
+      },
+    ],
+    beilagen: [],
+    hinweise: [
+      'Punkt 2.2 gilt laut Formular für Einkünfte mit Lohnausweis (Formular L 17). Ohne L 17 gilt Punkt 2.1: Dort stehen die Einnahmen abzüglich der Werbungskosten.',
+    ],
+    quellen: [L1I_2025, KENNZAHLEN_LISTE_2026],
+  },
+  finanzOnline: null,
+  quellen: [ESTG_16, LSTR, L1I_2025],
+  geprueftAm: null,
+  quellenAbgleichAm: ABGLEICH_FAMILIE,
 };
 
 export const grenzKvBeitraege: Thema = {

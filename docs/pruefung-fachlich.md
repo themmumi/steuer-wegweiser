@@ -114,6 +114,8 @@ Hier sind die Quellen uneinheitlich, fehlen oder reichen nicht. Die App formulie
 8. **Einpendler: Versicherungspflicht im Wohnland.** Besteht sie neben der österreichischen Versicherung?
 9. **Arbeitslosigkeit nach Arbeit in Liechtenstein.** Wie läuft das Abkommen BGBl. 1982/76 mit seiner Sonderregel für Grenzgänger beim AMS ab?
 10. **Steueranzahlung durch den Arbeitgeber in Liechtenstein.** Das Beiblatt zum Lohnausweis hat dafür ein Feld. Wie kommt der Betrag zum österreichischen Finanzamt?
+11. **Gewerkschaft im Arbeitsland** (neu 22.12.2026). Zählen Beiträge an einen Verband in Liechtenstein oder der Schweiz nach § 16 Abs. 1 Z 3 lit. b EStG? Und Beiträge, die der Arbeitgeber wegen eines Gesamtarbeitsvertrags abzieht? Das Gesetz nennt kein Land, bestätigt es aber auch nicht.
+12. **Punkt 5.1.3 im L 1 bei Kinderzulage nur aus dem Ausland** (neu 22.12.2026). Laut Lohnsteuerrichtlinien Rz 771b reicht ein Anspruch auf österreichische Familienbeihilfe dem Grunde nach. Formular und Ausfüllhilfe L 2 fragen aber nach „bezogener“ Familienbeihilfe für mindestens sieben Monate. Was gilt beim Ausfüllen?
 
 Noch keine Frage, aber zu beobachten: Das Änderungsprotokoll zum Abkommen mit der Schweiz ist seit 30.7.2026 unterzeichnet. Das Finanzministerium rechnet mit dem Inkrafttreten am 1.1.2028.
 
@@ -167,6 +169,21 @@ Geschlossen wurden die Lücken 1, 3, 4 und 5 aus `AUDIT.md`, Abschnitt 2. Belege
 - **Umrechnung in Euro:** laut L 17a zum Kurs des Zahlungstages; Kurstabelle „L 17b“ frühestens Mitte Jänner des Folgejahres. Den Abschlag von 1,5 % für Gebühren nennt die App bewusst nicht, weil er eine Wahlmöglichkeit ist.
 
 **Bitte fachlich ansehen:** ob die Mitarbeiterprämie bei Lohn aus Liechtenstein oder der Schweiz überhaupt vorkommt, und ob der Hinweis zu Punkt 2.1 für Grenzgänger mit zwölf Monatslöhnen so verständlich ist.
+
+## Nachtrag 22.12.2026: Lücken bei Arbeit über die Grenze, Block 2
+
+Geschlossen wurde Lücke 2 aus `AUDIT.md`, Abschnitt 2, mit zwei neuen Themen. Gelesen: Lohnsteuerrichtlinien 2002 (Fassung vom 18.12.2025), Steuerbuch 2026, § 16 EStG (Fassung bis 31.12.2026), § 33 EStG (Fassung 30.7. bis 31.12.2026, sinngemäß über eine Zusammenfassung), L 1 und L 2 für 2026, L 1i und L 1k für 2025, Kennzahlenliste 2026.
+
+- **„Absetzbeträge für Familien“:**
+  - Alleinverdiener- und Alleinerzieherabsetzbetrag brauchen unbeschränkte Steuerpflicht (Rz 14, 772a) und mehr als sechs Monate Anspruch auf österreichische Familienbeihilfe. Der Anspruch dem Grunde nach reicht, der Bezug ausländischer Familienbeihilfe allein nicht (Rz 771b).
+  - Unterhaltsabsetzbetrag: Kind in EU, EWR oder Schweiz, nicht im eigenen Haushalt, keine Familienbeihilfe dafür (Rz 795, 796).
+  - Sonderfall nicht in der App: Partnerin oder Partner wohnt im Ausland (Rz 772b, 772c).
+- **„Gewerkschaft bei Arbeit im Ausland“:**
+  - Freiwillige Beiträge an Berufsverbände sind Werbungskosten, wenn die zwei Bedingungen aus § 16 Abs. 1 Z 3 lit. b erfüllt sind; ohne Anrechnung auf den Pauschalbetrag (Rz 241).
+  - Formularstelle: L 1i, Punkt 2.2.3, Kennzahl 154. Die Kennzahl steht gleich in der Liste für 2026, der Punkt nur im L 1i für 2025; deshalb markiert. **Das ist aus der Feldbezeichnung abgeleitet;** keine Unterlage nennt dort ausdrücklich Gewerkschaftsbeiträge.
+- **Quelle berichtigt:** Der Link zu § 16 EStG führte auf die Fassung ab 1.1.2027. Jetzt steht dort die Fassung für 2026; die zitierten Stellen sind in beiden gleich.
+
+**Bitte fachlich ansehen:** die Fragen 11 und 12 oben und die Zuordnung zur Kennzahl 154.
 
 ## Grenzen – das kann nur eine Fachperson klären
 
