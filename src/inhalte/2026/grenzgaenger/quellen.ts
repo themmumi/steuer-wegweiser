@@ -57,6 +57,11 @@ export const L17A: Quelle = {
   titel: 'Finanzministerium: Ausfüllhilfe L 17a für 2026',
   url: 'https://formulare.bmf.gv.at/service/formulare/inter-Steuern/pdfd/2026/L17a.pdf',
 };
+/** Das L 1i für 2025, solange das für 2026 nicht erschienen ist. Gelesen am 21.12.2026. */
+export const L1I_2025: Quelle = {
+  titel: 'Finanzministerium: Beilage L 1i für 2025',
+  url: 'https://formulare.bmf.gv.at/service/formulare/inter-Steuern/pdfs/2025/L1i.pdf?open=download',
+};
 export const E9: Quelle = {
   titel: 'Finanzministerium: Formular E 9',
   url: 'https://formulare.bmf.gv.at/service/formulare/inter-Steuern/pdfd/9999/E9.pdf',

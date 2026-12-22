@@ -157,6 +157,17 @@ Noch keine Frage, aber zu beobachten: Das Änderungsprotokoll zum Abkommen mit d
 
 **Noch offen:** Sobald das L 1i für 2026 erscheint, die Punkte abgleichen und `STAND_L1I` umstellen.
 
+## Nachtrag 21.12.2026 (Nacht): Lücken bei Arbeit über die Grenze, Block 1
+
+Geschlossen wurden die Lücken 1, 3, 4 und 5 aus `AUDIT.md`, Abschnitt 2. Belege: Formular L 17 für 2026 (Version vom 06.07.2026), Ausfüllhilfe L 17a für 2026 (Version vom 30.09.2026) und Beilage L 1i für 2025 (Version vom 02.06.2025), alle wörtlich gelesen.
+
+- **Lohn ohne L 17** (Thema „Steuererklärung in Österreich“): neu Punkt 2.1.1, Kennzahl 359 aus dem L 1i, mit dem Hinweis aus Fußnote 8: Punkt 2.1 nur ohne L 17, Einkünfte mit Sonderzahlungen gehören in ein L 17. Weil das L 1i für 2026 fehlt, bleibt es als „Stand 2025“ markiert.
+- **Gratifikation, Bonus, Prämien** (Thema „13. Lohn, 14. Lohn und Bonus“): laut L 17a, Punkt 4.3, sonstige Bezüge. Das Wort „Gratifikation“ steht jetzt in der Erklärung der Frage.
+- **Mitarbeiterprämie 2026:** eigener Punkt 4.12 im L 17, laut L 17a nicht in Kennzahl 351; steuerfrei bis 500 Euro, wenn zusätzlich und bisher nicht üblich (L 17a, Punkt 4.12).
+- **Umrechnung in Euro:** laut L 17a zum Kurs des Zahlungstages; Kurstabelle „L 17b“ frühestens Mitte Jänner des Folgejahres. Den Abschlag von 1,5 % für Gebühren nennt die App bewusst nicht, weil er eine Wahlmöglichkeit ist.
+
+**Bitte fachlich ansehen:** ob die Mitarbeiterprämie bei Lohn aus Liechtenstein oder der Schweiz überhaupt vorkommt, und ob der Hinweis zu Punkt 2.1 für Grenzgänger mit zwölf Monatslöhnen so verständlich ist.
+
 ## Grenzen – das kann nur eine Fachperson klären
 
 - **Gilt alles so für das Steuerjahr 2026?** Die meisten Seiten tragen den Stand 1. Jänner 2026. Ausnahmen: die Spenden-Seite (1. Jänner 2025), die Seiten zu Pendlerrechner, Pflichtveranlagung, FinanzOnline-Zugang und ID Austria (kein Datum).

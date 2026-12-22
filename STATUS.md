@@ -11,10 +11,11 @@ Wird am Ende jeder Sitzung aktualisiert. Hier stehen nur die neueste Übergabe u
   - L 1ab (Krankheit): alle drei Felder für 2026 belegt, Markierung entfernt.
   - L 1i: Kennzahlen 544, 187, 154, 377 gleich, die Punkte des Formulars aber nicht belegt; bleibt als „Stand 2025“ markiert.
   - Nachtrag in `docs/pruefung-fachlich.md`.
-- Geprüft: 249 Tests, Typprüfung und Lint fehlerfrei. Nur lokal, nicht gepusht.
+- **A2, Block 1 fertig** (nur lokal): Bei Arbeit über die Grenze stehen jetzt Lohn ohne L 17 (L 1i, Punkt 2.1.1, Kennzahl 359, markiert), Gratifikation, Mitarbeiterprämie 2026 (L 17, Punkt 4.12) und die Umrechnung in Euro (Kurstabelle L 17b). Belegt mit L 17 und L 17a für 2026 und L 1i für 2025; Nachtrag in `docs/pruefung-fachlich.md`.
+- Geprüft: 249 Tests, Typprüfung und Lint fehlerfrei. **Online** seit 21.12.2026 als `fb1841f` auf `origin/main`; der Web-Neubau lief durch.
 
 ### Commits
-- `f448c0e` Projektplan · `8593554` L 1ab über Kennzahlenliste 2026
+- `f448c0e` Projektplan · `8593554` L 1ab über Kennzahlenliste 2026 · `72da057` A2 Block 1 (nicht gepusht)
 
 ### Entscheidungen
 - Die Kennzahlenliste des BMF (Unterlage für Software-Hersteller) gilt als Beleg für Kennzahlen und Feldnamen, nicht für Punktnummern des Papierformulars.
@@ -26,14 +27,14 @@ Wird am Ende jeder Sitzung aktualisiert. Hier stehen nur die neueste Übergabe u
 - Weiter offen: Vorwahlen der Anlaufstellen, Gerätetests (Vorlesen, PDF, Erinnerungen, Dunkelmodus), zehn Fachfragen, `npm audit`, Web-Build ohne Tests, kleine Schwächen beim Speichern und Löschen, `/weiter` mit `HANDOFF.md`.
 
 ### Wartet auf den Nutzer
-1. Push der beiden Commits freigeben.
-2. St. Gallen am Handy prüfen.
-3. Geldfrage klären (Fahrplan B1), dann Name, Kontakt, Fachperson und Anwalt.
-4. Weiter offen: Web-Fassung am Handy, `docs/intern/` sichern, Verschlüsselung.
+1. St. Gallen am Handy prüfen.
+2. Geldfrage klären (Fahrplan B1), dann Name, Kontakt, Fachperson und Anwalt.
+3. Weiter offen: Web-Fassung am Handy, `docs/intern/` sichern, Verschlüsselung.
 
 ### Nächste Schritte (Empfehlung)
-1. Fahrplan A2: Lücken bei Grenzgängern schließen (`AUDIT.md`, Nr. 3).
+1. A2, Block 2: Familie und Gewerkschaft bei Lohn aus dem Ausland belegen (`AUDIT.md`, Abschnitt 2, Lücke 2). Braucht eigene Recherche (Lohnsteuerrichtlinien, Steuerbuch); was nicht belegbar ist, als Fachfrage festhalten.
 2. Oder A3: Fehler beim Speichern und Löschen melden (klein, `AUDIT.md`, Nr. 5).
+3. Ab Mitte Jänner: Kurstabelle L 17b für 2026 suchen und als Quelle beim Thema „13. Lohn, 14. Lohn und Bonus“ ergänzen.
 
 ### Kniff
 - BMF-Formulare: Formulare unter `.../pdfs/<Jahr>/<Name>.pdf?open=download`, Ausfüllhilfen unter `.../pdfd/<Jahr>/<Name>.pdf`. Die Kennzahlenlisten stehen auf der BMF-Seite „Datenstrom Arbeitnehmer/innenveranlagung“.

@@ -13,6 +13,7 @@ import {
   ESTG_45,
   L17,
   L17A,
+  L1I_2025,
   LLV_BEIBLATT,
   SG_QUELLENSTEUER,
   SG_VERANLAGUNG,
@@ -76,6 +77,12 @@ export const grenzErklaerung: Thema = {
           'in einem Land tätig, für welches das Doppelbesteuerungsabkommen die Anrechnungsmethode vorsieht',
       },
       {
+        punkt: '2.1.1',
+        kennzahl: '359',
+        bezeichnung:
+          'Einkünfte ohne Ausgaben für ergonomisch geeignetes Mobiliar für Telearbeit (Einnahmen abzüglich Werbungskosten ohne Kennzahl 158)',
+      },
+      {
         punkt: '2.2.1',
         bezeichnung: 'Anzahl der Lohnausweise/Lohnbescheinigungen (Formular L 17)',
       },
@@ -83,9 +90,10 @@ export const grenzErklaerung: Thema = {
     beilagen: ['L 17 – Lohnausweis für Lohn aus dem Ausland'],
     hinweise: [
       'Das L 1i ist eine Beilage zum Formular L 1.',
+      'Punkt 2.1 gilt laut Formular für Einkünfte ohne Lohnausweis, also wenn kein Formular L 17 vorhanden ist. Einkünfte mit Sonderzahlungen müssen laut Formular in einem L 17 stehen; dann gilt Punkt 2.2.',
       'Hat der Arbeitgeber das L 17 elektronisch übermittelt, ist laut Steuerbuch kein weiteres nötig, wenn die Angaben richtig sind.',
     ],
-    quellen: [STEUERBUCH],
+    quellen: [STEUERBUCH, L1I_2025],
   },
   finanzOnline: null,
   quellen: [BMF_VERANLAGUNG, BMF_AUSLAND, STEUERBUCH],
@@ -207,7 +215,7 @@ export const grenzSonderzahlungen: Thema = {
       text: 'Haben Sie 2026 neben den zwölf Monatslöhnen einen 13. oder 14. Lohn oder einen Bonus bekommen?',
       erklaerung: {
         begriff: 'Sonderzahlungen',
-        text: 'Das sind Zahlungen, die zusätzlich zum Monatslohn kommen, zum Beispiel Weihnachtsgeld, Urlaubsgeld oder ein 13. Monatslohn.',
+        text: 'Das sind Zahlungen, die zusätzlich zum Monatslohn kommen, zum Beispiel Weihnachtsgeld, Urlaubsgeld, eine Gratifikation oder ein 13. Monatslohn.',
       },
     },
   ],
@@ -219,7 +227,9 @@ export const grenzSonderzahlungen: Thema = {
     'Wer 13 oder 14 Monatslöhne bekommen hat, muss laut Steuerbuch jedenfalls das Formular L 17 einreichen.',
     'Ohne vollständig ausgefülltes Formular L 17 berücksichtigt das Finanzamt weder den begünstigten Steuersatz noch die im Ausland abgezogene Steuer.',
     'Das L 17 soll grundsätzlich der Arbeitgeber elektronisch übermitteln. Dann braucht man kein weiteres beizulegen, wenn die Angaben richtig sind.',
-    'Im L 17 stehen alle Beträge in Euro. Wie man umrechnet, steht in der Ausfüllhilfe L 17a.',
+    'Laut Ausfüllhilfe L 17a gehören Gratifikationen, Bonusse und Prämien, die nicht monatlich laufend gezahlt werden, zu den sonstigen Bezügen.',
+    'Eine Mitarbeiterprämie für 2026 hat im L 17 einen eigenen Punkt und gehört laut L 17a nicht zu den sonstigen Bezügen. Laut L 17a ist sie bis 500 Euro im Jahr steuerfrei, wenn es eine zusätzliche Zahlung ist, die bisher üblicherweise nicht gewährt wurde.',
+    'Im L 17 stehen alle Beträge in Euro. Laut L 17a wird grundsätzlich zum Kurs des Zahlungstages umgerechnet. Das Finanzministerium veröffentlicht jedes Jahr eine Kurstabelle „L 17b“, frühestens Mitte Jänner des folgenden Jahres.',
   ],
   belege: [
     'Lohnausweis, auf dem der 13. oder 14. Lohn getrennt steht',
@@ -234,6 +244,11 @@ export const grenzSonderzahlungen: Thema = {
         kennzahl: '351',
         bezeichnung:
           'Sonstige Bezüge, die neben dem laufenden Arbeitslohn nicht monatlich gewährt werden',
+      },
+      {
+        punkt: '4.12',
+        bezeichnung:
+          'Mitarbeiterprämie gemäß § 124b Z 478 lit. f EStG 1988, wenn es sich dabei um eine zusätzliche Zahlung handelt, die üblicherweise bisher nicht gewährt wurde (Gesamtbetrag)',
       },
       {
         punkt: '5.2',
