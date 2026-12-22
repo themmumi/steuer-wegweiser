@@ -6,6 +6,8 @@ export const einkommen: Thema = {
   fragen: [
     {
       id: 'einkommen.gering',
+      warum: 'Auch ohne Lohnsteuer kann es unter Umständen eine Gutschrift geben.',
+      nurArbeitInOesterreich: true,
       text: 'Haben Sie 2026 so wenig verdient, dass Ihnen keine Lohnsteuer abgezogen wurde – zum Beispiel in der Lehre, in Teilzeit oder bei einem Ferialjob?',
       erklaerung: {
         begriff: 'Lohnsteuer',

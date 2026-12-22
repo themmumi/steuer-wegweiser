@@ -38,6 +38,8 @@ export const liKrankenversicherung: Thema = {
   fragen: [
     {
       id: 'li-krankenversicherung.offen',
+      warum:
+        'Für den Antrag auf Befreiung gibt es eine kurze Frist. Die App zeigt dann, welche Wege es gibt.',
       text: 'Müssen Sie für die Arbeit in Liechtenstein noch klären, in welchem Land Sie krankenversichert sind?',
       erklaerung: {
         begriff: 'Befreiung von der Krankenversicherung',
@@ -77,6 +79,7 @@ export const chKrankenversicherung: Thema = {
   fragen: [
     {
       id: 'ch-krankenversicherung.offen',
+      warum: 'Für die Wahl gibt es eine kurze Frist. Die App zeigt dann, welche Wege es gibt.',
       text: 'Müssen Sie für die Arbeit in der Schweiz noch klären, in welchem Land Sie krankenversichert sind?',
       erklaerung: {
         begriff: 'Optionsrecht',
@@ -115,6 +118,8 @@ export const grenzFamilie: Thema = {
   fragen: [
     {
       id: 'grenz-familie.kind',
+      warum:
+        'Mit Kindern stellt sich die Frage, welches Land für das Geld für Kinder zuerst zuständig ist.',
       text: 'Haben Sie ein Kind, für das es 2026 Familienbeihilfe oder Kinderzulage gab oder geben könnte?',
       erklaerung: {
         begriff: 'Kinderzulage',
@@ -162,6 +167,7 @@ export const grenzAbsetzbetraege: Thema = {
   fragen: [
     {
       id: 'grenz-absetzbetraege.unterhalt',
+      warum: 'Bei Unterhalt für ein Kind könnte ein Absetzbetrag in Frage kommen.',
       text: 'Haben Sie 2026 Unterhalt für ein Kind gezahlt, das nicht bei Ihnen wohnt?',
       erklaerung: {
         begriff: 'Unterhalt bei Arbeit im Ausland',
@@ -226,6 +232,8 @@ export const grenzHomeoffice: Thema = {
   fragen: [
     {
       id: 'grenz-homeoffice.tage',
+      warum:
+        'Homeoffice kann ändern, welches Land für Steuer und Sozialversicherung zuständig ist.',
       text: 'Arbeiten Sie für Ihren Arbeitgeber im Ausland manchmal von zu Hause in Österreich aus?',
       erklaerung: {
         begriff: 'Homeoffice über die Grenze',
@@ -271,6 +279,7 @@ export const grenzJobende: Thema = {
   fragen: [
     {
       id: 'grenz-jobende.ende',
+      warum: 'Wer danach Arbeitslosengeld beantragt, braucht eine Bestätigung aus dem Arbeitsland.',
       text: 'Hat Ihre Stelle in Liechtenstein oder der Schweiz 2026 geendet, oder endet sie bald?',
       erklaerung: {
         begriff: 'Formular PD U1',

@@ -8,6 +8,8 @@ import type { KurzCheckFrage } from '@/fragebogen/typen';
 export const kurzCheck: readonly KurzCheckFrage[] = [
   {
     id: 'kurzcheck.nebeneinkuenfte',
+    warum:
+      'Für solche Einnahmen gelten eigene Regeln, die diese App noch nicht erklärt. Sie weist dann darauf hin.',
     text: 'Hatten Sie 2026 neben Ihrem Lohn noch andere Einnahmen aus Arbeit – zum Beispiel aus selbstständiger Arbeit?',
     erklaerung: {
       begriff: 'Andere Einnahmen aus Arbeit',
@@ -18,12 +20,16 @@ export const kurzCheck: readonly KurzCheckFrage[] = [
   },
   {
     id: 'kurzcheck.vermietung',
+    warum:
+      'Für Mieteinnahmen gelten eigene Regeln, die diese App noch nicht erklärt. Sie weist dann darauf hin.',
     text: 'Haben Sie 2026 eine Wohnung, ein Haus oder ein Grundstück vermietet oder verpachtet?',
     hinweis:
       'Einnahmen aus Vermietung und Verpachtung erklärt diese App noch nicht. Dafür gelten eigene Regeln.',
   },
   {
     id: 'kurzcheck.pension',
+    warum:
+      'Die App ist für Arbeitnehmerinnen und Arbeitnehmer gemacht. Bei einer Pension weist sie auf Lücken hin.',
     text: 'Haben Sie 2026 eine Pension bekommen?',
     hinweis:
       'Diese App ist für Arbeitnehmerinnen und Arbeitnehmer gemacht. Was für Pensionen gilt, erklärt sie noch nicht.',

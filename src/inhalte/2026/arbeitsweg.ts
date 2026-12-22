@@ -8,6 +8,9 @@ export const arbeitsweg: Thema = {
   fragen: [
     {
       id: 'arbeitsweg.weit',
+      warum:
+        'Von der Länge des Weges hängt mit ab, ob das Pendlerpauschale in Frage kommen könnte.',
+      nurArbeitInOesterreich: true,
       text: 'Ist Ihr Weg von zu Hause zur Arbeit mindestens 20 Kilometer lang?',
       erklaerung: {
         begriff: 'Weg zur Arbeit',
@@ -16,6 +19,9 @@ export const arbeitsweg: Thema = {
     },
     {
       id: 'arbeitsweg.oeffis',
+      warum:
+        'Auch bei einem kürzeren Weg könnte das Pendlerpauschale in Frage kommen, wenn Bus und Bahn nicht zumutbar sind.',
+      nurArbeitInOesterreich: true,
       text: 'Ist es für Sie sehr schwierig oder unmöglich, mit Bus oder Bahn zur Arbeit zu fahren?',
       erklaerung: {
         begriff: 'Bus oder Bahn nicht zumutbar',

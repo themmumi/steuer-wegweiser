@@ -11,8 +11,9 @@ import { Hinweisbox } from '@/komponenten/Hinweisbox';
 import { Knopf } from '@/komponenten/Knopf';
 import { Schrifttext } from '@/komponenten/Schrifttext';
 import { fotosMoeglich } from '@/speicher/belegfotos';
+import { raeumeNebenbeiAuf } from '@/speicher/zwischendateien';
 
-type Meldung = 'kameraVerboten' | 'fehler' | null;
+type Meldung = 'kameraVerboten' | 'fehler' | 'nichtGeloescht' | null;
 
 /** Fotos von Belegen zu einem Thema: aufnehmen, aus den Fotos wählen, ansehen, löschen. */
 export default function BelegFotos() {
@@ -37,8 +38,13 @@ export default function BelegFotos() {
     if (ergebnis.canceled) {
       return;
     }
-    for (const foto of ergebnis.assets) {
-      await fotoHinzufuegen(thema!.id, foto.uri);
+    try {
+      for (const foto of ergebnis.assets) {
+        await fotoHinzufuegen(thema!.id, foto.uri);
+      }
+    } finally {
+      // Die Kopien aus Kamera und Fotoauswahl werden nicht mehr gebraucht.
+      raeumeNebenbeiAuf(['fotos']);
     }
   }
 
@@ -116,6 +122,12 @@ export default function BelegFotos() {
         </Hinweisbox>
       ) : null}
 
+      {meldung === 'nichtGeloescht' ? (
+        <Hinweisbox titel="Das hat nicht geklappt">
+          <Schrifttext>Das Foto konnte nicht gelöscht werden. Bitte noch einmal versuchen.</Schrifttext>
+        </Hinweisbox>
+      ) : null}
+
       {fotos.length === 0 ? (
         <Schrifttext gedaempft>Noch keine Fotos.</Schrifttext>
       ) : (
@@ -138,7 +150,7 @@ export default function BelegFotos() {
                 <Knopf
                   titel="Ja, Foto löschen"
                   onPress={() => {
-                    fotoLoeschen(thema.id, uri);
+                    setMeldung(fotoLoeschen(thema.id, uri) ? null : 'nichtGeloescht');
                     setLoeschenGefragt(null);
                   }}
                 />

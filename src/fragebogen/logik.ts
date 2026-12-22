@@ -17,20 +17,40 @@ import type {
  * Alle Funktionen sind frei von Nebenwirkungen und für sich testbar.
  */
 
+type Auswertung = {
+  /** Fragen, die nach den bisherigen Antworten eine Rolle spielen, in fester Reihenfolge. */
+  fragen: Frage[];
+  ids: ReadonlySet<string>;
+  /** Die Antworten samt denen, die aus einer früheren Frage übernommen sind. */
+  antworten: Antworten;
+  /** Fragen, deren Antwort übernommen ist; sie werden nicht gestellt. */
+  uebernommen: ReadonlySet<string>;
+};
+
+function werteAus(fragebogen: Fragebogen, gegeben: Antworten): Auswertung {
+  const fragen: Frage[] = [];
+  const ids = new Set<string>();
+  const uebernommen = new Set<string>();
+  const antworten: Partial<Record<string, Antwort>> = { ...gegeben };
+
+  for (const frage of fragebogen.themen.flatMap((t) => t.fragen)) {
+    if (frage.zeigeWenn && !istErfuellt(frage.zeigeWenn, antworten, ids)) {
+      continue;
+    }
+    if (frage.uebernimmt && istErfuellt(frage.uebernimmt, antworten, ids)) {
+      antworten[frage.id] = antworten[frage.uebernimmt.frageId];
+      uebernommen.add(frage.id);
+    }
+    fragen.push(frage);
+    ids.add(frage.id);
+  }
+  return { fragen, ids, antworten, uebernommen };
+}
+
 /** Alle Fragen, die nach den bisherigen Antworten gestellt werden, in fester Reihenfolge. */
 export function sichtbareFragen(fragebogen: Fragebogen, antworten: Antworten): Frage[] {
-  const sichtbar: Frage[] = [];
-  const sichtbareIds = new Set<string>();
-
-  for (const thema of fragebogen.themen) {
-    for (const frage of thema.fragen) {
-      if (!frage.zeigeWenn || istErfuellt(frage.zeigeWenn, antworten, sichtbareIds)) {
-        sichtbar.push(frage);
-        sichtbareIds.add(frage.id);
-      }
-    }
-  }
-  return sichtbar;
+  const { fragen, uebernommen } = werteAus(fragebogen, antworten);
+  return fragen.filter((f) => !uebernommen.has(f.id));
 }
 
 /** Die erste sichtbare Frage ohne Antwort; `null`, wenn alles beantwortet ist. */
@@ -51,11 +71,12 @@ export function fortschritt(
 
 /**
  * Entfernt Antworten auf Fragen, die nicht mehr gestellt werden –
- * etwa nachdem jemand eine frühere Antwort geändert hat.
+ * etwa nachdem jemand eine frühere Antwort geändert hat. Antworten auf Fragen, die nur wegen
+ * einer Übernahme entfallen, bleiben: Bei anderer Lage werden sie wieder gebraucht.
  */
 export function bereinigeAntworten(fragebogen: Fragebogen, antworten: Antworten): Antworten {
   const bereinigt: Partial<Record<string, NonNullable<Antworten[string]>>> = {};
-  for (const frage of [...fragebogen.kurzCheck, ...sichtbareFragen(fragebogen, antworten)]) {
+  for (const frage of [...fragebogen.kurzCheck, ...werteAus(fragebogen, antworten).fragen]) {
     const antwort = antworten[frage.id];
     if (antwort !== undefined) {
       bereinigt[frage.id] = antwort;
@@ -90,19 +111,24 @@ export function kurzCheckHinweise(
  * *könnte* – es ist keine Beurteilung des Einzelfalls.
  */
 export function ergebnis(fragebogen: Fragebogen, antworten: Antworten): ThemaErgebnis[] {
-  const sichtbareIds = new Set(sichtbareFragen(fragebogen, antworten).map((f) => f.id));
+  const { ids, antworten: wirksam } = werteAus(fragebogen, antworten);
 
   return fragebogen.themen.map((thema) => {
     const gruppen = thema.relevantWenn.map((gruppe) =>
-      schlechtester(gruppe.map((b) => bedingungStatus(b, antworten, sichtbareIds))),
+      schlechtester(gruppe.map((b) => bedingungStatus(b, wirksam, ids))),
     );
     return { thema, status: bester(gruppen) };
   });
 }
 
+type UebersichtFrage = Pick<
+  Frage,
+  'id' | 'text' | 'erklaerung' | 'warum' | 'nurArbeitInOesterreich'
+>;
+
 export type UebersichtGruppe = {
   titel: string;
-  fragen: { frage: Pick<Frage, 'id' | 'text' | 'erklaerung'>; antwort: Antwort | undefined }[];
+  fragen: { frage: UebersichtFrage; antwort: Antwort | undefined }[];
 };
 
 /**
@@ -114,7 +140,7 @@ export function antwortUebersicht(
   antworten: Antworten,
 ): UebersichtGruppe[] {
   const sichtbar = new Set(sichtbareFragen(fragebogen, antworten).map((f) => f.id));
-  const mitAntwort = (frage: Pick<Frage, 'id' | 'text' | 'erklaerung'>) => ({
+  const mitAntwort = (frage: UebersichtFrage) => ({
     frage,
     antwort: antworten[frage.id],
   });

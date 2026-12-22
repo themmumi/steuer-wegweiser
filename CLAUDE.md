@@ -31,6 +31,7 @@ Der neueste Abschnitt gilt vor allen älteren:
 npm run typecheck && npm run lint && npm test   # vor „fertig“ immer alle drei
 npx jest tests/Knopf.test.tsx                   # eine Testdatei
 npx jest -t "ruft onPress"                      # ein Test nach Name
+npm run quellen                                 # tote Quellen-Links suchen (auch monatlich auf GitHub)
 npx expo install <paket>                        # Pakete immer so; Entwicklungswerkzeuge danach nach devDependencies verschieben
 ```
 
@@ -56,11 +57,17 @@ npx expo install <paket>                        # Pakete immer so; Entwicklungsw
   - Kästen sind immer ein `Block` (Art über `ton`), antippbare Listen immer eine `Liste`,
     Zwischenüberschriften einer Seite ein `Abschnitt`. Keine eigenen Kästen bauen.
   - `VorleseKnopf` gehört auf jeden Lese-Bildschirm.
+  - `SpeicherHinweis` meldet über jeder Seite, wenn sich etwas nicht speichern ließ.
 - **`src/design/`:** alle Farben, Größen und Abstände. Keine solchen Werte direkt in Bildschirme schreiben.
 - **`src/fragebogen/`:**
   - `typen.ts` ist das Datenmodell.
   - `logik.ts`, `pruefung.ts`, `ausdruck.ts`, `begriffe.ts`, `hilfe.ts`, `pfade.ts`, `fristen.ts` und `zettel.ts` (Formular-Zettel) sind reine Funktionen ohne React.
-  - `zustand.tsx` ist die einzige Stelle, die `src/speicher/` aufruft.
+  - `zustand.tsx` ist die einzige Stelle, die Nutzerangaben speichert. Gespeichert wird immer über
+    `lege` (`src/speicher/ablage.ts`), nie mit verschlucktem Fehler.
+  - Der Fortschritt läuft über Lage, Kurz-Check und Fragen durch (`gesamtFortschritt` in `pfade.ts`).
+  - `uebernimmt` bei einer Frage übernimmt die Antwort einer früheren, wenn beide dasselbe bedeuten.
+    Fragen zu zwei verschiedenen Stellen (Weg, Homeoffice, Ausgaben) bleiben getrennt; dort sagt
+    `nurArbeitInOesterreich`, welche gemeint ist.
   - **Lage und Pfade:** Aus der Lage (Wohnland, Arbeitsland) leitet `pfade.ts` die Pfade ab:
     `A` (wohnen und arbeiten in Österreich), `B-LI`, `B-CH` (Grenzgänger), `C-LI`, `C-CH` (Einpendler).
   - Inhalte tragen optional `pfade`; ohne Angabe gelten sie nur für `A`.
@@ -79,11 +86,13 @@ npx expo install <paket>                        # Pakete immer so; Entwicklungsw
   - `grenzgaenger/`: alle Inhalte für Arbeit über die Grenze, mit eigenen Quellen-Konstanten in `quellen.ts`.
   - Themen (eine Datei pro Thema), Kurz-Check, Grundwissen, Grundbegriffe und Erinnerungen.
   - Die Belege zum Formular L 1 stehen in `formular.ts`.
+  - `ablauf.ts`: „So geht es weiter“ nach dem Ergebnis, ein Ablauf pro Lage, jeder Schritt mit `belegtIn`.
   - `src/inhalte/anlaufstellen.ts` enthält die Stellen für die Hilfe-Abfrage; `themenStellen` legt fest,
     welche Stellen bei einem bestimmten Thema statt der allgemeinen erscheinen.
   - `src/inhalte/lage.ts` enthält die Texte der Lage-Abfrage, `src/inhalte/quellen.ts` die erlaubten Quellen.
 - **`tests/`:**
   - `@/` verweist auf `src/`.
+  - `tests/ablauf.test.tsx` spielt den ganzen Weg auf den echten Bildschirmen durch, samt „Alles löschen“.
   - `tests/inhalte2026.test.ts` prüft die Inhaltsregeln unten und spielt die erfundenen Fälle aus `testdaten/faelle2026.ts` durch.
 - **`ios/` und `android/`:** werden erzeugt, nie von Hand bearbeiten.
 
@@ -116,6 +125,7 @@ npx expo install <paket>                        # Pakete immer so; Entwicklungsw
   - Ein Grundbegriff doppelt keinen Begriff einer Frage.
 - **Kein Versicherungsvergleich,** keine Produktnamen von Versicherungen, keine Vermittlung. Nur: welche Wege es gibt, welche Frist gilt, welche Stelle zuständig ist.
 - **Keine Rechner** für Steuer, Quellensteuer, Nachzahlung oder Prämien.
+- **„Warum fragen wir das?“:** Jede Frage hat `warum`: ein Satz ohne Betrag und ohne Anrede, der nichts sagt, was nicht im Thema steht.
 - **Lage-Abfrage:** Sie fragt nur und sagt nichts zur Steuer.
 - **Fristen:** Jede Frist braucht `belegtIn` auf einen Grundwissen-Text, der im selben Pfad gezeigt wird. Angezeigt wird sie in
   `grenzgaenger/fristen.tsx` als Orientierung mit zuständiger Stelle, nie als verbindlicher Termin. Ihre Erinnerung
@@ -152,7 +162,7 @@ npx expo install <paket>                        # Pakete immer so; Entwicklungsw
 
 - **Antworten auf Deutsch und kurz:** Ergebnis zuerst, wenige Punkte, dann ein Vorschlag für den nächsten Schritt. Keine Dateilisten oder Prüfprotokolle, außer auf Wunsch. Nach Werkzeug-Arbeit kurz zusammenfassen.
 - **Selbstständig arbeiten:** Kleine und technische Entscheidungen selbst treffen. Nur Wichtiges fragen. Muss der Nutzer selbst etwas tun, deutlich sagen und Schritt für Schritt hinführen.
-- **Eine Phase nach der anderen:** Bei Aufträgen mit mehreren Phasen nach jeder Phase committen, Stand festhalten und anhalten.
+- **Ein Plan, ein OK, dann durchbauen:** Für größere Schritte einen kurzen Gesamtplan zeigen und einmal freigeben lassen. Danach jeden Block testen und committen, ohne Zwischenfragen. Zwischendurch nur melden, was Recht, Geld, Daten oder die Richtung betrifft.
 - **Ein Ansatz statt mehrerer.** Subagenten nur für Paralleles.
 - **Commit, wenn ein vereinbarter Block fertig und getestet ist,** ohne Rückfrage und nicht nach jedem Einzelschritt. Nachrichten auf Deutsch.
   - Remote ist das öffentliche Repo `themmumi/steuer-wegweiser`. Pushen nur nach Rückfrage.
@@ -163,7 +173,7 @@ npx expo install <paket>                        # Pakete immer so; Entwicklungsw
   - `STATUS.md`, `CLAUDE.md` und `docs/` werden mit dem Push öffentlich: nichts Persönliches über den Nutzer hineinschreiben.
   - Die rechtliche Durchsicht liegt nur lokal in `docs/intern/` und wird nie committet.
   - Private Pfade gehören nach `CLAUDE.local.md` und `.claude/settings.local.json`, nie ins Repo.
-  - Jeder Push auf `main` baut die Web-Fassung neu (`.github/workflows/web.yml`):
+  - Jeder Push auf `main` baut die Web-Fassung neu, wenn Typprüfung, Lint und Tests dort grün sind (`.github/workflows/web.yml`):
     https://themmumi.github.io/steuer-wegweiser/
   - Den Commit-Autor nicht ändern, keine globale Git-Identität setzen.
 - **`STATUS.md` am Ende jeder Sitzung aktualisieren:** Stand, Geprüftes und offene Punkte.

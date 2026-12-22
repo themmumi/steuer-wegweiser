@@ -4,13 +4,14 @@ import { antwortUebersicht } from '@/fragebogen/logik';
 import { useFragebogen } from '@/fragebogen/zustand';
 import { Bildschirm } from '@/komponenten/Bildschirm';
 import { FrageAnsicht } from '@/komponenten/FrageAnsicht';
+import { mitArbeitsort } from '@/komponenten/mitArbeitsort';
 import { Schrifttext } from '@/komponenten/Schrifttext';
 
 /** Eine einzelne Frage zum Ändern der Antwort; danach geht es zurück zur Übersicht. */
 export default function EinzelneFrage() {
   const router = useRouter();
   const { id } = useLocalSearchParams<{ id: string }>();
-  const { fragebogen, antworten, beantworte } = useFragebogen();
+  const { fragebogen, antworten, pfade, beantworte } = useFragebogen();
 
   const gruppe = antwortUebersicht(fragebogen, antworten).find((g) =>
     g.fragen.some((f) => f.frage.id === id),
@@ -28,7 +29,7 @@ export default function EinzelneFrage() {
   return (
     <FrageAnsicht
       kopf={`${gruppe.titel} · Antwort ändern`}
-      frage={frage}
+      frage={mitArbeitsort(frage, pfade)}
       gewaehlt={antworten[frage.id]}
       weiterTitel="Antwort speichern"
       onAntwort={(antwort) => {

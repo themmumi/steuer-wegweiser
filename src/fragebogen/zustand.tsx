@@ -5,10 +5,12 @@ import {
   useEffect,
   useMemo,
   useState,
+  useSyncExternalStore,
   type ReactNode,
 } from 'react';
 
 import { fragebogen2026 } from '@/inhalte/2026';
+import { neueAblage } from '@/speicher/ablage';
 import { ladeAntworten, loescheAntworten, speichereAntworten } from '@/speicher/antworten';
 import {
   ladeBelegFotos,
@@ -35,6 +37,7 @@ import {
   type GeplanteErinnerungen,
   type PlanErgebnis,
 } from '@/speicher/erinnerungen';
+import { raeumeNebenbeiAuf, raeumeZwischendateienAuf } from '@/speicher/zwischendateien';
 
 import { erinnerungAusFrist } from './fristen';
 import { bereinigeAntworten } from './logik';
@@ -78,13 +81,21 @@ type Zustand = {
   belegFotos: BelegFotos;
   /** Legt ein Foto aus Kamera oder Fotos dauerhaft beim Thema ab. */
   fotoHinzufuegen: (themaId: string, quelleUri: string) => Promise<void>;
-  fotoLoeschen: (themaId: string, uri: string) => void;
+  /** `false`, wenn sich das Foto nicht löschen ließ; es bleibt dann in der Liste. */
+  fotoLoeschen: (themaId: string, uri: string) => boolean;
   /** Welche Erinnerungen eingeschaltet sind (Erinnerungs-ID → geplante Mitteilung). */
   erinnerungen: GeplanteErinnerungen;
   /** Schaltet eine Erinnerung ein oder aus; beim Einschalten fragt das Gerät ggf. um Erlaubnis. */
   schalteErinnerung: (erinnerung: Erinnerung, an: boolean) => Promise<PlanErgebnis | 'aus'>;
-  /** Löscht Lage, Termine, Antworten, Erfahrung, Haken, Fotos und Erinnerungen, auch auf dem Gerät. */
-  zuruecksetzen: () => void;
+  /**
+   * Löscht Lage, Termine, Antworten, Erfahrung, Haken, Fotos, Erinnerungen und Zwischendateien,
+   * auch auf dem Gerät. `false`, wenn etwas davon liegen geblieben ist.
+   */
+  zuruecksetzen: () => Promise<boolean>;
+  /** `true`, solange eine Änderung nicht auf dem Gerät abgelegt werden konnte. */
+  speichernFehlgeschlagen: boolean;
+  /** Versucht, alles noch nicht Abgelegte erneut zu speichern. */
+  nochmalSpeichern: () => void;
 };
 
 type Geladen = {
@@ -99,11 +110,6 @@ type Geladen = {
 
 const Kontext = createContext<Zustand | null>(null);
 
-/** Ein Fehler beim Ablegen darf die App nicht anhalten; die Angaben bleiben bis zum Schließen erhalten. */
-function ohneAbbruch(vorgang: Promise<void>) {
-  vorgang.catch(() => undefined);
-}
-
 /**
  * Hält Antworten, Erfahrung und Checkliste für alle Bildschirme und legt jede
  * Änderung sofort auf dem Gerät ab. Beim Start wird alles gelesen; bis dahin
@@ -111,9 +117,17 @@ function ohneAbbruch(vorgang: Promise<void>) {
  */
 export function FragebogenAnbieter({ children }: { children: ReactNode }) {
   const [stand, setStand] = useState<Geladen | null>(null);
+  const [ablage] = useState(neueAblage);
+  const speichernFehlgeschlagen = useSyncExternalStore(
+    ablage.abonniere,
+    ablage.hatFehler,
+    ablage.hatFehler,
+  );
+  const { lege, nochmal: nochmalSpeichern } = ablage;
 
   useEffect(() => {
     let aktiv = true;
+    raeumeNebenbeiAuf();
     Promise.all([
       ladeLage(fragebogen2026.steuerjahr),
       ladeAntworten(fragebogen2026),
@@ -142,9 +156,9 @@ export function FragebogenAnbieter({ children }: { children: ReactNode }) {
   const setzeLage = useCallback((lage: Lage) => {
     const neu = bereinigeLage(lage);
     setStand((alt) => (alt ? { ...alt, lage: neu } : alt));
-    ohneAbbruch(speichereLage(fragebogen2026.steuerjahr, neu));
+    lege('lage', () => speichereLage(fragebogen2026.steuerjahr, neu));
     return neu;
-  }, []);
+  }, [lege]);
 
   // Bereinigt und gespeichert wird immer mit allen Inhalten: Wer die Lage hin und
   // her ändert, verliert keine Antworten.
@@ -152,25 +166,25 @@ export function FragebogenAnbieter({ children }: { children: ReactNode }) {
     (frageId: string, antwort: Antwort) => {
       const neu = bereinigeAntworten(fragebogen2026, { ...stand?.antworten, [frageId]: antwort });
       setStand((alt) => (alt ? { ...alt, antworten: neu } : alt));
-      ohneAbbruch(speichereAntworten(fragebogen2026.steuerjahr, neu));
+      lege('antworten', () => speichereAntworten(fragebogen2026.steuerjahr, neu));
       return neu;
     },
-    [stand?.antworten],
+    [stand?.antworten, lege],
   );
 
   const setzeErfahrung = useCallback((erfahrung: Erfahrung) => {
     setStand((alt) => (alt ? { ...alt, erfahrung } : alt));
-    ohneAbbruch(speichereErfahrung(erfahrung));
-  }, []);
+    lege('erfahrung', () => speichereErfahrung(erfahrung));
+  }, [lege]);
 
   const hakeAb = useCallback(
     (punktId: string, erledigt: boolean) => {
       const ohne = (stand?.abgehakt ?? []).filter((id) => id !== punktId);
       const neu = erledigt ? [...ohne, punktId] : ohne;
       setStand((alt) => (alt ? { ...alt, abgehakt: neu } : alt));
-      ohneAbbruch(speichereAbgehakt(fragebogen2026.steuerjahr, neu));
+      lege('checkliste', () => speichereAbgehakt(fragebogen2026.steuerjahr, neu));
     },
-    [stand?.abgehakt],
+    [stand?.abgehakt, lege],
   );
 
   const fotoHinzufuegen = useCallback(async (themaId: string, quelleUri: string) => {
@@ -193,7 +207,7 @@ export function FragebogenAnbieter({ children }: { children: ReactNode }) {
       loescheBelegFoto(uri);
     } catch {
       // Lässt sich die Datei nicht löschen, bleibt sie in der Liste, statt still zu verschwinden.
-      return;
+      return false;
     }
     setStand((alt) => {
       if (!alt) {
@@ -203,6 +217,7 @@ export function FragebogenAnbieter({ children }: { children: ReactNode }) {
       const { [themaId]: _weg, ...andere } = alt.belegFotos;
       return { ...alt, belegFotos: rest.length > 0 ? { ...andere, [themaId]: rest } : andere };
     });
+    return true;
   }, []);
 
   const schalteErinnerung = useCallback(
@@ -225,7 +240,7 @@ export function FragebogenAnbieter({ children }: { children: ReactNode }) {
     (stichtage: Stichtage) => {
       const jahr = fragebogen2026.steuerjahr;
       setStand((alt) => (alt ? { ...alt, stichtage } : alt));
-      ohneAbbruch(speichereStichtage(jahr, stichtage));
+      lege('stichtage', () => speichereStichtage(jahr, stichtage));
 
       // Eingeschaltete Erinnerungen wandern mit; geht das nicht mehr, fallen sie weg.
       const passeAn = async () => {
@@ -244,33 +259,41 @@ export function FragebogenAnbieter({ children }: { children: ReactNode }) {
         }
         setStand((alt) => (alt ? { ...alt, erinnerungen: geplant } : alt));
       };
-      ohneAbbruch(passeAn());
+      lege('erinnerungen', passeAn);
     },
-    [stand?.erinnerungen],
+    [stand?.erinnerungen, lege],
   );
 
-  const zuruecksetzen = useCallback(() => {
-    ohneAbbruch(loescheErinnerungen(fragebogen2026.steuerjahr, stand?.erinnerungen ?? {}));
+  const zuruecksetzen = useCallback(async () => {
+    const jahr = fragebogen2026.steuerjahr;
+    const erinnerungen = stand?.erinnerungen ?? {};
+    // Offene Versuche gelten nicht mehr: Sie würden Gelöschtes wieder ablegen.
+    ablage.vergiss();
+
+    // Jeder Teil wird versucht, auch wenn ein anderer scheitert.
+    const [mitteilungen, ...uebrige] = await Promise.allSettled([
+      loescheErinnerungen(jahr, erinnerungen),
+      loescheLage(jahr),
+      loescheStichtage(jahr),
+      loescheAntworten(jahr),
+      loescheErfahrung(),
+      loescheAbgehakt(jahr),
+      (async () => loescheAlleBelegFotos(jahr))(),
+      (async () => raeumeZwischendateienAuf())(),
+    ]);
+    const erinnerungenWeg = mitteilungen.status === 'fulfilled';
     setStand({
       lage: {},
       stichtage: {},
       antworten: {},
       erfahrung: null,
       abgehakt: [],
-      belegFotos: {},
-      erinnerungen: {},
+      // Was noch da ist, bleibt sichtbar, damit man es erneut löschen kann.
+      belegFotos: ladeBelegFotos(jahr),
+      erinnerungen: erinnerungenWeg ? {} : erinnerungen,
     });
-    ohneAbbruch(loescheLage(fragebogen2026.steuerjahr));
-    ohneAbbruch(loescheStichtage(fragebogen2026.steuerjahr));
-    ohneAbbruch(loescheAntworten(fragebogen2026.steuerjahr));
-    ohneAbbruch(loescheErfahrung());
-    ohneAbbruch(loescheAbgehakt(fragebogen2026.steuerjahr));
-    try {
-      loescheAlleBelegFotos(fragebogen2026.steuerjahr);
-    } catch {
-      // wie oben: ein Fehler beim Ablegen hält die App nicht an
-    }
-  }, [stand?.erinnerungen]);
+    return erinnerungenWeg && uebrige.every((e) => e.status === 'fulfilled');
+  }, [stand?.erinnerungen, ablage]);
 
   const abgehaktListe = stand?.abgehakt;
   const abgehakt = useMemo(() => new Set(abgehaktListe ?? []), [abgehaktListe]);
@@ -300,6 +323,8 @@ export function FragebogenAnbieter({ children }: { children: ReactNode }) {
       erinnerungen: stand?.erinnerungen ?? {},
       schalteErinnerung,
       zuruecksetzen,
+      speichernFehlgeschlagen,
+      nochmalSpeichern,
     }),
     [
       fragebogen,
@@ -320,6 +345,8 @@ export function FragebogenAnbieter({ children }: { children: ReactNode }) {
       abgehakt,
       hakeAb,
       zuruecksetzen,
+      speichernFehlgeschlagen,
+      nochmalSpeichern,
     ],
   );
 

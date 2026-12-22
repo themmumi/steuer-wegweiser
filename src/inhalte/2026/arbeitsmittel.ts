@@ -8,6 +8,8 @@ export const arbeitsmittel: Thema = {
   fragen: [
     {
       id: 'arbeitsmittel.gekauft',
+      warum: 'Was man selbst für den Beruf kauft, kann in der Arbeitnehmerveranlagung zählen.',
+      nurArbeitInOesterreich: true,
       text: 'Haben Sie 2026 selbst etwas für Ihre Arbeit gekauft – zum Beispiel Werkzeug, einen Computer, Fachbücher oder Arbeitskleidung?',
       erklaerung: {
         begriff: 'Arbeitsmittel',

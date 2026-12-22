@@ -129,8 +129,8 @@ Sortiert nach Nutzen für den Anwender. Aufwand: S = klein, M = mittel, L = gro�
 | 1 | **„Mein Formular-Zettel“:** alle passenden Themen nach Formular geordnet, mit Kennzahl, Beilage und Unterlagen, auch im PDF. Vorher auf die Formulare 2026 umstellen und den toten Link ersetzen. | sehr hoch: aus „könnte passen“ wird „dort steht es“ | M | mittel: Er darf nur sagen, wo etwas steht, nie was man einträgt. Anwaltlich mitprüfen lassen. |
 | 2 | **Fachliche und rechtliche Prüfung.** Dafür zuerst entscheiden: Geld verdienen ja oder nein, voller Name und Kontakt. | sehr hoch: Erst danach kann man sich auf die Texte verlassen | S für mich, L für dich (Suche, Kosten) | gering; ohne Prüfung ist das Risiko hoch |
 | 3 | **Grenzgänger-Lücken schließen:** Lohn ohne L 17, Umrechnung, Mitarbeiterprämie, Gratifikation, Familie, Gewerkschaft. | hoch für Grenzgänger | M | mittel: jede Aussage braucht einen Beleg, einiges ist Fachfrage |
-| 4 | **Fragebogen verständlicher machen:** „Warum fragen wir das?“, ein durchgehender Fortschritt, keine doppelten Fragen bei zwei Ländern. | mittel bis hoch: weniger Abbrüche | M | gering; doppelte Fragen zusammenzulegen braucht sorgfältige Tests |
-| 5 | **Angaben auf dem Gerät besser schützen:** Fehler beim Speichern und Löschen melden, „Alles löschen“ immer zeigen, Zwischendateien aufräumen, später verschlüsseln und aus Sicherungen ausnehmen. | mittel: Vertrauen bei heiklen Angaben | S für die ersten drei, M für den Rest | Verschlüsselung: Bei einem Fehler wären die Antworten verloren |
+| 4 | (erledigt 22.12.2026) **Fragebogen verständlicher machen:** „Warum fragen wir das?“, ein durchgehender Fortschritt, keine doppelten Fragen bei zwei Ländern. | mittel bis hoch: weniger Abbrüche | M | gering; doppelte Fragen zusammenzulegen braucht sorgfältige Tests |
+| 5 | (erste drei Teile erledigt 22.12.2026) **Angaben auf dem Gerät besser schützen:** Fehler beim Speichern und Löschen melden, „Alles löschen“ immer zeigen, Zwischendateien aufräumen, später verschlüsseln und aus Sicherungen ausnehmen. | mittel: Vertrauen bei heiklen Angaben | S für die ersten drei, M für den Rest | Verschlüsselung: Bei einem Fehler wären die Antworten verloren |
 
 **Zu den offenen Punkten aus `STATUS.md`:**
 
@@ -138,7 +138,7 @@ Sortiert nach Nutzen für den Anwender. Aufwand: S = klein, M = mittel, L = gro�
 - **Verschlüsselung:** in Nr. 5. Vor den App-Stores wichtig, für die Web-Vorschau nicht.
 - **Steueramt St. Gallen:** nicht in den Top 5. Die Seite war auch heute von diesem PC aus nicht erreichbar. Betroffen sind außer der Telefonnummer drei Quellen zur Schweiz. Am besten einmal am Handy über Mobilfunk öffnen.
 
-**Nebenbei, klein, aber sinnvoll:** Tests vor jeder Web-Veröffentlichung laufen lassen und Quellen-Links regelmäßig prüfen (beides S). Mehrere Steuerjahre (L) lohnen sich erst, wenn 2026 fachlich geprüft ist.
+**Nebenbei, klein, aber sinnvoll** (erledigt 22.12.2026)**:** Tests vor jeder Web-Veröffentlichung laufen lassen und Quellen-Links regelmäßig prüfen (beides S). Mehrere Steuerjahre (L) lohnen sich erst, wenn 2026 fachlich geprüft ist.
 
 ## Empfehlung
 

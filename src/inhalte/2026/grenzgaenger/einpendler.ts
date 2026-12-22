@@ -35,6 +35,7 @@ export const cLiLohnsteuer: Thema = {
   fragen: [
     {
       id: 'c-li-lohnsteuer.abzug',
+      warum: 'Zu viel abgezogene Steuer kann man unter Umständen zurückverlangen.',
       text: 'Zieht Ihr Arbeitgeber in Österreich Lohnsteuer von Ihrem Lohn ab?',
       erklaerung: {
         begriff: 'Lohnsteuer bei Wohnsitz in Liechtenstein',
@@ -73,6 +74,7 @@ export const cChVeranlagung: Thema = {
   fragen: [
     {
       id: 'c-ch-veranlagung.ausgaben',
+      warum: 'In solchen Fällen könnte eine Arbeitnehmerveranlagung in Österreich ein Thema sein.',
       text: 'Hatten Sie 2026 Ausgaben für Ihre Arbeit in Österreich, oder hat Ihr Lohn dort stark geschwankt?',
       erklaerung: {
         begriff: 'Beschränkte Steuerpflicht',
@@ -129,6 +131,7 @@ export const cChOption: Thema = {
   fragen: [
     {
       id: 'c-ch-option.fast-alles',
+      warum: 'Davon hängt mit ab, ob man in Österreich wie mit Wohnsitz behandelt werden kann.',
       text: 'Haben Sie 2026 fast Ihr ganzes Einkommen in Österreich verdient?',
       erklaerung: {
         begriff: 'Antrag auf unbeschränkte Steuerpflicht',
@@ -181,6 +184,7 @@ export const cPendlerpauschale: Thema = {
   fragen: [
     {
       id: 'c-arbeitsweg.weit',
+      warum: 'Das Pendlerpauschale kann auch in Frage kommen, wenn man im Ausland wohnt.',
       text: 'Ist Ihr Weg zur Arbeit in Österreich mindestens 20 Kilometer lang, oder sind Bus und Bahn dafür kaum möglich?',
       erklaerung: {
         begriff: 'Arbeitsweg nach Österreich',
@@ -230,6 +234,8 @@ export const cKrankenversicherung: Thema = {
   fragen: [
     {
       id: 'c-krankenversicherung.wohnland',
+      warum:
+        'Dafür gibt es eine eigene Bescheinigung. Die App erklärt dann, woher man sie bekommt.',
       text: 'Möchten Sie auch dort zur Ärztin oder zum Arzt gehen, wo Sie wohnen?',
       erklaerung: {
         begriff: 'Wohnsitzbescheinigung',
@@ -262,6 +268,8 @@ export const cFamilie: Thema = {
   fragen: [
     {
       id: 'c-familie.kind',
+      warum:
+        'Mit Kindern stellt sich die Frage, welches Land für das Geld für Kinder zuerst zuständig ist.',
       text: 'Haben Sie ein Kind, für das es 2026 in Österreich oder im Wohnland Geld gab oder geben könnte?',
       erklaerung: {
         begriff: 'Familienleistungen über die Grenze',
@@ -299,6 +307,8 @@ export const cHomeoffice: Thema = {
   fragen: [
     {
       id: 'c-homeoffice.tage',
+      warum:
+        'Homeoffice kann ändern, welches Land für Steuer und Sozialversicherung zuständig ist.',
       text: 'Arbeiten Sie für Ihren Arbeitgeber in Österreich manchmal von zu Hause in Ihrem Wohnland aus?',
       erklaerung: {
         begriff: 'Homeoffice im Wohnland',
@@ -335,6 +345,7 @@ export const cJobende: Thema = {
   fragen: [
     {
       id: 'c-jobende.ende',
+      warum: 'Für Arbeitslosengeld im Wohnland kann man eine Bestätigung aus Österreich brauchen.',
       text: 'Hat Ihre Stelle in Österreich 2026 geendet, oder endet sie bald?',
       erklaerung: {
         begriff: 'Bescheinigung U1 vom AMS',

@@ -41,7 +41,13 @@ export default function Ergebnis() {
       fuss={
         <>
           <Knopf
+            titel="So geht es weiter"
+            vorleseHinweis="Zeigt die Schritte bis zum Finanzamt"
+            onPress={() => router.push('/ablauf')}
+          />
+          <Knopf
             titel="Meine Unterlagen"
+            art="neben"
             vorleseHinweis="Checkliste zum Abhaken, was Sie bereitlegen können"
             onPress={() => router.push('/checkliste')}
           />

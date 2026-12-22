@@ -8,7 +8,7 @@ import {
   type LageFrageId,
 } from '@/inhalte/lage';
 
-import { kurzCheckHinweise } from './logik';
+import { fortschritt, kurzCheckHinweise } from './logik';
 import type { Antworten, Fragebogen, KurzCheckHinweis, Lage, Pfad } from './typen';
 
 /**
@@ -148,6 +148,9 @@ export function fuerPfade(fragebogen: Fragebogen, pfade: readonly Pfad[]): Frage
     erinnerungen: fragebogen.erinnerungen.filter(passt),
     grundbegriffe: fragebogen.grundbegriffe.filter(passt),
     fristen: (fragebogen.fristen ?? []).filter(passt),
+    ablaeufe: (fragebogen.ablaeufe ?? []).filter(
+      (a) => passt(a) && !a.nichtMit?.some((p) => pfade.includes(p)),
+    ),
     themen: fragebogen.themen.filter(passt),
   };
 }
@@ -199,4 +202,41 @@ export function lageAntwortText(lage: Lage, schritt: LageFrageId): string | null
     case 'lage.phase':
       return PHASE_TITEL[lage.phase!];
   }
+}
+
+/** Ein Abschnitt des ganzen Wegs: wie viele Fragen er hat und wie viele davon beantwortet sind. */
+type Teil = { beantwortet: number; gesamt: number };
+
+export type GesamtFortschritt = Teil & {
+  lage: Teil;
+  kurzCheck: Teil;
+  fragen: Teil;
+  /** `false`, solange die Lage offen ist: Davon hängt ab, wie viele Fragen noch kommen. */
+  gesamtSteht: boolean;
+};
+
+/** Ein Fortschritt über Lage-Abfrage, Kurz-Check und Fragen hinweg. */
+export function gesamtFortschritt(
+  fragebogen: Fragebogen,
+  antworten: Antworten,
+  lage: Lage,
+): GesamtFortschritt {
+  const schritte = lageSchritte(lage);
+  const lageTeil = {
+    beantwortet: schritte.filter((s) => istBeantwortet(lage, s)).length,
+    gesamt: schritte.length,
+  };
+  const kurzCheck = {
+    beantwortet: fragebogen.kurzCheck.filter((f) => antworten[f.id] !== undefined).length,
+    gesamt: fragebogen.kurzCheck.length,
+  };
+  const fragen = fortschritt(fragebogen, antworten);
+  return {
+    lage: lageTeil,
+    kurzCheck,
+    fragen,
+    beantwortet: lageTeil.beantwortet + kurzCheck.beantwortet + fragen.beantwortet,
+    gesamt: lageTeil.gesamt + kurzCheck.gesamt + fragen.gesamt,
+    gesamtSteht: lageTeil.beantwortet === lageTeil.gesamt,
+  };
 }

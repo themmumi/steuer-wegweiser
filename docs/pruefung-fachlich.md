@@ -185,6 +185,16 @@ Geschlossen wurde Lücke 2 aus `AUDIT.md`, Abschnitt 2, mit zwei neuen Themen. G
 
 **Bitte fachlich ansehen:** die Fragen 11 und 12 oben und die Zuordnung zur Kennzahl 154.
 
+## Nachtrag 22.12.2026: Ablauf, Begründungen, übernommene Antworten
+
+Keine neuen Quellen. Diese Texte fassen nur zusammen, was in den Themen und im Grundwissen schon belegt ist:
+
+- **„So geht es weiter“** (`src/inhalte/2026/ablauf.ts`): vier Abläufe, je nach Lage. Wer in Österreich **und** im Ausland arbeitet, sieht nur den Ablauf für Lohn aus dem Ausland.
+- **„Warum fragen wir das?“**: ein Satz bei jeder Frage.
+- **Übernommene Antworten** bei Arbeit in zwei Ländern: Die Antwort zum Unterhalt gilt für beide Themen. Wer kein Kind hat, für das es Familienbeihilfe oder Kinderzulage gab oder geben könnte, wird nicht noch einmal nach Familienbeihilfe gefragt.
+
+**Bitte fachlich ansehen:** ob die Reihenfolge der Schritte stimmt und ob bei Arbeit in zwei Ländern ein Schritt fehlt.
+
 ## Grenzen – das kann nur eine Fachperson klären
 
 - **Gilt alles so für das Steuerjahr 2026?** Die meisten Seiten tragen den Stand 1. Jänner 2026. Ausnahmen: die Spenden-Seite (1. Jänner 2025), die Seiten zu Pendlerrechner, Pflichtveranlagung, FinanzOnline-Zugang und ID Austria (kein Datum).

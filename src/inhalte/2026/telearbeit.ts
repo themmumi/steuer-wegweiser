@@ -8,6 +8,8 @@ export const telearbeit: Thema = {
   fragen: [
     {
       id: 'telearbeit.tage',
+      warum: 'Ganze Arbeitstage zu Hause können in der Arbeitnehmerveranlagung zählen.',
+      nurArbeitInOesterreich: true,
       text: 'Haben Sie 2026 an manchen Tagen von zu Hause aus gearbeitet?',
       erklaerung: {
         begriff: 'Telearbeit (Homeoffice)',

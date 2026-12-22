@@ -9,6 +9,8 @@ export const spenden: Thema = {
   fragen: [
     {
       id: 'spenden.gezahlt',
+      warum:
+        'Vieles davon wird dem Finanzamt automatisch gemeldet. Die App erklärt, was dafür nötig ist.',
       text: 'Haben Sie 2026 Geld gespendet oder Kirchenbeitrag gezahlt?',
       erklaerung: {
         begriff: 'Spenden',

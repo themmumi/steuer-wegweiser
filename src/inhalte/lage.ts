@@ -11,7 +11,7 @@ export type LageFrageId =
   | 'lage.oeffentlich'
   | 'lage.phase';
 
-export type LageFrage = Pick<Frage, 'text' | 'erklaerung'> & {
+export type LageFrage = Pick<Frage, 'text' | 'erklaerung' | 'warum'> & {
   id: LageFrageId;
   /** Kleine Zeile unter der Frage. */
   zusatz?: string;
@@ -21,6 +21,7 @@ export function lageFragen(steuerjahr: number): Readonly<Record<LageFrageId, Lag
   return {
     'lage.wohnland': {
       id: 'lage.wohnland',
+      warum: 'Vom Wohnland hängt ab, welche Regeln gelten und welche Themen die App zeigt.',
       text: `Wo wohnen Sie ${steuerjahr}?`,
       erklaerung: {
         begriff: 'Wohnland',
@@ -29,6 +30,7 @@ export function lageFragen(steuerjahr: number): Readonly<Record<LageFrageId, Lag
     },
     'lage.arbeitslaender': {
       id: 'lage.arbeitslaender',
+      warum: 'Vom Arbeitsland hängt ab, welche Regeln gelten und welche Themen die App zeigt.',
       text: `Wo arbeiten Sie ${steuerjahr}?`,
       zusatz: 'Mehrere Antworten sind möglich.',
       erklaerung: {
@@ -38,6 +40,8 @@ export function lageFragen(steuerjahr: number): Readonly<Record<LageFrageId, Lag
     },
     'lage.oeffentlich': {
       id: 'lage.oeffentlich',
+      warum:
+        'Bei öffentlichen Arbeitgebern gelten eigene Regeln, die diese App noch nicht erklärt.',
       text: 'Arbeiten Sie in Liechtenstein bei einem öffentlichen Arbeitgeber?',
       erklaerung: {
         begriff: 'Öffentlicher Arbeitgeber',
@@ -46,6 +50,7 @@ export function lageFragen(steuerjahr: number): Readonly<Record<LageFrageId, Lag
     },
     'lage.phase': {
       id: 'lage.phase',
+      warum: 'Davon hängt ab, welche Fristen die App unter „Fristen“ zeigt.',
       text: 'Wo stehen Sie gerade mit der Arbeit über die Grenze?',
     },
   };

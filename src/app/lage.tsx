@@ -1,7 +1,7 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
 
-import { lageSchritte, naechsterLageSchritt } from '@/fragebogen/pfade';
+import { gesamtFortschritt, lageSchritte, naechsterLageSchritt } from '@/fragebogen/pfade';
 import type { Lage } from '@/fragebogen/typen';
 import { useFragebogen } from '@/fragebogen/zustand';
 import {
@@ -31,7 +31,7 @@ export default function LageAbfrage() {
     aendern?: string;
     schritt?: string;
   }>();
-  const { fragebogen, lage, setzeLage } = useFragebogen();
+  const { fragebogen, antworten, lage, setzeLage } = useFragebogen();
   const [schritt, setSchritt] = useState<LageFrageId>(() => {
     const gewuenscht = lageSchritte(lage).find((s) => s === start);
     return gewuenscht ?? (aendern ? null : naechsterLageSchritt(lage)) ?? 'lage.wohnland';
@@ -39,6 +39,7 @@ export default function LageAbfrage() {
 
   const schritte = lageSchritte(lage);
   const position = schritte.indexOf(schritt);
+  const { gesamt, gesamtSteht } = gesamtFortschritt(fragebogen, antworten, lage);
 
   const uebernimm = (teil: Partial<Lage>) => {
     const neu = setzeLage({ ...lage, ...teil });
@@ -58,7 +59,9 @@ export default function LageAbfrage() {
 
   const rahmen = {
     kopf: 'Wohnen und Arbeiten',
-    stand: start ? undefined : { nummer: position + 1, gesamt: schritte.length },
+    // Beim Ändern der Lage allein zählt der Weg durch den Fragebogen nicht.
+    stand:
+      start || aendern ? undefined : { nummer: position + 1, gesamt, ungefaehr: !gesamtSteht },
     frage: lageFragen(fragebogen.steuerjahr)[schritt],
     onVorherige:
       !start && position > 0 ? () => setSchritt(schritte[position - 1]) : undefined,

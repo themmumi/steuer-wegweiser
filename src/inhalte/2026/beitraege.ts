@@ -8,6 +8,9 @@ export const beitraege: Thema = {
   fragen: [
     {
       id: 'beitraege.gezahlt',
+      warum:
+        'Solche Beiträge kann man angeben, wenn der Arbeitgeber sie nicht schon berücksichtigt hat.',
+      nurArbeitInOesterreich: true,
       text: 'Haben Sie 2026 Beiträge an eine Gewerkschaft gezahlt, oder wurde Ihnen eine Betriebsratsumlage vom Lohn abgezogen?',
       erklaerung: {
         begriff: 'Betriebsratsumlage',

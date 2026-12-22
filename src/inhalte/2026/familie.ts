@@ -8,6 +8,8 @@ export const familie: Thema = {
   fragen: [
     {
       id: 'familie.kind',
+      warum: 'An die Familienbeihilfe knüpfen mehrere Absetzbeträge für Familien an.',
+      uebernimmt: { frageId: 'grenz-familie.kind', antworten: ['nein'] },
       text: 'Wurde 2026 für ein Kind von Ihnen Familienbeihilfe bezogen – von Ihnen selbst oder von Ihrer Partnerin oder Ihrem Partner?',
       erklaerung: {
         begriff: 'Familienbeihilfe',
@@ -16,6 +18,8 @@ export const familie: Thema = {
     },
     {
       id: 'familie.unterhalt',
+      warum: 'Bei Unterhalt für ein Kind könnte ein Absetzbetrag in Frage kommen.',
+      uebernimmt: { frageId: 'grenz-absetzbetraege.unterhalt', antworten: ['ja', 'nein', 'weissNicht'] },
       text: 'Haben Sie 2026 Unterhalt für ein Kind gezahlt, das nicht bei Ihnen wohnt?',
       erklaerung: {
         begriff: 'Unterhalt',

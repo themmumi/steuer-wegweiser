@@ -5,6 +5,7 @@ import { StyleSheet, View } from 'react-native';
 import { useFarben } from '@/design/useFarben';
 import { FragebogenAnbieter } from '@/fragebogen/zustand';
 import { MenueKnopf } from '@/komponenten/MenueKnopf';
+import { SpeicherHinweis } from '@/komponenten/SpeicherHinweis';
 import { VorschauHinweis } from '@/komponenten/VorschauHinweis';
 
 /**
@@ -20,6 +21,7 @@ export default function Wurzel() {
       <StatusBar style="auto" />
       <View style={styles.rahmen}>
         <VorschauHinweis />
+        <SpeicherHinweis />
         <Stack
           screenOptions={{
             headerStyle: { backgroundColor: farben.flaeche },
@@ -38,6 +40,7 @@ export default function Wurzel() {
           <Stack.Screen name="abdeckung" options={{ title: 'Bitte beachten' }} />
           <Stack.Screen name="fragebogen" options={{ title: 'Fragen' }} />
           <Stack.Screen name="ergebnis" options={{ title: 'Mein Ergebnis' }} />
+          <Stack.Screen name="ablauf" options={{ title: 'So geht es weiter' }} />
           <Stack.Screen name="themen" options={{ title: 'Alle Themen' }} />
           <Stack.Screen name="checkliste" options={{ title: 'Meine Unterlagen' }} />
           <Stack.Screen name="zettel" options={{ title: 'Mein Formular-Zettel' }} />

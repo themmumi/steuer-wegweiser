@@ -82,6 +82,16 @@ export function pruefeFragebogen(fragebogen: Fragebogen): string[] {
     pruefeBelege(`Frist „${frist.id}“`, frist.pfade, frist.belegtIn);
   }
 
+  for (const ablauf of fragebogen.ablaeufe ?? []) {
+    for (const schritt of ablauf.schritte) {
+      const ort = `Ablauf „${ablauf.id}“, Schritt „${schritt.titel}“`;
+      if (schritt.belegtIn.length === 0) {
+        fehler.push(`${ort} hat keinen Beleg`);
+      }
+      pruefeBelege(ort, ablauf.pfade, schritt.belegtIn);
+    }
+  }
+
   // Kurz-Check-Fragen zählen bei den doppelten IDs mit, aber Bedingungen dürfen nicht auf sie verweisen.
   const kurzCheckIds = new Set<string>();
   for (const frage of fragebogen.kurzCheck) {
@@ -127,6 +137,9 @@ export function pruefeFragebogen(fragebogen: Fragebogen): string[] {
       }
       if (frage.zeigeWenn) {
         pruefeBedingung(frage.zeigeWenn, `Frage „${frage.id}“`, bisherigeFragen);
+      }
+      if (frage.uebernimmt) {
+        pruefeBedingung(frage.uebernimmt, `Frage „${frage.id}“ (uebernimmt)`, bisherigeFragen);
       }
       bisherigeFragen.add(frage.id);
     }

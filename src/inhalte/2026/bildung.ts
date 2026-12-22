@@ -8,6 +8,8 @@ export const bildung: Thema = {
   fragen: [
     {
       id: 'bildung.bezahlt',
+      warum: 'Selbst bezahlte Kurse, die mit dem Beruf zusammenhängen, können zählen.',
+      nurArbeitInOesterreich: true,
       text: 'Haben Sie 2026 selbst Geld für einen Kurs, eine Schulung oder eine Ausbildung bezahlt, die mit Ihrem Beruf zu tun hat?',
       erklaerung: {
         begriff: 'Aus- und Fortbildung',

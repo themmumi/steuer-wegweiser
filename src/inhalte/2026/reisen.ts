@@ -8,6 +8,8 @@ export const reisen: Thema = {
   fragen: [
     {
       id: 'reisen.unterwegs',
+      warum: 'Kosten für Dienstreisen können zählen, der normale Weg zur Arbeit gehört nicht dazu.',
+      nurArbeitInOesterreich: true,
       text: 'Waren Sie 2026 beruflich unterwegs, zum Beispiel bei Kunden, auf Baustellen, auf Schulungen oder auf Dienstreisen?',
       erklaerung: {
         begriff: 'Beruflich unterwegs',
@@ -16,6 +18,7 @@ export const reisen: Thema = {
     },
     {
       id: 'reisen.selbst',
+      warum: 'Es können nur Kosten zählen, die der Arbeitgeber nicht ersetzt hat.',
       text: 'Haben Sie dabei Kosten selbst bezahlt, die Ihr Arbeitgeber nicht oder nur zum Teil ersetzt hat?',
       erklaerung: {
         begriff: 'Kosten selbst bezahlt',

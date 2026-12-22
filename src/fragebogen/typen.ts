@@ -43,6 +43,21 @@ export type Frage = {
   text: string;
   /** Inhalt hinter „Was heißt das?“. */
   erklaerung?: { begriff: string; text: string };
+  /**
+   * „Warum fragen wir das?“: ein Satz, wofür die Antwort gebraucht wird. Ohne Betrag und ohne
+   * Anrede; sagt zur Steuer nichts, was nicht auch im Thema steht.
+   */
+  warum?: string;
+  /**
+   * `true`, wenn nur die Arbeit in Österreich gemeint ist. Wer auch im Ausland arbeitet,
+   * bekommt das bei der Frage dazugesagt.
+   */
+  nurArbeitInOesterreich?: true;
+  /**
+   * Steht die Antwort durch eine frühere Frage schon fest, gilt sie auch hier und die Frage
+   * entfällt. Nur, wenn beide Fragen bei diesen Antworten wirklich dasselbe bedeuten.
+   */
+  uebernimmt?: Bedingung;
   /** Ohne Angabe wird die Frage immer gestellt. Darf nur auf frühere Fragen verweisen. */
   zeigeWenn?: Bedingung;
 };
@@ -133,7 +148,7 @@ export type Thema = {
  * abdeckt. Bei „Ja“ oder „Weiß ich nicht“ zeigt die App den Hinweis – sie
  * schließt aber niemanden aus.
  */
-export type KurzCheckFrage = Pick<Frage, 'id' | 'text' | 'erklaerung'> & {
+export type KurzCheckFrage = Pick<Frage, 'id' | 'text' | 'erklaerung' | 'warum'> & {
   /** Sagt, was die App nicht erklärt. Keine Steueraussage, nur der Umfang der App. */
   hinweis: string;
 };
@@ -230,6 +245,27 @@ export type Frist = {
   belegtIn: readonly string[];
 };
 
+/** Ein Schritt nach dem Ergebnis. Fasst nur zusammen, was in `belegtIn` steht. */
+export type AblaufSchritt = {
+  titel: string;
+  /** Allgemein, ohne Betrag und ohne Anrede. */
+  text: string;
+  /** IDs der Grundwissen-Texte, die den Schritt belegen. Mindestens einer. */
+  belegtIn: readonly string[];
+  /** Bildschirm, der bei diesem Schritt hilft. */
+  seite?: 'unterlagen' | 'zettel' | 'fristen';
+};
+
+/** „So geht es weiter“ für einen Pfad: die Schritte vom Ergebnis bis zum Finanzamt. */
+export type Ablauf = {
+  id: string;
+  pfade: readonly Pfad[];
+  /** Entfällt, wenn auch einer dieser Pfade gilt; dann passt dessen eigener Ablauf. */
+  nichtMit?: readonly Pfad[];
+  titel: string;
+  schritte: readonly AblaufSchritt[];
+};
+
 export type Fragebogen = {
   steuerjahr: number;
   /**
@@ -249,6 +285,8 @@ export type Fragebogen = {
   grundbegriffe: readonly Grundbegriff[];
   /** Fristen für Grenzgängerinnen und Grenzgänger; ohne Angabe keine. */
   fristen?: readonly Frist[];
+  /** Was nach dem Ergebnis kommt; ohne Angabe nichts. */
+  ablaeufe?: readonly Ablauf[];
   kurzCheck: readonly KurzCheckFrage[];
   themen: readonly Thema[];
 };

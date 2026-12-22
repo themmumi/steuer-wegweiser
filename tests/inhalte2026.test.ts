@@ -3,7 +3,9 @@ import { erinnerungAusFrist, fristDatum } from '@/fragebogen/fristen';
 import { feldUngeprueft, formularJahr, formulareVon } from '@/fragebogen/hilfe';
 import { aktivePfade, fuerPfade } from '@/fragebogen/pfade';
 import { pruefeFragebogen } from '@/fragebogen/pruefung';
+import type { Antworten, Pfad } from '@/fragebogen/typen';
 import { fragebogen2026 } from '@/inhalte/2026';
+import { lageFragen } from '@/inhalte/lage';
 import { istAmtlich, istErlaubteQuelle } from '@/inhalte/quellen';
 
 import { faelle2026, grenzFaelle2026 } from '../testdaten/faelle2026';
@@ -34,6 +36,56 @@ describe('Inhalte 2026', () => {
       expect(urls.some(istAmtlich)).toBe(true);
       expect(urls.filter((url) => !istErlaubteQuelle(url))).toEqual([]);
     }
+  });
+
+  it('sagen bei jeder Frage, warum sie gestellt wird, ohne Betrag und ohne Anrede', () => {
+    const fragen = [
+      ...Object.values(lageFragen(2026)),
+      ...fragebogen2026.kurzCheck,
+      ...fragebogen2026.themen.flatMap((t) => t.fragen),
+    ];
+    for (const { id, warum } of fragen) {
+      expect({ id, warum }).toEqual({ id, warum: expect.stringMatching(/^[A-ZÄÖÜ].{20,130}\.$/) });
+      expect(warum).not.toMatch(/\d|Euro|€|\bIhr|\bIhnen|(?<![.] )\bSie\b/);
+    }
+  });
+
+  it('haben für jede Lage genau einen Ablauf, ohne Betrag und ohne Anrede', () => {
+    const lagen: [Pfad[], string][] = [
+      [['A'], 'veranlagung'],
+      [['B-LI'], 'grenz-erklaerung'],
+      [['B-CH'], 'grenz-erklaerung'],
+      [['A', 'B-LI', 'B-CH'], 'grenz-erklaerung'],
+      [['C-LI'], 'c-li-rueckerstattung'],
+      [['C-CH'], 'c-ch-antrag'],
+    ];
+    for (const [pfade, id] of lagen) {
+      expect(fuerPfade(fragebogen2026, pfade).ablaeufe?.map((a) => a.id)).toEqual([id]);
+    }
+    for (const { text } of fragebogen2026.ablaeufe!.flatMap((a) => a.schritte)) {
+      expect(text).not.toMatch(/Euro|€|\bIhr|\bIhnen|empfehl|(?<!^)(?<![.:!?] )\bSie\b/);
+    }
+  });
+
+  it('fragen bei Arbeit in zwei Ländern nach Unterhalt und Kindern nicht doppelt', () => {
+    const beide = fuerPfade(fragebogen2026, ['A', 'B-LI']);
+    const ids = (antworten: Antworten) => sichtbareFragen(beide, antworten).map((f) => f.id);
+    const status = (antworten: Antworten) =>
+      ergebnis(beide, antworten).find((e) => e.thema.id === 'familie')?.status;
+
+    expect(ids({})).toEqual(expect.arrayContaining(['familie.kind', 'familie.unterhalt']));
+    const unterhalt = {
+      'grenz-familie.kind': 'nein',
+      'grenz-absetzbetraege.unterhalt': 'ja',
+    } as const;
+    expect(ids(unterhalt)).not.toContain('familie.kind');
+    expect(ids(unterhalt)).not.toContain('familie.unterhalt');
+    expect(status(unterhalt)).toBe('koennteZutreffen');
+    expect(status({ ...unterhalt, 'grenz-absetzbetraege.unterhalt': 'nein' })).toBe(
+      'trifftNichtZu',
+    );
+    // Kinderzulage aus dem Ausland heißt noch nicht, dass es Familienbeihilfe gab.
+    expect(ids({ 'grenz-familie.kind': 'ja' })).toContain('familie.kind');
   });
 
   it('haben für jedes Thema einen kurzen Satz „Auf gut Deutsch“ ohne Betrag', () => {

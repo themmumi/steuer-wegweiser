@@ -44,6 +44,7 @@ export const grenzErklaerung: Thema = {
   fragen: [
     {
       id: 'grenz-erklaerung.lohn',
+      warum: 'Bei Lohn aus dem Ausland kann eine Steuererklärung in Österreich Pflicht sein.',
       text: 'Haben Sie 2026 Lohn aus Liechtenstein oder der Schweiz bekommen?',
       erklaerung: {
         begriff: 'Lohn aus dem Ausland',
@@ -108,6 +109,7 @@ export const liAnrechnung: Thema = {
   fragen: [
     {
       id: 'li-anrechnung.abzug',
+      warum: 'Steuer, die Liechtenstein abzieht, kann in Österreich angerechnet werden.',
       text: 'Wurde Ihnen 2026 vom Lohn in Liechtenstein Steuer abgezogen?',
       erklaerung: {
         begriff: 'Quellensteuer in Liechtenstein',
@@ -143,6 +145,8 @@ export const chAnrechnung: Thema = {
   fragen: [
     {
       id: 'ch-anrechnung.abzug',
+      warum:
+        'Quellensteuer aus der Schweiz kann in Österreich bis zu einem Höchstbetrag angerechnet werden.',
       text: 'Wurde Ihnen 2026 vom Lohn in der Schweiz Quellensteuer abgezogen?',
       erklaerung: {
         begriff: 'Quellensteuer in der Schweiz',
@@ -177,6 +181,8 @@ export const chVeranlagung: Thema = {
   fragen: [
     {
       id: 'ch-veranlagung.fast-alles',
+      warum:
+        'Nur wer fast alles in der Schweiz verdient, kann dort unter Umständen weitere Abzüge beantragen.',
       text: 'Haben Sie 2026 fast Ihr ganzes Einkommen in der Schweiz verdient?',
       erklaerung: {
         begriff: 'Quasi-Ansässigkeit',
@@ -212,6 +218,8 @@ export const grenzSonderzahlungen: Thema = {
   fragen: [
     {
       id: 'grenz-sonderzahlungen.erhalten',
+      warum:
+        'Für solche Zahlungen gibt es in Österreich einen begünstigten Steuersatz und ein eigenes Formular.',
       text: 'Haben Sie 2026 neben den zwölf Monatslöhnen einen 13. oder 14. Lohn oder einen Bonus bekommen?',
       erklaerung: {
         begriff: 'Sonderzahlungen',
@@ -274,6 +282,7 @@ export const grenzVorauszahlung: Thema = {
   fragen: [
     {
       id: 'grenz-vorauszahlung.bescheid',
+      warum: 'Vorauszahlungen haben feste Termine. Die App erklärt dann, wie sie ablaufen.',
       text: 'Haben Sie vom Finanzamt schon einen Bescheid über Vorauszahlungen bekommen?',
       erklaerung: {
         begriff: 'Vorauszahlung',

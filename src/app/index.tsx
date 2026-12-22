@@ -1,25 +1,19 @@
 import { useRouter } from 'expo-router';
-import { useState } from 'react';
 import { View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Abstand } from '@/design/masse';
 import { useFarben } from '@/design/useFarben';
-import { fortschritt, naechsteKurzCheckFrage, naechsteOffeneFrage } from '@/fragebogen/logik';
-import {
-  istBeantwortet,
-  lageAntwortText,
-  lageSchritte,
-  naechsterLageSchritt,
-} from '@/fragebogen/pfade';
+import { naechsteKurzCheckFrage, naechsteOffeneFrage } from '@/fragebogen/logik';
+import { gesamtFortschritt, lageAntwortText, naechsterLageSchritt } from '@/fragebogen/pfade';
 import { useFragebogen } from '@/fragebogen/zustand';
 import { GRENZGAENGER_ARTEN } from '@/inhalte/grenzgaengerArten';
+import { AllesLoeschen } from '@/komponenten/AllesLoeschen';
 import { Abschnitt } from '@/komponenten/Abschnitt';
 import { Bildschirm } from '@/komponenten/Bildschirm';
 import { Block } from '@/komponenten/Block';
 import { ERFAHRUNG_TITEL } from '@/komponenten/erfahrungTexte';
 import { Fortschritt } from '@/komponenten/Fortschritt';
-import { Hinweisbox } from '@/komponenten/Hinweisbox';
 import { Knopf } from '@/komponenten/Knopf';
 import { Liste } from '@/komponenten/Liste';
 import { Schrifttext } from '@/komponenten/Schrifttext';
@@ -38,22 +32,14 @@ function erinnerungAnzahl(anzahl: number): string {
 export default function Hauptmenue() {
   const router = useRouter();
   const farben = useFarben();
-  const { fragebogen, lage, pfade, antworten, erfahrung, erinnerungen, zuruecksetzen } = useFragebogen();
+  const { fragebogen, lage, pfade, antworten, erfahrung, erinnerungen } = useFragebogen();
 
   const eigeneArten = GRENZGAENGER_ARTEN.filter((art) => pfade.includes(art.pfad));
   const nurUeberGrenze = !pfade.includes('A');
 
-  // Lage-Abfrage und Kurz-Check zählen beim Fortschritt mit.
   const lageOffen = naechsterLageSchritt(lage) !== null;
-  const lageFragen = lageSchritte(lage);
-  const lageBeantwortet = lageFragen.filter((s) => istBeantwortet(lage, s)).length;
   const offeneKurzCheckFrage = naechsteKurzCheckFrage(fragebogen, antworten);
-  const fragenTeil = fortschritt(fragebogen, antworten);
-  const kurzCheckBeantwortet = fragebogen.kurzCheck.filter(
-    (f) => antworten[f.id] !== undefined,
-  ).length;
-  const beantwortet = lageBeantwortet + kurzCheckBeantwortet + fragenTeil.beantwortet;
-  const gesamt = lageFragen.length + fragebogen.kurzCheck.length + fragenTeil.gesamt;
+  const { beantwortet, gesamt } = gesamtFortschritt(fragebogen, antworten, lage);
   const angefangen = beantwortet > 0;
   const fertig =
     !lageOffen && !offeneKurzCheckFrage && naechsteOffeneFrage(fragebogen, antworten) === null;
@@ -70,7 +56,6 @@ export default function Hauptmenue() {
       router.push(offeneKurzCheckFrage ? '/kurzcheck' : '/fragebogen');
     }
   };
-  const [loeschenGefragt, setLoeschenGefragt] = useState(false);
 
   return (
     <SafeAreaView edges={['top']} style={{ flex: 1, backgroundColor: farben.hintergrund }}>
@@ -126,6 +111,13 @@ export default function Hauptmenue() {
                 },
                 ...(fertig
                   ? [
+                      {
+                        schluessel: 'ablauf',
+                        symbol: 'footsteps-outline' as const,
+                        titel: 'So geht es weiter',
+                        zusatz: 'Die Schritte vom Ergebnis bis zum Finanzamt',
+                        onPress: () => router.push('/ablauf'),
+                      },
                       {
                         schluessel: 'unterlagen',
                         symbol: 'folder-open-outline' as const,
@@ -255,31 +247,7 @@ export default function Hauptmenue() {
           />
         </Abschnitt>
 
-        {angefangen ? (
-          loeschenGefragt ? (
-            <View style={{ gap: Abstand.s }}>
-              <Hinweisbox titel="Wirklich alles löschen?" symbol="trash-outline">
-                <Schrifttext>
-                  Wo Sie wohnen und arbeiten, Ihr Arbeitsbeginn, alle Ihre Antworten, die Haken in
-                  der Checkliste, die Fotos von Belegen, die Erinnerungen und die Wahl, wie viel die App erklärt, werden von diesem Gerät
-                  gelöscht. Das lässt sich nicht rückgängig machen.
-                </Schrifttext>
-              </Hinweisbox>
-              <Knopf
-                titel="Ja, alles löschen"
-                art="neben"
-                vorleseHinweis="Löscht alle Antworten von diesem Gerät"
-                onPress={() => {
-                  zuruecksetzen();
-                  setLoeschenGefragt(false);
-                }}
-              />
-              <Knopf titel="Nein, behalten" art="link" onPress={() => setLoeschenGefragt(false)} />
-            </View>
-          ) : (
-            <Knopf titel="Alles löschen" art="link" onPress={() => setLoeschenGefragt(true)} />
-          )
-        ) : null}
+        <AllesLoeschen />
       </Bildschirm>
     </SafeAreaView>
   );

@@ -9,6 +9,8 @@ export const arbeitgeber: Thema = {
   fragen: [
     {
       id: 'arbeitgeber.gleichzeitig',
+      warum:
+        'Mit mehreren Arbeitgebern zur selben Zeit kann eine Arbeitnehmerveranlagung Pflicht sein.',
       text: 'Hatten Sie 2026 zur selben Zeit zwei oder mehr Arbeitgeber?',
       erklaerung: {
         begriff: 'Zur selben Zeit',

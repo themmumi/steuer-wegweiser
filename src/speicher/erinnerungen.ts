@@ -143,8 +143,12 @@ export async function loescheErinnerungen(
   steuerjahr: number,
   geplant: GeplanteErinnerungen,
 ): Promise<void> {
-  for (const kennung of Object.values(geplant)) {
-    await Notifications.cancelScheduledNotificationAsync(kennung);
+  // Scheitert eine, werden die übrigen trotzdem aufgehoben. Vergessen wird erst, wenn alle weg sind.
+  const versuche = await Promise.allSettled(
+    Object.values(geplant).map((k) => Notifications.cancelScheduledNotificationAsync(k)),
+  );
+  if (versuche.some((v) => v.status === 'rejected')) {
+    throw new Error('Nicht alle Erinnerungen aufgehoben');
   }
   await AsyncStorage.removeItem(schluessel(steuerjahr));
 }

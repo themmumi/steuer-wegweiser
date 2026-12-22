@@ -9,6 +9,8 @@ export const krankheit: Thema = {
   fragen: [
     {
       id: 'krankheit.kosten',
+      warum:
+        'Selbst bezahlte Krankheitskosten können zählen, wenn sie über einem Selbstbehalt liegen.',
       text: 'Haben Sie 2026 selbst viel Geld für Ärztin oder Arzt, Zahnbehandlung, Medikamente, Brille oder Ähnliches bezahlt?',
       erklaerung: {
         begriff: 'Krankheitskosten',
@@ -17,6 +19,7 @@ export const krankheit: Thema = {
     },
     {
       id: 'krankheit.behinderung',
+      warum: 'Ab diesem Grad der Behinderung gibt es einen Pauschalbetrag.',
       text: 'Haben Sie eine amtlich bestätigte Behinderung von mindestens 25 Prozent?',
       erklaerung: {
         begriff: 'Grad der Behinderung',

@@ -180,6 +180,7 @@ Willkommen
        ↔ „Was heißt das?“ (Erklärung zum Begriff)
   → Ergebnis: „Das könnte für Sie in Frage kommen“
        → Detail: Erklärung · Belege · Wo es im Formular steht
+  → So geht es weiter (Schritte bis zum Finanzamt)
   → Mein Formular-Zettel · Meine Unterlagen · PDF „Meine Übersicht“
 
 (Ursprünglich geplant: „Wo in FinanzOnline eintragen“. Bleibt weg, solange der Weg nicht belegt ist.)
@@ -234,10 +235,10 @@ Die Nummern in Klammern verweisen auf die Top 5 in `AUDIT.md`. Die Schritte A un
 | Schritt | Was | Wann | Fertig, wenn |
 |---|---|---|---|
 | A1 | Prüftermin Jänner (Abschnitt 9): L 1i, L 1ab, L 1k, L 1d und E 9 für 2026 suchen und abgleichen | Jänner 2027 | Keine Markierung „Stand 2025“ mehr, Nachtrag in `docs/pruefung-fachlich.md` |
-| A2 | Grenzgänger-Lücken schließen (Nr. 3) | Jänner bis Februar 2027 | Jede neue Aussage mit amtlicher Quelle, Fälle in `testdaten/` |
-| A3 | Angaben auf dem Gerät besser schützen, erster Teil (Nr. 5): Fehler beim Speichern und Löschen melden, „Alles löschen“ immer zeigen, Zwischendateien aufräumen | Februar 2027 | Tests grün |
-| A4 | Fragebogen verständlicher (Nr. 4): „Warum fragen wir das?“, Fortschritt, keine doppelten Fragen bei zwei Ländern | Februar bis März 2027 | Tests grün, im Browser durchgespielt |
-| A5 | Kleinkram: Tests vor jedem Web-Build, Quellen-Links regelmäßig prüfen, `npm audit` | nebenbei | Workflow bricht bei roten Tests ab |
+| A2 ✅ | Grenzgänger-Lücken schließen (Nr. 3) | Jänner bis Februar 2027 | Jede neue Aussage mit amtlicher Quelle, Fälle in `testdaten/` |
+| A3 ✅ | Angaben auf dem Gerät besser schützen, erster Teil (Nr. 5): Fehler beim Speichern und Löschen melden, „Alles löschen“ immer zeigen, Zwischendateien aufräumen | Februar 2027 | Tests grün |
+| A4 ✅ | Fragebogen verständlicher (Nr. 4): „Warum fragen wir das?“, Fortschritt, keine doppelten Fragen bei zwei Ländern | Februar bis März 2027 | Tests grün, im Browser durchgespielt |
+| A5 ✅ | Kleinkram: Tests vor jedem Web-Build, Quellen-Links regelmäßig prüfen, `npm audit` | nebenbei | Workflow bricht bei roten Tests ab |
 | B1 | Entscheiden, ob die App Geld einbringen soll; davon hängen Pflichtangaben und rechtliche Bewertung ab | so bald wie möglich | Entscheidung festgehalten |
 | B2 | Name der App endgültig festlegen (Arbeitstitel „Steuer-Wegweiser“), Kontakt für Impressum | nach B1 | Name und Kontakt stehen |
 | B3 | Fachperson (Steuerberatung) und Anwältin oder Anwalt finden und beauftragen (Nr. 2) | nach B1 | Beide haben den Stand 2026 geprüft, `geprueftAm` gesetzt |

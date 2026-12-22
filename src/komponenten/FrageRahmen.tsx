@@ -16,8 +16,8 @@ export type FrageRahmenProps = {
   /** Kleine Zeile über der Frage, z. B. der Name des Themas. */
   kopf: string;
   /** Wo man im Fragebogen steht; ohne Angabe gibt es keinen Fortschrittsbalken. */
-  stand?: { nummer: number; gesamt: number };
-  frage: Pick<Frage, 'id' | 'text' | 'erklaerung'> & { zusatz?: string };
+  stand?: { nummer: number; gesamt: number; ungefaehr?: boolean };
+  frage: Pick<Frage, 'id' | 'text' | 'erklaerung' | 'warum'> & { zusatz?: string };
   /** Ohne Angabe gibt es keinen Knopf „Vorherige Frage“. */
   onVorherige?: () => void;
   /** Beschriftung des Knopfs, der die Antwort übernimmt. */
@@ -55,7 +55,7 @@ export function FrageRahmen({
     <Bildschirm>
       {stand ? (
         <Fortschritt
-          text={`${kopf} · Frage ${stand.nummer} von ${stand.gesamt}`}
+          text={`${kopf} · Frage ${stand.nummer} von ${stand.ungefaehr ? 'etwa ' : ''}${stand.gesamt}`}
           anteil={(stand.nummer - 1) / stand.gesamt}
         />
       ) : (
@@ -74,6 +74,7 @@ export function FrageRahmen({
             ...(frage.erklaerung && erklaerungOffen
               ? [`${frage.erklaerung.begriff}: ${frage.erklaerung.text}`]
               : []),
+            ...(frage.warum ? [`Warum fragen wir das? ${frage.warum}`] : []),
             antwortenText,
           ]}
         />
@@ -95,6 +96,12 @@ export function FrageRahmen({
       ) : null}
 
       {children}
+
+      {frage.warum ? (
+        <Schrifttext art="klein" gedaempft>
+          Warum fragen wir das? {frage.warum}
+        </Schrifttext>
+      ) : null}
 
       <View style={{ gap: Abstand.xs }}>
         <Knopf

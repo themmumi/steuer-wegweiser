@@ -6,6 +6,7 @@ import { Platform, View } from 'react-native';
 import { Abstand } from '@/design/masse';
 import { ausdruckHtml } from '@/fragebogen/ausdruck';
 import { useFragebogen } from '@/fragebogen/zustand';
+import { raeumeNebenbeiAuf } from '@/speicher/zwischendateien';
 
 import { Knopf } from './Knopf';
 import { Schrifttext } from './Schrifttext';
@@ -53,6 +54,9 @@ export function PdfKnopf() {
         druckeImBrowser(html);
         return;
       }
+      // Das vorige PDF weg. Das neue bleibt bis zum nächsten Start, weil eine andere App es nach
+      // dem Teilen noch lesen könnte.
+      raeumeNebenbeiAuf(['pdf']);
       const { uri } = await Print.printToFileAsync({ html });
       if (await Sharing.isAvailableAsync()) {
         await Sharing.shareAsync(uri, {

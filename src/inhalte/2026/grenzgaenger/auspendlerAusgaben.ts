@@ -38,6 +38,8 @@ export const grenzArbeitsweg: Thema = {
   fragen: [
     {
       id: 'grenz-arbeitsweg.weit',
+      warum:
+        'Von der Länge des Weges hängt mit ab, ob das Pendlerpauschale in Frage kommen könnte.',
       text: 'Ist Ihr Weg zur Arbeit im Ausland mindestens 20 Kilometer lang?',
       erklaerung: {
         begriff: 'Arbeitsweg über die Grenze',
@@ -46,6 +48,8 @@ export const grenzArbeitsweg: Thema = {
     },
     {
       id: 'grenz-arbeitsweg.oeffis',
+      warum:
+        'Auch bei einem kürzeren Weg könnte das Pendlerpauschale in Frage kommen, wenn Bus und Bahn nicht zumutbar sind.',
       text: 'Ist es sehr schwierig oder unmöglich, mit Bus oder Bahn zu dieser Arbeit zu fahren?',
       zeigeWenn: { frageId: 'grenz-arbeitsweg.weit', antworten: ['nein', 'weissNicht'] },
     },
@@ -107,6 +111,7 @@ export const grenzAusgaben: Thema = {
   fragen: [
     {
       id: 'grenz-ausgaben.bezahlt',
+      warum: 'Selbst bezahlte Ausgaben für den Beruf können auch bei Arbeit im Ausland zählen.',
       text: 'Haben Sie 2026 für Ihre Arbeit im Ausland selbst etwas bezahlt, zum Beispiel Werkzeug, einen Kurs oder eine Dienstreise?',
       erklaerung: {
         begriff: 'Ausgaben für die Arbeit im Ausland',
@@ -160,6 +165,7 @@ export const grenzGewerkschaft: Thema = {
   fragen: [
     {
       id: 'grenz-gewerkschaft.gezahlt',
+      warum: 'Solche Beiträge können zu den Ausgaben für den Beruf gehören.',
       text: 'Haben Sie 2026 Beiträge an eine Gewerkschaft oder einen Berufsverband gezahlt?',
       erklaerung: {
         begriff: 'Berufsverband',
@@ -211,6 +217,8 @@ export const grenzKvBeitraege: Thema = {
   fragen: [
     {
       id: 'grenz-kv-beitraege.bezahlt',
+      warum:
+        'Manche dieser Beiträge können bei Arbeit über die Grenze zählen. Es kommt auf die Art der Versicherung an.',
       text: 'Haben Sie 2026 Beiträge für Ihre Krankenversicherung selbst bezahlt?',
       erklaerung: {
         begriff: 'Beiträge zur Krankenversicherung',
@@ -267,6 +275,7 @@ export const grenzPensionskasse: Thema = {
   fragen: [
     {
       id: 'grenz-pensionskasse.beitraege',
+      warum: 'Beiträge können zählen, wenn das Gesetz im Arbeitsland sie vorschreibt.',
       text: 'Zahlen Sie über Ihren Lohn in eine Pensionskasse in Liechtenstein oder der Schweiz ein?',
       erklaerung: {
         begriff: 'Pensionskasse (zweite Säule)',

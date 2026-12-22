@@ -89,6 +89,37 @@ describe('sichtbareFragen', () => {
   });
 });
 
+describe('uebernimmt', () => {
+  const mit: Fragebogen = {
+    ...bogen,
+    themen: [
+      bogen.themen[0],
+      thema({
+        id: 'c',
+        fragen: [{ id: 'c.1', text: 'C1?', uebernimmt: { frageId: 'a.1', antworten: ['nein'] } }],
+        relevantWenn: [[{ frageId: 'c.1', antworten: ['ja'] }]],
+      }),
+    ],
+  };
+  const statusC = (antworten: Parameters<typeof ergebnis>[1]) =>
+    ergebnis(mit, antworten).find((e) => e.thema.id === 'c')?.status;
+
+  it('stellt die Frage nicht, wenn die Antwort schon feststeht', () => {
+    expect(ids(sichtbareFragen(mit, { 'a.1': 'nein' }))).toEqual(['a.1']);
+    expect(ids(sichtbareFragen(mit, { 'a.1': 'weissNicht' }))).toEqual(['a.1', 'c.1']);
+    expect(naechsteOffeneFrage(mit, { 'a.1': 'nein' })).toBeNull();
+    expect(fortschritt(mit, { 'a.1': 'nein' })).toEqual({ beantwortet: 1, gesamt: 1 });
+  });
+
+  it('rechnet mit der übernommenen Antwort und behält die eigene', () => {
+    const antworten = { 'a.1': 'nein', 'c.1': 'ja' } as const;
+    expect(statusC(antworten)).toBe('trifftNichtZu');
+    // Bei anderer Lage gibt es die frühere Frage nicht, dann zählt die eigene Antwort wieder.
+    expect(bereinigeAntworten(mit, antworten)).toEqual(antworten);
+    expect(statusC({ 'a.1': 'weissNicht', 'c.1': 'ja' })).toBe('koennteZutreffen');
+  });
+});
+
 describe('naechsteOffeneFrage und fortschritt', () => {
   it('führt der Reihe nach durch und endet mit null', () => {
     expect(naechsteOffeneFrage(bogen, {})?.id).toBe('a.1');

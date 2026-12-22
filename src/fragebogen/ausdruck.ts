@@ -55,7 +55,7 @@ function datumText(datum: Date): string {
 
 /**
  * Baut das HTML für das PDF „Meine Übersicht“: Ergebnis, Hinweise aus
- * Lage und Kurz-Check, den Formular-Zettel und die Unterlagen-Checkliste mit den Haken. Reine Funktion –
+ * Lage und Kurz-Check, den Ablauf, den Formular-Zettel und die Unterlagen-Checkliste mit den Haken. Reine Funktion –
  * sie enthält nur, was die App auch auf dem Bildschirm zeigt.
  */
 export function ausdruckHtml(
@@ -108,6 +108,15 @@ export function ausdruckHtml(
       teile.push(`<li><strong>${sicher(thema.titel)}</strong>${kurz}</li>`);
     }
     teile.push('</ul>');
+  }
+
+  for (const ablauf of fragebogen.ablaeufe ?? []) {
+    teile.push(`<h2>So geht es weiter: ${sicher(ablauf.titel)}</h2>`);
+    teile.push('<ol class="schritte">');
+    for (const { titel, text } of ablauf.schritte) {
+      teile.push(`<li><strong>${sicher(titel)}</strong><br>${sicher(text)}</li>`);
+    }
+    teile.push('</ol>');
   }
 
   const zettel = formularZettel(fragebogen, antworten);
@@ -164,6 +173,7 @@ export function ausdruckHtml(
   h2, h3 { break-after: avoid; page-break-after: avoid; }
   ul { margin: 0; padding-left: 0; list-style: none; }
   li { margin: 0 0 6pt; break-inside: avoid; }
+  .schritte { margin: 0; padding-left: 18pt; }
   .themen li { padding-left: 10pt; border-left: 3px solid #0b4f8a; }
   .kasten { font-size: 15pt; }
   .leise { color: #444; font-weight: normal; }

@@ -1,7 +1,7 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 
-import { abdeckungsHinweise } from '@/fragebogen/pfade';
+import { abdeckungsHinweise, gesamtFortschritt } from '@/fragebogen/pfade';
 import type { Antwort } from '@/fragebogen/typen';
 import { useFragebogen } from '@/fragebogen/zustand';
 import { FrageAnsicht } from '@/komponenten/FrageAnsicht';
@@ -19,6 +19,7 @@ export default function KurzCheck() {
     return offen === -1 ? fragen.length - 1 : offen;
   });
   const frage = fragen[index];
+  const { lage: davor, gesamt } = gesamtFortschritt(fragebogen, antworten, lage);
 
   const waehle = (antwort: Antwort) => {
     const neu = beantworte(frage.id, antwort);
@@ -34,7 +35,7 @@ export default function KurzCheck() {
   return (
     <FrageAnsicht
       kopf="Kurz-Check"
-      stand={{ nummer: index + 1, gesamt: fragen.length }}
+      stand={{ nummer: davor.gesamt + index + 1, gesamt }}
       frage={frage}
       gewaehlt={antworten[frage.id]}
       onAntwort={waehle}

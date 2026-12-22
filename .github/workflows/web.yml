@@ -26,6 +26,10 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # Nur geprüfte Stände gehen online: Bricht hier etwas ab, bleibt die alte Fassung stehen.
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
       # GitHub Pages liefert die Seite unter /<Repo-Name>/ aus. Den Pfad nur hier setzen,
       # damit die lokale Vorschau unverändert bleibt.
       - name: Unterpfad setzen

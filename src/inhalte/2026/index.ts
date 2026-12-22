@@ -1,5 +1,6 @@
 import type { Fragebogen } from '@/fragebogen/typen';
 
+import { ablaeufe } from './ablauf';
 import { arbeitgeber } from './arbeitgeber';
 import { arbeitsmittel } from './arbeitsmittel';
 import { arbeitsweg } from './arbeitsweg';
@@ -61,6 +62,7 @@ export const fragebogen2026: Fragebogen = {
   erinnerungen,
   grundbegriffe: [...grundbegriffe, ...grenzGrundbegriffe],
   fristen: grenzFristen,
+  ablaeufe,
   kurzCheck,
   themen: [
     // Arbeit über die Grenze zuerst: Daraus ergeben sich Pflichten mit Fristen.
