@@ -19,6 +19,8 @@ concurrency:
 jobs:
   bauen:
     runs-on: ubuntu-latest
+    # Üblich sind ein bis zwei Minuten; ein hängender Schritt soll nicht stundenlang laufen.
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

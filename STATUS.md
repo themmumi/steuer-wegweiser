@@ -13,6 +13,7 @@ Wird am Ende jeder Sitzung aktualisiert. Hier stehen nur die neueste Übergabe u
 - Geprüft: 264 Tests, Typprüfung und Lint fehlerfrei. Sieben Kombinationen von Wohn- und Arbeitsland im Browser in Handygröße bis zum Ergebnis gespielt, danach jeweils gelöscht. PDF für Arbeit in Österreich und für einen Grenzgänger-Fall angesehen. 78 Quellen-Adressen: keine tot, drei von St. Gallen von diesem PC aus nicht erreichbar.
 
 ### Offen und ungeprüft
+- **Veröffentlichung:** Der erste Lauf mit Tests (22.12.2026) hing und wurde abgebrochen, die Web-Fassung blieb beim vorigen Stand. Ursache behoben, mit Node 22 und 26 geprüft. Nach dem nächsten Push nachsehen, ob der Lauf grün ist und die Seite „So geht es weiter“ zeigt.
 - **Aufräumen der Zwischendateien und Foto-Meldungen** nur über Tests geprüft, nicht auf einem Handy.
 - **`npm audit`:** Die kritische Warnung ist behoben. 17 hohe bleiben, sie hängen an Bauwerkzeugen von Expo und wären nur mit einer alten Expo-Version zu beheben. Mit dem nächsten Expo-Update neu ansehen.
 - **Zwölf Fachfragen** (`docs/pruefung-fachlich.md`), dazu der Ablauf bei Arbeit in zwei Ländern (Nachtrag 22.12.2026).
@@ -35,6 +36,7 @@ Wird am Ende jeder Sitzung aktualisiert. Hier stehen nur die neueste Übergabe u
 - `pypdf` liegt im Python 3.11 von pyenv; den Shim nicht mit `-c` aufrufen, sondern ein Skript an `python3.exe` übergeben.
 - RIS: Bei Paragrafen auf das Inkrafttretensdatum achten; die neueste Fassung kann erst im nächsten Jahr gelten.
 - Die Kennzahlenliste des BMF gilt als Beleg für Kennzahlen und Feldnamen, nicht für Punktnummern.
+- Der Bauserver nutzt Node 22. Hängt dort ein Test, der hier läuft: mit `npm i node@22` in einem Wegwerf-Ordner nachstellen.
 - PDF ansehen: HTML aus `ausdruckHtml` in einem Wegwerf-Test schreiben und mit Edge `--headless --print-to-pdf` drucken.
 
 ## Projektbild

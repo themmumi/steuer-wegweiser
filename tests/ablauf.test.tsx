@@ -1,5 +1,5 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { act, fireEvent, screen } from '@testing-library/react-native';
+import { act, cleanup, fireEvent, screen } from '@testing-library/react-native';
 import { router } from 'expo-router';
 import { renderRouter } from 'expo-router/testing-library';
 
@@ -19,7 +19,7 @@ jest.mock('expo-notifications', () => ({
 }));
 
 // Alle Bildschirme zu laden dauert beim ersten Mal; auf dem Bauserver noch länger.
-jest.setTimeout(120000);
+jest.setTimeout(60000);
 
 const ruhe = () => act(async () => void (await jest.advanceTimersByTimeAsync(1000)));
 
@@ -37,7 +37,11 @@ async function starte() {
 
 describe('Der ganze Weg', () => {
   beforeEach(() => AsyncStorage.clear());
-  afterEach(() => jest.useRealTimers());
+  // Zuerst abbauen, dann die Uhr umstellen: Andersherum bleibt der nächste Test mit Node 22 hängen.
+  afterEach(async () => {
+    await cleanup();
+    jest.useRealTimers();
+  });
 
   it.each([
     ['nur in Österreich', ['Österreich'], false],
